@@ -149,7 +149,7 @@ svg .halo{fill:url(#halo)}
 .escapa{display:flex;flex-direction:column;align-items:center;gap:12px;scroll-margin:24px}
 .escapa:not(:empty){padding:10px 0 14px}
 .escapa>div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.dato{color:#fff;font:600 clamp(1.15rem,5.6vw,2rem)/1.3 Titulo,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dato{color:#fff;font:600 2rem/1.3 Titulo,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dato span{display:inline-block}
 /* cada letra llega estirada, como lo que logra salir de un agujero negro */
 .sale .dato span{animation:escapa .95s cubic-bezier(.12,.9,.2,1) calc(var(--n)*34ms) both}

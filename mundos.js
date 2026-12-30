@@ -1,6 +1,6 @@
 /* Los cinco mundos y las cuatro lunas. Cada uno se mueve por lo que cuenta:
    construir se abre en capas, probar se deja escanear, desplegar tiene anillos de carga,
-   dirigir coordina un enjambre y fundar espera debajo de la niebla. */
+   dirigir coordina un enjambre y el destino espera debajo de la niebla. */
 const CABEZA = ESFERA + `
 uniform vec2 uTam,uC; uniform float uR,uT,uDpr,uA,uX; uniform vec3 uL; uniform mat3 uM;
 vec3 rampa(float x, vec3 a, vec3 b, vec3 c, vec3 d){ return x<.33?mix(a,b,x/.33):x<.66?mix(b,c,(x-.33)/.33):mix(c,d,(x-.66)/.34); }
@@ -86,7 +86,7 @@ const TIPOS = {
     float p=smoothstep(.02,.0,abs(fract(uv.y*18.)-.5)-.47)*0.; c+=p;
     vec4 a0=aire(q,d,vec3(uL.xy,1.),hexa(0x5b8cff)*1.0,hexa(0x5b8cff)*.6,.035); return vec4(a0.rgb*(1.-k)+c*k,k); }` },
   /* niebla, contraluz y una sola luz encendida abajo */
-  fundar: { usa: { uA0: 'corteza', uN: 'tierra-nubes' }, glsl: `uniform sampler2D uA0,uN; uniform vec3 uF;
+  destino: { usa: { uA0: 'corteza', uN: 'tierra-nubes' }, glsl: `uniform sampler2D uA0,uN; uniform vec3 uF;
   vec4 mundo(vec2 q, float d, float k, vec3 n, vec3 w, vec2 uv){ float h=lee(uA0,uv).r; vec3 r=relieve(uA0,uv,n,w,uM,2.6,.003); ${LUZ} float ng=dot(n,uL);
     float a=lee(uA0,uv*vec2(1.,1.)+vec2(uT*.006,.0)).r, b=lee(uA0,vec2(uv.x-uT*.009+.4,1.-uv.y)).r, nn=lee(uN,uv+vec2(uT*.004,0.)).r, nie=smoothstep(.28,.85,a*.62+b*.55+nn*.3);
     float cerca=distance(w,uF), claro=exp(-cerca*cerca*9.); nie*=1.-.75*claro;
@@ -151,7 +151,7 @@ const LUCES = (() => {
     },
     probar(t, M, pon) { const y0 = .94 * Math.sin(t * .55), sg = Math.cos(t * .55) > 0 ? 1 : -1;
       nodos.forEach((n, i) => { if (i % 2) return; const p = aVista(M, n); if (p[2] < .05) return; const at = (y0 - n[1]) * sg, b = at > 0 ? Math.exp(-at * 1.1) : 0; pon(p, 1 + b * 1.6, i % 10 ? .55 : 1, i % 10 ? 1 : .5, i % 10 ? .85 : .42, (.12 + b) * Math.min(1, p[2] * 4)); }); },
-    fundar(t, M, pon, F) { /* la nave que todavía va en camino */
+    destino(t, M, pon, F) { /* la nave que todavía va en camino */
       const f = aVista(M, F), ini = [-1.75, -.95, 1.1], u = (t * .055) % 1.25;
       for (let k = 0; k < 46; k++) { const s = k / 45, c = 1 - s, x = [ini[0] * c * c + 2 * c * s * -1.25 + f[0] * 1.02 * s * s, ini[1] * c * c + 2 * c * s * .35 + f[1] * 1.02 * s * s, 1.2 * c + f[2] * s]; const b = s < u ? .75 : .30; pon(x, 1.05, 1, .74, .66, b * Math.min(1, s * 6)); }
       const s = Math.min(1, u), c = 1 - s; if (u < 1.02) pon([ini[0] * c * c + 2 * c * s * -1.25 + f[0] * 1.02 * s * s, ini[1] * c * c + 2 * c * s * .35 + f[1] * 1.02 * s * s, 1], 3, 1, .93, .88, 1); },

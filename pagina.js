@@ -130,7 +130,7 @@ for (const s of $$('svg[data-c]')) {
     { tipo: 'probar', sol: [-.60, .42, .68], hacia: .30, lado: -.28, vel: .07, g: 0, ancho: 1.5 },
     { tipo: 'desplegar', sol: [-.55, .46, .70], hacia: .30, lado: .38, vel: .10, g: 0, ancho: 2.35, menos: .74 },
     { tipo: 'dirigir', sol: [-.80, .50, .33], hacia: .20, lado: .20, vel: .06, g: 2, ancho: 1.6, menos: .90 },
-    { tipo: 'fundar', sol: [.80, .46, -.30], hacia: .10, lado: .15, vel: 0, g: 0, ancho: 1.9 },
+    { tipo: 'destino', sol: [.80, .46, -.30], hacia: .10, lado: .15, vel: 0, g: 0, ancho: 1.9 },
   ];
   const a = azar(19), polvo = Array.from({ length: 260 }, () => [a() * 3.2 - 1.6, a() * 3.2 - 1.6, a(), a()]);
   const F = nor([-.12, -.05, 1]);
@@ -152,7 +152,7 @@ for (const s of $$('svg[data-c]')) {
     const cuerpos = [];
     for (let j = M.length - 1; j >= 0; j--) { const o = M[j], d = j - s; if (d > 2.4 || d < -.98) continue;
       const k = d > 0 ? 1 / (1 + 4.2 * d) : 1 - d * .9, x = d > 0 ? fx + (sx - fx) * k : sx + d * d * -W * 1.35 + d * W * .15, y = d > 0 ? fy + (sy - fy) * k : sy + d * d * H * .22;
-      const g = o.tipo === 'fundar' ? .28 * Math.sin(p.t * .13) : o.g - p.t * o.vel;
+      const g = o.tipo === 'destino' ? .28 * Math.sin(p.t * .13) : o.g - p.t * o.vel;
       cuerpos.push({ tipo: o.tipo, x, y, r: R * k * (o.menos || 1), t: p.t, alfa: d > 0 ? 1 - suaviza(1.3, 2.3, d) : 1 - suaviza(.55, .96, -d), sol: nor(o.sol), M: mira(g, o.hacia, o.lado), ancho: o.ancho, F, K: o.tipo === 'construir' ? corte(p.t + 4) : null });
     }
     const lluvia = datos => { let n = 0; const cam = s * .85 + p.t * .006;
@@ -202,12 +202,12 @@ for (const s of $$('svg[data-c]')) {
 
 /* ---------- contacto: el dato se arma recién cuando alguien lo pide ---------- */
 {
-  const DATOS = { telefono: 'MTUwIDM1OSAzMTkgMTUr', correo: '' }, lee = k => atob(DATOS[k]).split('').reverse().join('');
+  const DATOS = { telefono: 'MTUwIDM1OSAzMTkgMTUr', correo: 'bW9jLmxpYW1nQG5hcm9jc2Vwb2l6enRpcmJhZg==' }, lee = k => atob(DATOS[k]).split('').reverse().join('');
   const caja = $('#escapa'); let abierto = null;
   const T = { copiar: ['Copiar', 'Copy'], listo: ['Copiado', 'Copied'], telefono: ['Llamar', 'Call'], correo: ['Escribir', 'Write'] }, en = () => lengua === 'en' ? 1 : 0;
   const pinta = nuevo => {
     if (!abierto) return; const v = lee(abierto), href = abierto === 'correo' ? 'mailto:' + v : 'tel:' + v.replace(/\s/g, '');
-    caja.innerHTML = `<p class="dato" aria-label="${v}">${[...v].map((c, i) => `<span aria-hidden="true" style="--n:${i};--x:${(v.length / 2 - i) * .55}ch">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</p><div><a class="accion" href="${href}">${T[abierto][en()]}</a><button type="button" class="copiar">${T.copiar[en()]}</button></div>`;
+    caja.innerHTML = `<p class="dato" aria-label="${v}" style="font-size:min(2rem,${(156 / v.length).toFixed(2)}vw)">${[...v].map((c, i) => `<span aria-hidden="true" style="--n:${i};--x:${(v.length / 2 - i) * .55}ch">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</p><div><a class="accion" href="${href}">${T[abierto][en()]}</a><button type="button" class="copiar">${T.copiar[en()]}</button></div>`;
     caja.classList.toggle('sale', nuevo && !QUIETO.matches);
     caja.querySelector('.copiar').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(v); b.textContent = T.listo[en()]; } catch { getSelection().selectAllChildren(caja.querySelector('.dato')); } };
   };
