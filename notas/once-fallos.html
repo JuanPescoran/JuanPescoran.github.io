@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Todas las pruebas en verde y once fallos graves · Juan Pescoran</title>
+<meta name="description" content="Seis proyectos con sus pruebas en verde y once fallos graves. Qué se les escapó y cómo reviso ahora.">
+<meta property="og:title" content="Todas las pruebas en verde y once fallos graves">
+<meta property="og:description" content="Seis proyectos con sus pruebas en verde y once fallos graves. Qué se les escapó y cómo reviso ahora.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://juanpescoran.vercel.app/portada.jpg?v=3">
+<meta property="og:url" content="https://juanpescoran.vercel.app/notas/once-fallos.html">
+<link rel="canonical" href="https://juanpescoran.vercel.app/notas/once-fallos.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#03030a">
+<link rel="stylesheet" href="nota.css">
+</head>
+<body>
+<header class="barra">
+  <a data-casa="" href="../">Juan Pescoran</a>
+  <div class="lenguas" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
+    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+  </div>
+</header>
+<main>
+<article lang="es" data-titulo="Todas las pruebas en verde y once fallos graves · Juan Pescoran">
+  <img class="planeta" src="planeta-probar.webp" alt="" width="300" height="300">
+  <header class="cabeza">
+    <h1>Todas las pruebas en verde y once fallos graves</h1>
+    <p>Juan Pescoran · 30 de diciembre de 2026</p>
+  </header>
+<p class="entrada">Hoy, dirigiendo a un grupo de agentes, rehíce desde cero seis proyectos que nacieron en la universidad. Al poco rato los seis tenían sus pruebas en verde.</p>
+  <p>Antes de darlos por buenos, cada uno pasó por un revisor: otro agente, que no vio cómo se hizo. Su encargo era romperlo. «Grave» quería decir una sola cosa: el programa da un resultado falso o pierde datos. Entre todos hallaron once.</p>
+  <h2>Qué se les escapó a las pruebas</h2>
+  <p>Tres ejemplos de lo que encontraron:</p>
+  <ul>
+    <li><strong>Un historial honesto podía no ser aceptado.</strong> <a href="https://github.com/JuanPescoran/testigo">Testigo</a> revisa si alguien alteró el historial de un lote de café. Las pequeñas diferencias entre una balanza y otra se sumaban de tramo en tramo, y al final parecía que sobraba grano.</li>
+    <li><strong>El alumno podía cambiar el plan de su entrenador.</strong> En <a href="https://github.com/JuanPescoran/un-disco-mas">Un disco más</a>, los dos se pasan un archivo. Si el alumno devolvía uno adulterado, el plan cambiaba. Ahora de su archivo solo entran las sesiones que entrenó.</li>
+    <li><strong>Una conclusión dependía de la suerte.</strong> <a href="https://github.com/JuanPescoran/atajo">Atajo</a> recomienda videojuegos, y lo habíamos medido con un solo sorteo de usuarios. Con veinte sorteos, la ventaja que anunciábamos se mantuvo en unos casos y en otros no.</li>
+  </ul>
+  <h2>Por qué pasa</h2>
+  <p>Una prueba comprueba lo que a su autor se le ocurrió. Si el mismo agente escribe el código y las pruebas, los dos tienen el mismo punto ciego. El revisor no sabía qué habíamos pensado, y por eso preguntó otra cosa.</p>
+  <h2>Una vuelta más</h2>
+  <p>Con Testigo ya corregido faltaba una comprobación: cambiar un solo carácter de un historial bueno, mil veces, y ver si alguna alteración pasaba.</p>
+  <figure><svg viewBox="0 0 400 250" role="img" aria-label="Mil puntos, uno por cada alteración; 39 están encendidos"><defs><pattern id="ga" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.1" fill="#7f8dc4"/></pattern></defs><rect width="400" height="250" fill="url(#ga)"/><g fill="#ffb4a6" stroke="#03030a" stroke-width="1.6"><circle cx="55" cy="5" r="3.6"/><circle cx="85" cy="5" r="3.6"/><circle cx="265" cy="5" r="3.6"/><circle cx="275" cy="5" r="3.6"/><circle cx="355" cy="15" r="3.6"/><circle cx="195" cy="25" r="3.6"/><circle cx="305" cy="25" r="3.6"/><circle cx="225" cy="45" r="3.6"/><circle cx="395" cy="45" r="3.6"/><circle cx="145" cy="55" r="3.6"/><circle cx="255" cy="55" r="3.6"/><circle cx="205" cy="65" r="3.6"/><circle cx="255" cy="65" r="3.6"/><circle cx="215" cy="75" r="3.6"/><circle cx="265" cy="75" r="3.6"/><circle cx="365" cy="85" r="3.6"/><circle cx="45" cy="95" r="3.6"/><circle cx="155" cy="95" r="3.6"/><circle cx="345" cy="95" r="3.6"/><circle cx="15" cy="105" r="3.6"/><circle cx="55" cy="105" r="3.6"/><circle cx="325" cy="105" r="3.6"/><circle cx="345" cy="105" r="3.6"/><circle cx="55" cy="135" r="3.6"/><circle cx="165" cy="145" r="3.6"/><circle cx="345" cy="145" r="3.6"/><circle cx="215" cy="165" r="3.6"/><circle cx="105" cy="175" r="3.6"/><circle cx="125" cy="175" r="3.6"/><circle cx="75" cy="185" r="3.6"/><circle cx="265" cy="185" r="3.6"/><circle cx="105" cy="195" r="3.6"/><circle cx="95" cy="205" r="3.6"/><circle cx="185" cy="205" r="3.6"/><circle cx="345" cy="205" r="3.6"/><circle cx="275" cy="215" r="3.6"/><circle cx="85" cy="225" r="3.6"/><circle cx="235" cy="225" r="3.6"/><circle cx="215" cy="245" r="3.6"/></g></svg>
+    <figcaption>Cada punto es una alteración. Las 39 encendidas salieron como «ACEPTAR».</figcaption></figure>
+  <p>Las 39 estaban en el mismo sitio: la nota, un campo libre que nadie firma. Ninguna tocó un evento del lote. Aun así, no lo habíamos escrito en ningún lado. Ahora el README lo advierte, y una prueba nueva repite el ataque sobre los eventos.</p>
+  <h2>Lo que me llevo</h2>
+  <ol>
+    <li>Quien revisa no ve la conversación. Ve el resultado y lo que promete.</li>
+    <li>Cada hallazgo trae la forma de repetirlo. Si no se repite, no cuenta.</li>
+    <li>Primero la prueba que falla, después el arreglo.</li>
+    <li>«Grave» se define antes de buscar. Si no, todo parece grave o nada lo parece.</li>
+  </ol>
+  <h2>Lo que esto no prueba</h2>
+  <p>Once es lo que encontraron, no lo que hay. Son proyectos pequeños y todavía sin usuarios reales. Los revisores también son agentes, y tendrán sus propios puntos ciegos.</p>
+  <p class="cierre"><a data-casa="" href="../">Volver a mi página</a> <a data-casa="#contacto" href="../#contacto">Escríbanme</a></p>
+</article>
+<article lang="en" data-titulo="Every test green, and eleven serious failures · Juan Pescoran">
+  <img class="planeta" src="planeta-probar.webp" alt="" width="300" height="300">
+  <header class="cabeza">
+    <h1>Every test green, and eleven serious failures</h1>
+    <p>Juan Pescoran · December 30, 2026</p>
+  </header>
+<p class="entrada">Today, directing a group of agents, I rebuilt from scratch six projects that started at university. Before long all six had their tests passing.</p>
+  <p>Before calling them done, each one went through a reviewer: another agent that had not seen how it was built. Its job was to break it. “Serious” meant one thing only: the program gives a false result or loses data. Between them they found eleven.</p>
+  <h2>What the tests missed</h2>
+  <p>Three examples of what they found:</p>
+  <ul>
+    <li><strong>An honest history could fail to be accepted.</strong> <a href="https://github.com/JuanPescoran/testigo">Testigo</a> checks whether someone altered the history of a batch of coffee. Small differences between one scale and the next added up along the way, until it looked as if there was grain to spare.</li>
+    <li><strong>An athlete could change the coach’s plan.</strong> In <a href="https://github.com/JuanPescoran/un-disco-mas">Un disco más</a> the two of them pass a file back and forth. If the athlete returned a tampered one, the plan changed. Now only the sessions they trained are read from their file.</li>
+    <li><strong>One conclusion depended on luck.</strong> <a href="https://github.com/JuanPescoran/atajo">Atajo</a> recommends video games, and we had measured it with a single random draw of users. With twenty draws, the advantage we were claiming held in some cases and not in others.</li>
+  </ul>
+  <h2>Why it happens</h2>
+  <p>A test checks what its author thought of. If the same agent writes the code and the tests, both share the same blind spot. The reviewer didn’t know what we had been thinking, so it asked something else.</p>
+  <h2>One more round</h2>
+  <p>With Testigo already fixed, one check was left: change a single character of a good history, a thousand times, and see whether any alteration got through.</p>
+  <figure><svg viewBox="0 0 400 250" role="img" aria-label="A thousand dots, one per alteration; 39 are lit"><defs><pattern id="gb" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.1" fill="#7f8dc4"/></pattern></defs><rect width="400" height="250" fill="url(#gb)"/><g fill="#ffb4a6" stroke="#03030a" stroke-width="1.6"><circle cx="55" cy="5" r="3.6"/><circle cx="85" cy="5" r="3.6"/><circle cx="265" cy="5" r="3.6"/><circle cx="275" cy="5" r="3.6"/><circle cx="355" cy="15" r="3.6"/><circle cx="195" cy="25" r="3.6"/><circle cx="305" cy="25" r="3.6"/><circle cx="225" cy="45" r="3.6"/><circle cx="395" cy="45" r="3.6"/><circle cx="145" cy="55" r="3.6"/><circle cx="255" cy="55" r="3.6"/><circle cx="205" cy="65" r="3.6"/><circle cx="255" cy="65" r="3.6"/><circle cx="215" cy="75" r="3.6"/><circle cx="265" cy="75" r="3.6"/><circle cx="365" cy="85" r="3.6"/><circle cx="45" cy="95" r="3.6"/><circle cx="155" cy="95" r="3.6"/><circle cx="345" cy="95" r="3.6"/><circle cx="15" cy="105" r="3.6"/><circle cx="55" cy="105" r="3.6"/><circle cx="325" cy="105" r="3.6"/><circle cx="345" cy="105" r="3.6"/><circle cx="55" cy="135" r="3.6"/><circle cx="165" cy="145" r="3.6"/><circle cx="345" cy="145" r="3.6"/><circle cx="215" cy="165" r="3.6"/><circle cx="105" cy="175" r="3.6"/><circle cx="125" cy="175" r="3.6"/><circle cx="75" cy="185" r="3.6"/><circle cx="265" cy="185" r="3.6"/><circle cx="105" cy="195" r="3.6"/><circle cx="95" cy="205" r="3.6"/><circle cx="185" cy="205" r="3.6"/><circle cx="345" cy="205" r="3.6"/><circle cx="275" cy="215" r="3.6"/><circle cx="85" cy="225" r="3.6"/><circle cx="235" cy="225" r="3.6"/><circle cx="215" cy="245" r="3.6"/></g></svg>
+    <figcaption>Each dot is one alteration. The 39 that are lit came out as “ACCEPT”.</figcaption></figure>
+  <p>All 39 were in the same place: the note, a free field that nobody signs. None of them touched an event in the batch. Even so, we hadn’t written that down anywhere. Now the README warns about it, and a new test repeats the attack on the events.</p>
+  <h2>What I’m keeping</h2>
+  <ol>
+    <li>Whoever reviews doesn’t see the conversation. They see the result and what it promises.</li>
+    <li>Every finding comes with a way to repeat it. If it can’t be repeated, it doesn’t count.</li>
+    <li>First the test that fails, then the fix.</li>
+    <li>“Serious” is defined before looking. Otherwise everything looks serious, or nothing does.</li>
+  </ol>
+  <h2>What this doesn’t prove</h2>
+  <p>Eleven is what they found, not what there is. These are small projects with no real users yet. The reviewers are agents too, and they will have blind spots of their own.</p>
+  <p class="cierre"><a data-casa="" href="../">Back to my page</a> <a data-casa="#contacto" href="../#contacto">Write to me</a></p>
+</article>
+</main>
+<script src="nota.js"></script>
+</body>
+</html>

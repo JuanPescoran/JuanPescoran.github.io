@@ -1,0 +1,38 @@
+@font-face{font-family:Titulo;src:url(../letras/titulo.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Cuerpo;src:url(../letras/cuerpo.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#03030a;color-scheme:dark}
+body{color:#dfe3f6;font:400 1.125rem/1.65 Cuerpo,system-ui,sans-serif}
+main{overflow-x:clip}
+a{color:#cfdcff;text-underline-offset:4px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+h1,h2{font-family:Titulo,system-ui,sans-serif;font-weight:600;line-height:1.12;letter-spacing:-.015em;text-wrap:balance;color:#fff}
+h1{font-size:clamp(2rem,5.4vw,3.4rem);max-width:15ch}
+h2{font-size:1.5rem;margin:52px 0 12px}
+p,li{text-wrap:pretty}
+p+p{margin-top:16px}
+strong{color:#fff;font-weight:600}
+code{font:.95em ui-monospace,SFMono-Regular,Consolas,monospace;color:#ffd5c9}
+.barra{position:relative;z-index:2;display:flex;align-items:center;padding:10px clamp(20px,4vw,56px)}
+.barra a{min-height:44px;display:flex;align-items:center;text-decoration:none;color:#fff;font-weight:600}
+.lenguas{display:flex;margin-left:auto}
+.lenguas button{font:inherit;font-size:1rem;min-width:44px;min-height:44px;background:none;border:0;border-bottom:2px solid transparent;color:#b9bdd6;cursor:pointer}
+.lenguas button[aria-pressed=true]{color:#fff;border-color:#ff9a88}
+article{position:relative;max-width:calc(36rem + 40px);margin:0 auto;padding:0 20px 96px}
+article[hidden]{display:none}
+.cabeza{padding:214px 0 36px}
+.cabeza p{margin-top:16px;color:#b9bdd6;font-size:1rem}
+.planeta{position:absolute;top:-22px;right:-84px;width:270px;height:auto;pointer-events:none;z-index:-1}
+.entrada{font-size:1.25rem;line-height:1.55;color:#fff}
+article ul,article ol{padding-left:1.25em;margin-top:14px}
+article li{margin-top:12px;padding-left:.2em}
+article li::marker{color:#ff9a88}
+figure{margin:32px 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:12px;font-size:1rem;color:#b9bdd6}
+.fila+.fila{margin-top:20px}
+.fila b{display:block;color:#fff;font:600 1.5rem/1.2 Titulo,system-ui,sans-serif}
+.fila span{display:block;margin:2px 0 8px;font-size:1rem;color:#b9bdd6}
+.cierre{margin-top:60px;display:flex;flex-wrap:wrap;gap:4px 24px}
+.cierre a{min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:800px){.planeta{top:-50px;right:-190px;width:400px}.cabeza{padding-top:190px}}
