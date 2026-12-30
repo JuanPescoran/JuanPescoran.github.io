@@ -1,6 +1,6 @@
 # juanpescoran.github.io
 
-Mi página: https://juanpescoran.github.io
+Mi página: https://juanpescoran.vercel.app
 
 Proyectos, recorrido y bitácora, contados como un viaje por el espacio. En español e inglés: toca el planeta y amanece en el otro idioma.
 
