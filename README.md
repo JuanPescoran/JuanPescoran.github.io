@@ -11,7 +11,7 @@ HTML, CSS y JavaScript, sin dependencias ni compilación. Para verla en tu equip
 | `cielo.js` | La Tierra, el agujero negro y lo que comparten todos los planetas |
 | `mundos.js` | Los cinco mundos y las cuatro lunas |
 | `pagina.js` | Idioma, constelaciones, viaje, carrusel, bitácora y contacto |
-| `img/` | Tierra, nubes y luces: imágenes de la NASA, de dominio público, tomadas de [three-globe](https://github.com/vasturiano/three-globe) (MIT). Los otros relieves los calculé |
+| `img/` | Día y luces de la Tierra: NASA. Nubes: Tom Patterson, [shadedrelief.com](https://www.shadedrelief.com). Llegaron por [three-globe](https://github.com/vasturiano/three-globe). Los relieves de los otros planetas están calculados |
 | `letras/` | Outfit y Bricolage Grotesque, con licencia OFL |
 
-Sin tarjeta de video o sin JavaScript se lee todo el texto. Con «menos movimiento» activado, los planetas se quedan quietos.
+Sin tarjeta de video o sin JavaScript queda una foto de la Tierra y se lee todo el texto. Con «menos movimiento» activado, los planetas se quedan quietos.

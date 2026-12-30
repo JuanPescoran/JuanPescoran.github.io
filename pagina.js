@@ -71,6 +71,7 @@ const pedido = new URLSearchParams(location.search).get('lang');
 aplica(['es', 'en'].includes(pedido) ? pedido : (navigator.language || 'es').startsWith('es') ? 'es' : 'en');
 estado.luz = lengua === 'en' ? 1 : 0;
 elPlaneta = tierra($('#planeta'), $('#mundo'), estado);
+if (!elPlaneta) document.documentElement.classList.add('sinluz');
 
 /* ---------- constelaciones: cada una con la forma de lo que hace ---------- */
 const fila = (...p) => p.slice(1).map((x, i) => [p[i], x]);
