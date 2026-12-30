@@ -22,82 +22,107 @@ function motorGL(cv) {
   const gl = cv.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true }); if (!gl) return null;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, '#version 300 es\nprecision highp float;\n' + s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o; };
   const vs = sh(gl.VERTEX_SHADER, 'out vec2 v; void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); v=p; gl_Position=vec4(p*2.-1.,0.,1.); }');
-  const programa = frag => { const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'in vec2 v; out vec4 sale;\n' + frag)); gl.linkProgram(pr); const u = {};
-    return o => { gl.useProgram(pr); let i = 0; for (const k in o) { const l = u[k] ??= gl.getUniformLocation(pr, k), x = o[k]; if (x instanceof WebGLTexture) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); gl.uniform1i(l, i++); } else if (x.length === 2) gl.uniform2f(l, x[0], x[1]); else gl.uniform1f(l, x); } gl.drawArrays(gl.TRIANGLES, 0, 3); }; };
+  const pon = (pr, u, o) => { let i = 0; for (const k in o) { const l = u[k] ??= gl.getUniformLocation(pr, k), x = o[k];
+    if (x instanceof WebGLTexture) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); gl.uniform1i(l, i++); }
+    else if (x.length === 2) gl.uniform2f(l, x[0], x[1]); else if (x.length === 3) gl.uniform3f(l, x[0], x[1], x[2]); else if (x.length === 9) gl.uniformMatrix3fv(l, true, x); else if (x.length) gl.uniform3fv(l, x); else gl.uniform1f(l, x); } };
+  const une = (a, b) => { const pr = gl.createProgram(); gl.attachShader(pr, a); gl.attachShader(pr, b); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(pr)); return pr; };
+  const programa = frag => { const pr = une(vs, sh(gl.FRAGMENT_SHADER, 'in vec2 v; out vec4 sale;\n' + frag)), u = {}; return o => { gl.useProgram(pr); pon(pr, u, o); gl.drawArrays(gl.TRIANGLES, 0, 3); }; };
   const textura = (w, h, interno, formato, tipo, datos, repite) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, interno, w, h, 0, formato, tipo, datos);
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, repite ? gl.REPEAT : gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
-  return { gl, programa, textura };
+  const fino = gl.getExtension('EXT_texture_filter_anisotropic');
+  const imagen = async (ruta, color) => { const im = new Image(); im.src = ruta; await im.decode();
+    const t = gl.createTexture(), [i, f] = color ? [gl.RGBA8, gl.RGBA] : [gl.R8, gl.RED]; gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, i, f, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (fino) gl.texParameterf(gl.TEXTURE_2D, fino.TEXTURE_MAX_ANISOTROPY_EXT, 4); return t; };
+  /* puntos de luz: x, y, tamaño, r, g, b, fuerza */
+  let pr2 = null, buf = null, vao = null; const u2 = {};
+  const puntos = (datos, n, tam, dpr) => {
+    if (!pr2) { pr2 = une(sh(gl.VERTEX_SHADER, 'layout(location=0) in vec3 a; layout(location=1) in vec4 c; uniform vec2 uTam; uniform float uDpr; out vec4 k; void main(){ k=c; gl_PointSize=max(1.5,a.z*uDpr*3.); gl_Position=vec4(a.x/uTam.x*2.-1.,1.-a.y/uTam.y*2.,0.,1.); }'),
+      sh(gl.FRAGMENT_SHADER, 'in vec4 k; out vec4 sale; void main(){ float d=length(gl_PointCoord*2.-1.); float f=(exp(-d*d*9.)+.22*exp(-d*d*2.5))*smoothstep(1.,.75,d); sale=vec4(k.rgb*k.a*f,0.); }'));
+      buf = gl.createBuffer(); vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 28, 12); gl.bindVertexArray(null); }
+    gl.useProgram(pr2); pon(pr2, u2, { uTam: tam, uDpr: dpr }); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, datos.subarray(0, n * 7), gl.DYNAMIC_DRAW); gl.drawArrays(gl.POINTS, 0, n); gl.bindVertexArray(null); };
+  return { gl, programa, textura, imagen, puntos };
 }
 
-const RUIDO = `
-float az(vec3 p){ p=fract(p*.3183099+vec3(.71,.113,.419)); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-vec3 gr(vec3 i){ return vec3(az(i),az(i+19.1),az(i+47.7))*2.-1.; }
-float ru(vec3 p){ vec3 i=floor(p),f=fract(p),w=f*f*f*(f*(f*6.-15.)+10.);
- #define G(a,b,c) dot(gr(i+vec3(a,b,c)),f-vec3(a,b,c))
- return mix(mix(mix(G(0.,0.,0.),G(1.,0.,0.),w.x),mix(G(0.,1.,0.),G(1.,1.,0.),w.x),w.y),mix(mix(G(0.,0.,1.),G(1.,0.,1.),w.x),mix(G(0.,1.,1.),G(1.,1.,1.),w.x),w.y),w.z); }
-float fbm(vec3 p){ float s=0.,a=.55; for(int i=0;i<5;i++){ s+=a*ru(p); p=p.zxy*2.03+1.7; a*=.5; } return s; }
+/* ---------- lo que comparten todos los planetas ---------- */
+const ESFERA = `
+const float PI=3.14159265;
+vec2 uvDe(vec3 w){ return vec2(atan(w.x,w.z)/(2.*PI)+.5, .5-asin(clamp(w.y,-1.,1.))/PI); }
+/* la costura del mapa salta de 1 a 0: se corrige la derivada para que no salga una raya */
+vec4 lee(sampler2D s, vec2 uv){ vec2 a=dFdx(uv), b=dFdy(uv); a.x-=round(a.x); b.x-=round(b.x); return textureGrad(s,uv,a,b); }
+vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
+vec3 revela(vec3 x){ return pow(aces(x),vec3(1./2.2)); }
+vec3 este(vec3 w, mat3 M){ return normalize(vec3(w.z,0.,-w.x)+1e-5)*M; }
+/* inclina la superficie según lo que sube o baja el mapa */
+vec3 relieve(sampler2D s, vec2 uv, vec3 n, vec3 w, mat3 M, float k, float e){
+  vec3 E=este(w,M), N=cross(n,E); float c=max(.25,sqrt(1.-w.y*w.y));
+  float x=lee(s,uv+vec2(e,0.)).r-lee(s,uv-vec2(e,0.)).r, y=lee(s,uv-vec2(0.,e*2.)).r-lee(s,uv+vec2(0.,e*2.)).r;
+  return normalize(n-k*(E*x/c+N*y)); }
+/* el aire: por fuera del disco, más vivo donde pega el sol y rojizo donde se pone */
+vec4 aire(vec2 q, float d, vec3 L, vec3 color, vec3 ocaso, float grueso){
+  vec3 b=vec3(q/max(d,1e-4),0.); float s=dot(b,L), h=max(0.,d-1.)/grueso;
+  float dens=(exp(-h*1.)*.75+exp(-h*.28)*.12)*smoothstep(.985,1.004,d)*smoothstep(-.42,.55,s)*smoothstep(1.46,1.08,d);
+  vec3 c=mix(ocaso,color,smoothstep(-.05,.5,s+max(0.,L.z)*.5))*dens; return vec4(c,0.); }
 `;
 
-/* ---------- el planeta ---------- */
-function planeta(cv, sitio, estado) {
-  const m = motorGL(cv); if (!m) return null; const { gl } = m, W = 1024, H = 512;
-  const cuece = salida => {
-    const prog = m.programa(RUIDO + `
-    void main(){ float lon=(v.x-.5)*6.2831853, lat=(v.y-.5)*3.14159265; vec3 w=vec3(cos(lat)*sin(lon),sin(lat),cos(lat)*cos(lon));
-      float h=fbm(w*1.9)+.35*fbm(w*6.); float tierra=smoothstep(.02,.07,h);
-      ${salida === 0 ? `vec3 mar=mix(vec3(.006,.05,.13),vec3(.015,.20,.30),smoothstep(-.25,.03,h));
-      vec3 suelo=mix(vec3(.05,.20,.13),vec3(.34,.24,.17),smoothstep(.07,.3,h)); suelo=mix(suelo,vec3(.75,.80,.86),smoothstep(.62,.85,abs(w.y)+h*.4));
-      sale=vec4(mix(mar,suelo,tierra),tierra);`
-      : `float nube=smoothstep(.02,.42,fbm(w*3.1+fbm(w*2.)*1.3));
-      float ciudad=smoothstep(.10,.42,ru(w*9.))*smoothstep(.22,.55,ru(w*46.)+.15)*tierra*(1.-smoothstep(.55,.75,abs(w.y)));
-      float e=.012; vec3 este=vec3(cos(lon),0.,-sin(lon)), norte=cross(w,este); float a=fbm(w*7.);
-      vec2 d=vec2(fbm((w+este*e)*7.)-a, fbm((w+norte*e)*7.)-a)*6.*tierra;
-      sale=vec4(nube,ciudad,clamp(d*.5+.5,0.,1.));`} }`);
-    const t = m.textura(W, H, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null, true), f = gl.createFramebuffer();
-    gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.viewport(0, 0, W, H); prog({}); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(f); return t;
-  };
-  const A = cuece(0), B = cuece(1);
-  const dibuja = m.programa(`
-  uniform sampler2D uA,uB; uniform vec2 uTam,uC; uniform float uR,uT,uLinea,uDpr;
-  vec2 bola(vec3 w){ return vec2(atan(w.x,w.z)/6.2831853+.5, asin(clamp(w.y,-1.,1.))/3.14159265+.5); }
+/* ---------- la Tierra ---------- */
+function tierra(cv, sitio, estado) {
+  const m = motorGL(cv); if (!m) return null; const { gl } = m;
+  const dibuja = m.programa(ESFERA + `
+  uniform sampler2D uDia,uNube,uLuz,uMar,uLuna; uniform vec2 uTam,uC; uniform vec3 uL; uniform float uR,uT,uLinea,uDpr,uVe; uniform mat3 uM;
+  vec4 mitad(vec2 uv, float k){ return lee(uMar,vec2(uv.x,clamp(uv.y,.003,.997)*.5+k)); }
   void main(){
-   vec2 px=vec2(gl_FragCoord.x,uTam.y*uDpr-gl_FragCoord.y)/uDpr;
-   float linea=uTam.x*(1.-uLinea*1.16+.08), dia=smoothstep(-14.,14.,px.x-linea);
-   vec3 L=normalize(vec3(.62,.34,.55));
-   vec2 q=(px-uC)/uR; q.y=-q.y; float d=length(q);
-   vec3 aire=mix(vec3(.16,.14,.55),vec3(.25,.62,.95),dia);
-   vec3 col=aire*exp(-max(d-1.,0.)*11.)*smoothstep(.96,1.02,d)*(.5+.7*max(0.,dot(normalize(vec3(q,.2)),L)));
-   float alfa=clamp(max(col.r,max(col.g,col.b)),0.,1.);
-   if(d<1.){
-    vec3 n=vec3(q,sqrt(1.-d*d)); float a=uT*.045+1.2, inc=.35;
-    mat3 G=mat3(cos(a),0.,sin(a),0.,1.,0.,-sin(a),0.,cos(a)), I=mat3(1.,0.,0.,0.,cos(inc),-sin(inc),0.,sin(inc),cos(inc)); vec3 w=G*I*n;
-    vec2 uv=bola(w); vec4 s=texture(uA,uv), x=texture(uB,uv); float nube=texture(uB,uv+vec2(uT*.0016,0.)).r;
-    vec3 nn=normalize(n-vec3(x.b*2.-1.,x.a*2.-1.,0.)*.8);
-    float luz=max(0.,dot(nn,L)), brillo=pow(max(0.,dot(reflect(-L,n),vec3(0.,0.,1.))),40.)*(1.-s.a);
-    vec3 cDia=s.rgb*(.10+1.5*luz)+vec3(.8,.9,1.)*brillo*.6; cDia=mix(cDia,vec3(.95,.97,1.)*(.14+1.05*luz),nube*.85);
-    vec3 cNoche=s.rgb*.34*(.3+max(0.,dot(nn,normalize(vec3(-.7,.45,.5)))))+vec3(1.,.66,.34)*x.g*2.1*(1.-nube*.8)+vec3(.012,.016,.035)*nube;
-    vec3 c=mix(cNoche,cDia,dia)+aire*pow(1.-n.z,2.6)*(.35+.5*dia);
-    c+=vec3(1.,.50,.42)*smoothstep(.45,1.,dot(n,normalize(vec3(1.,.15,-.12))))*(1.-dia)*1.3;
-    float k=smoothstep(1.,1.-1.5/uR,d); col=mix(col,c,k); alfa=max(alfa,k);
-   }
-   float la=uT*.11+2.3; vec3 lp=vec3(cos(la)*1.3,sin(la)*.50+.12,sin(la)*1.2);
-   vec2 o=(q-lp.xy)/.16; float dm=length(o);
-   if(dm<1.&&(lp.z>0.||d>1.)){ vec3 n=vec3(o,sqrt(1.-dm*dm)); vec2 uv=bola(n.zxy)*vec2(1.6,1.); vec4 x=texture(uB,uv);
-     vec3 nn=normalize(n+vec3(x.b*2.-1.,x.a*2.-1.,0.)*1.2); float luz=max(0.,dot(nn,L));
-     vec3 c=vec3(.55,.54,.57)*(.55+.55*x.r+.6*texture(uA,uv).g)*(.09+1.1*luz*mix(.55,1.,dia)); float k=smoothstep(1.,.93,dm); col=mix(col,c,k); alfa=max(alfa,k); }
-   float borde=(exp(-abs(px.x-linea)/2.5)*.55+exp(-abs(px.x-linea)/22.)*.10)*step(.005,uLinea)*step(uLinea,.995)*smoothstep(0.,uTam.y*.12,px.y)*smoothstep(uTam.y,uTam.y*.88,px.y);
-   col+=vec3(1.,.55,.48)*borde; alfa=clamp(alfa+borde,0.,1.);
-   col=pow(col/(1.+col*.18),vec3(.8));
-   sale=vec4(min(col,vec3(1.))*step(.003,alfa),alfa);
+   vec2 px=vec2(gl_FragCoord.x,uTam.y*uDpr-gl_FragCoord.y)/uDpr, q=(px-uC)/uR; q.y=-q.y;
+   float d=length(q); vec3 n=d<1.?vec3(q,sqrt(1.-d*d)):vec3(q/d,0.), w=uM*n; vec2 uv=uvDe(w);
+   vec3 E=este(w,uM), N=cross(n,E); float co=max(.25,sqrt(1.-w.y*w.y));
+   vec2 un=uv+vec2(uT*.0011,0.), so=vec2(dot(uL,E)/co,-dot(uL,N)*2.)*.0035;
+   float mar=mitad(uv,0.).r, h1=mitad(uv+vec2(.0014,0.),.5).r-mitad(uv-vec2(.0014,0.),.5).r, h2=mitad(uv-vec2(0.,.0028),.5).r-mitad(uv+vec2(0.,.0028),.5).r;
+   vec3 nn=normalize(n-2.2*(E*h1/co+N*h2));
+   float nube=lee(uNube,un).r, sombra=lee(uNube,un+so).r, ng=dot(n,uL), nl=max(0.,mix(ng,dot(nn,uL),smoothstep(-.02,.2,ng)));
+   vec3 sol=mix(vec3(1.,.40,.18),vec3(1.,.96,.90),smoothstep(-.02,.22,ng))*2.7;
+   vec3 suelo=pow(lee(uDia,uv).rgb,vec3(2.2)); suelo=mix(suelo*1.25,suelo*vec3(.75,1.05,1.25)+vec3(.0,.004,.012),mar);
+   vec3 c=suelo*sol*nl*(1.-.6*sombra);
+   vec3 H=normalize(uL+vec3(0.,0.,1.)); float nh=max(0.,dot(n,H)), fr=pow(1.-n.z,4.);
+   /* el brillo del mar: ancho, tenue y roto por las olas; nunca una mancha blanca */
+   float ola=.55+.9*lee(uNube,uv*vec2(7.,5.)+uT*.002).r;
+   c+=sol*vec3(.75,.9,1.)*mar*(1.-nube)*smoothstep(0.,.2,ng)*(pow(nh,60.)*.030*ola+pow(nh,9.)*.012+fr*.05);
+   float bulto=lee(uNube,un-so*1.4).r-nube;
+   c=mix(c,sol*(max(0.,ng*.62+.02-bulto*.22)),clamp(nube*1.25,0.,.96));
+   float noche=smoothstep(.06,-.14,ng), l=max(0.,lee(uLuz,uv).r-.10)*1.1, halo=max(0.,textureLod(uLuz,uv,4.).r-.05);
+   c+=noche*(vec3(1.,.60,.26)*(l*l*2.6+l*.5)+vec3(1.,.42,.16)*halo*.55)*(1.-nube*.8);
+   c+=noche*(suelo*vec3(.05,.07,.13)+vec3(.0022,.0034,.0085)*(1.+nube*5.));
+   float borde=pow(1.-n.z,2.6); c+=mix(vec3(.9,.28,.08),vec3(.10,.30,.95),smoothstep(-.02,.30,ng))*borde*smoothstep(-.18,.35,ng)*.95+vec3(.02,.05,.14)*borde*.5;
+   float k=smoothstep(1.+.7/uR,1.-.7/uR,d);
+   vec4 a=aire(q,d,uL,vec3(.16,.42,1.1),vec3(1.1,.34,.12),.028); a.rgb+=vec3(.012,.03,.09)*exp(-max(0.,d-1.)*14.)*smoothstep(.985,1.004,d);
+   vec3 col=a.rgb*(1.-k)+c*k; float alfa=k;
+   /* la Luna */
+   float la=uT*.075+2.5; vec3 lp=vec3(cos(la)*1.30,sin(la)*.42+.20,sin(la)*1.2); vec2 o=(q-lp.xy)/.125; float dm=length(o);
+   vec3 nm=dm<1.?vec3(o,sqrt(1.-dm*dm)):vec3(o/dm,0.); vec2 ul=uvDe(nm.xyz); ul.x+=.1; float hm=lee(uLuna,ul).r;
+   if(dm<1.02&&(lp.z>0.||d>1.)){ mat3 I=mat3(1.); vec3 r=relieve(uLuna,ul,nm,nm,I,1.6,.004);
+     float s=max(0.,dot(r,uL))*smoothstep(-.02,.1,dot(nm,uL)); vec3 g=vec3(.62,.60,.58)*(.28+.62*hm)*(s*2.3+.012); float km=smoothstep(1.+.7/(uR*.125),1.-.7/(uR*.125),dm); col=mix(col,g,km); alfa=max(alfa*(1.-km)+km,km); }
+   /* la raya de luz que cambia el idioma */
+   float x=abs(px.x-uLinea); col+=vec3(1.,.36,.26)*(exp(-x/2.)*.5+exp(-x/26.)*.07)*step(-8.,uLinea)*step(uLinea,uTam.x+8.)*smoothstep(0.,uTam.y*.12,px.y)*smoothstep(uTam.y,uTam.y*.88,px.y);
+   col=revela(col*uVe); alfa*=uVe; sale=vec4(col,clamp(max(alfa,max(col.r,max(col.g,col.b))),0.,1.));
   }`);
+  let T = null, ve = 0;
   const l = lienzo(cv, p => {
-    estado.paso(p);
-    const h = hueco(cv, sitio), R = Math.min(h.w * .35, h.h * .44);
+    estado.paso(p); if (!T) return;
+    ve = QUIETO.matches ? 1 : Math.min(1, ve + p.dt * 1.4);
+    const h = hueco(cv, sitio), R = Math.min(h.w * .37, h.h * .45), linea = p.ancho * (1 - estado.luz * 1.16 + .08);
+    const x = Math.max(-.60, Math.min(.90, (linea - h.x) / R)), sf = Math.sqrt(1 - x * x), giro = -1.15 - p.t * .02;
     gl.viewport(0, 0, cv.width, cv.height);
-    dibuja({ uA: A, uB: B, uTam: [p.ancho, p.alto], uC: [h.x, h.y], uR: R, uT: p.t, uLinea: estado.luz, uDpr: p.dpr });
-  });
-  cv.parentElement.classList.add('vivo');
+    dibuja({ ...T, uTam: [p.ancho, p.alto], uC: [h.x, h.y], uR: R, uT: p.t, uLinea: barridoVivo(estado) ? linea : -99, uDpr: p.dpr, uVe: ve, uL: [sf * .94, sf * .34, -x], uM: mira(giro, .28, .30) });
+  }, { tope: 2 });
+  const listo = () => cv.parentElement.classList.add('vivo');
+  Promise.all([m.imagen('img/tierra-dia.webp', true), ...['tierra-nubes', 'tierra-luces', 'tierra-mar', 'crateres'].map(n => m.imagen(`img/${n}.webp`))])
+    .then(([uDia, uNube, uLuz, uMar, uLuna]) => { T = { uDia, uNube, uLuz, uMar, uLuna }; listo(); l.pinta(); }).catch(() => {});
   return l;
+}
+const barridoVivo = e => e.luz > .002 && e.luz < .998;
+/* de cómo lo ves a cómo gira: giro sobre su eje, eje hacia ti, eje de lado */
+function mira(giro, hacia, lado) {
+  const [c, s, C, S, k, z] = [Math.cos(giro), Math.sin(giro), Math.cos(hacia), Math.sin(hacia), Math.cos(lado), Math.sin(lado)];
+  return new Float32Array([c * k - s * S * z, -c * z - s * S * k, s * C, C * z, C * k, S, -s * k - c * S * z, s * z - c * S * k, c * C]);
 }
 
 /* ---------- el agujero negro ---------- */

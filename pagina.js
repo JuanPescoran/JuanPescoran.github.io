@@ -11,11 +11,13 @@ const azar = semilla => () => (semilla = (semilla * 16807) % 2147483647) / 21474
 
 /* ---------- idioma, con amanecer ---------- */
 let lengua = 'es';
+const alTraducir = [];
 function traduce(el, l) { el.dataset.es ??= el.innerHTML; el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.es; }
 function aplica(l) {
   lengua = l; document.documentElement.lang = l;
   $$('[data-en]').forEach(e => traduce(e, l));
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  alTraducir.forEach(f => f());
 }
 let barrido = null;
 const portada = $('#portada');
@@ -68,114 +70,149 @@ $('#alba').onclick = $('#mundo').onclick = () => cambia(lengua === 'es' ? 'en' :
 const pedido = new URLSearchParams(location.search).get('lang');
 aplica(['es', 'en'].includes(pedido) ? pedido : (navigator.language || 'es').startsWith('es') ? 'es' : 'en');
 estado.luz = lengua === 'en' ? 1 : 0;
-elPlaneta = planeta($('#planeta'), $('#mundo'), estado);
+elPlaneta = tierra($('#planeta'), $('#mundo'), estado);
 
 /* ---------- constelaciones: cada una con la forma de lo que hace ---------- */
+const fila = (...p) => p.slice(1).map((x, i) => [p[i], x]);
 const CIELOS = {
-  pgso: [[[8, 60], [28, 38], [45, 85], [62, 12], [78, 98], [94, 40], [112, 60]], [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]]],
-  macetech: [[[28, 62], [92, 62], [80, 108], [40, 108], [60, 62], [60, 36], [28, 20], [94, 10]], [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [5, 7]]],
-  mushroom: [[[6, 76], [114, 76], [92, 102], [26, 102], [58, 76], [58, 10], [96, 64]], [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 4]]],
-  bondcalc: [[[14, 10], [14, 104], [112, 104], [34, 24], [56, 58], [80, 74], [110, 82]], [[0, 1], [1, 2], [3, 4], [4, 5], [5, 6]]],
-  game4u: [[[14, 46], [40, 30], [80, 30], [106, 46], [110, 92], [88, 96], [72, 72], [48, 72], [32, 96], [10, 92]], [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 0]]],
-  falta: [[[60, 8], [74, 44], [112, 44], [82, 68], [94, 106], [60, 83], [26, 106], [38, 68], [8, 44], [46, 44]], [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 0]]],
+  /* la voz entra revuelta, pasa por la reja y sale en calma */
+  pgso: [[[10, 100], [32, 62], [52, 142], [76, 28], [100, 164], [124, 58], [150, 96], [176, 22], [176, 168], [202, 96], [232, 84], [262, 104], [310, 95]], [...fila(0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12), [7, 8]], [3, 7, 8, 12]],
+  /* la fragua en medio y los oficios que salieron de ella */
+  skills: [[[160, 96], [64, 40], [254, 38], [106, 156], [28, 108], [212, 158], [294, 104], [158, 24]], [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [1, 4], [2, 6]], [0]],
+  /* un pedido, cuatro formas de organizarse, una revisión y un solo cambio */
+  kallpa: [[[14, 95], [112, 22], [94, 68], [134, 68], [92, 110], [130, 102], [116, 132], [84, 170], [114, 170], [144, 170], [232, 95], [306, 95]], [[0, 1], [1, 10], [0, 2], [2, 3], [3, 10], [0, 4], [4, 5], [5, 6], [6, 4], [5, 10], [0, 7], [7, 8], [8, 9], [9, 10], [10, 11]], [0, 10, 11]],
+  cerebro: [[[62, 120], [48, 84], [70, 46], [112, 24], [160, 16], [210, 28], [250, 58], [266, 98], [240, 128], [198, 134], [184, 170], [158, 146], [106, 142], [124, 72], [98, 98], [172, 66], [214, 88]], [...fila(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0), [3, 13], [13, 14], [4, 15], [15, 16], [13, 15]], [4, 13, 15, 7]],
+  /* una pluma que escribe */
+  taller: [[[92, 158], [58, 92], [82, 30], [140, 24], [152, 84], [98, 88], [132, 172], [168, 152], [204, 172], [240, 152], [276, 168], [308, 150]], [...fila(0, 1, 2, 3, 4, 0, 5), ...fila(0, 6, 7, 8, 9, 10, 11)], [0, 2, 11]],
+  falta: [[[160, 14], [181, 71], [240, 71], [193, 107], [211, 166], [160, 130], [109, 166], [127, 107], [80, 71], [139, 71]], fila(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0), [0, 2, 4, 6, 8]],
 };
-document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="halo"><stop offset="0" stop-color="#cfdcff" stop-opacity=".8"/><stop offset="1" stop-color="#7d8cff" stop-opacity="0"/></radialGradient><radialGradient id="halo-coral"><stop offset="0" stop-color="#ffb4a6" stop-opacity=".8"/><stop offset="1" stop-color="#ff7c66" stop-opacity="0"/></radialGradient></defs></svg>');
-const verSVG = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('espera'); verSVG.unobserve(e.target); } }), { threshold: .2 });
+document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="halo"><stop offset="0" stop-color="#dfe8ff" stop-opacity=".85"/><stop offset=".25" stop-color="#9db2ff" stop-opacity=".32"/><stop offset="1" stop-color="#7d8cff" stop-opacity="0"/></radialGradient><radialGradient id="halo-coral"><stop offset="0" stop-color="#ffd0c4" stop-opacity=".85"/><stop offset=".25" stop-color="#ff9a88" stop-opacity=".32"/><stop offset="1" stop-color="#ff7c66" stop-opacity="0"/></radialGradient></defs></svg>');
+const verSVG = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('espera', !e.isIntersecting && e.boundingClientRect.top > 0)), { threshold: .15 });
 for (const s of $$('svg[data-c]')) {
-  const [p, l] = CIELOS[s.dataset.c];
-  s.innerHTML = l.map(([a, b]) => `<line pathLength="1" x1="${p[a][0]}" y1="${p[a][1]}" x2="${p[b][0]}" y2="${p[b][1]}"/>`).join('') +
-    p.map(([x, y], i) => `<circle class="halo" cx="${x}" cy="${y}" r="${i % 3 ? 7 : 11}"/><circle cx="${x}" cy="${y}" r="${i % 3 ? 1.8 : 2.8}"/>`).join('');
-  const li = s.closest('li'); if (!QUIETO.matches) { li.classList.add('espera'); verSVG.observe(li); }
+  const [p, l, grandes] = CIELOS[s.dataset.c], a = azar(s.dataset.c.length * 97 + 13);
+  const linea = (c, extra) => ([i, j], n) => `<line class="${c}" pathLength="1" style="--n:${n}" x1="${p[i][0]}" y1="${p[i][1]}" x2="${p[j][0]}" y2="${p[j][1]}"/>`;
+  const estrella = ([x, y], i) => { const g = grandes.includes(i), r = g ? 3.1 : 1.5 + a() * .7, h = g ? 21 : 9 + a() * 4;
+    return `<g class="estrella" style="--n:${i}"><circle class="halo" cx="${x}" cy="${y}" r="${h}"/>${g ? `<path class="rayo" d="M${x - 17} ${y}L${x} ${y - 1}L${x + 17} ${y}L${x} ${y + 1}ZM${x} ${y - 17}L${x + 1} ${y}L${x} ${y + 17}L${x - 1} ${y}Z"/>` : ''}<circle cx="${x}" cy="${y}" r="${r}"/></g>`; };
+  s.innerHTML = l.map(linea('')).join('') + l.map(linea('pulso')).join('') + p.map(estrella).join('');
+  if (!QUIETO.matches) { const li = s.closest('li'); li.classList.add('espera'); verSVG.observe(li); }
 }
 
-/* ---------- la galaxia: hecha de estrellas sueltas. Se pinta una vez y gira con CSS ---------- */
+/* ---------- las ocho skills: cada estrella cuenta la suya ---------- */
 {
-  const c = $('#galaxia'), g = c.getContext('2d'), a = azar(77), N = 900; c.width = c.height = N;
-  g.translate(N / 2, N / 2); g.globalCompositeOperation = 'lighter';
-  const mancha = (x, y, r, color) => { const m = g.createRadialGradient(x, y, 0, x, y, r); m.addColorStop(0, color); m.addColorStop(1, color.slice(0, 7) + '00'); g.fillStyle = m; g.fillRect(x - r, y - r, r * 2, r * 2); };
-  const gauss = () => (a() + a() + a() - 1.5);
-  const punto = () => { const r = a() ** 1.2 * 420, th = ((a() * 2) | 0) * Math.PI + Math.log(1 + r / 45) * 2.7 + gauss() * (.34 + 22 / (r + 40)); return [r, Math.cos(th) * r, Math.sin(th) * r]; };
-  for (let i = 0; i < 700; i++) { const [r, x, y] = punto(); mancha(x, y, 14 + a() * 30, r < 110 ? '#ffd8cc0b' : a() < .3 ? '#b070e010' : '#5a78e00d'); }
-  mancha(0, 0, 130, '#ffe6dc66'); mancha(0, 0, 40, '#ffffffcc');
-  for (let i = 0; i < 9000; i++) {
-    const [r, x, y] = punto();
-    g.globalAlpha = Math.max(0, (.2 + a() * .6) * (1 - r / 450)); g.fillStyle = r < 90 ? '#ffe4da' : a() < .2 ? '#e0b8ff' : '#b4c6ff';
-    const t = a() ** 4 * 2.8 + .8; g.fillRect(x, y, t, t);
-  }
-}
-
-/* ---------- planetas pequeños: cada uno se calcula una vez, con la misma luz ---------- */
-function ruido2(semilla) {
-  const a = azar(semilla), G = Array.from({ length: 4096 }, a), s = u => u * u * (3 - 2 * u);
-  const ru = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = s(x - i), h = s(y - j), v = (p, q) => G[((q & 63) << 6) | (p & 63)]; return (v(i, j) * (1 - f) + v(i + 1, j) * f) * (1 - h) + (v(i, j + 1) * (1 - f) + v(i + 1, j + 1) * f) * h; };
-  return (x, y) => ru(x, y) * .55 + ru(x * 2.1 + 5, y * 2.1) * .3 + ru(x * 4.7, y * 4.7 + 9) * .15;
-}
-const PINTAS = [ /* claro, oscuro, franjas, cráteres, anillo */
-  { c: [110, 190, 200], o: [20, 60, 100] }, { c: [240, 170, 120], o: [110, 40, 50], f: 7 }, { c: [180, 150, 255], o: [50, 30, 110], f: 4, anillo: 1 }, { c: [255, 205, 190], o: [150, 60, 90] },
-  { c: [200, 200, 210], o: [70, 70, 90], h: 1 }, { c: [215, 190, 255], o: [70, 50, 130], h: 1 }, { c: [180, 220, 255], o: [40, 70, 130], h: 1 }, { c: [255, 190, 170], o: [120, 50, 60], h: 1 },
-];
-function esfera(i, N = 224) {
-  const P = PINTAS[i], e = document.createElement('canvas'); e.width = e.height = N; const g = e.getContext('2d'), im = g.createImageData(N, N), d = im.data, n = ruido2(131 + i * 17);
-  const R = P.anillo ? N * .31 : N * .47, L = [-.6, .45, .66];
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const u = (x - N / 2 + .5) / R, v = -(y - N / 2 + .5) / R, q = u * u + v * v; if (q > 1.05) continue;
-    const z = Math.sqrt(Math.max(0, 1 - q)), lon = Math.atan2(u, z), lat = Math.asin(Math.max(-1, Math.min(1, v)));
-    let m = n(lon * 3 + 9, lat * 3 + 9);
-    m = P.f ? .5 + .5 * Math.sin(lat * P.f * 2 + m * 5) : Math.max(0, Math.min(1, (m - .5) * 2.4 + .5));
-    let nx = u, ny = v;
-    if (P.h) { const h0 = n(u * 5 + 3, v * 5 + 3); nx += (n(u * 5 + 3.12, v * 5 + 3) - h0) * 4; ny += (n(u * 5 + 3, v * 5 + 3.12) - h0) * 4; }
-    const l = Math.hypot(nx, ny, z), luz = Math.max(0, (nx * L[0] + ny * L[1] + z * L[2]) / l), f = .08 + 1.1 * luz, borde = Math.pow(1 - z, 3) * .7, k = (y * N + x) * 4;
-    for (let c = 0; c < 3; c++) d[k + c] = Math.min(255, (P.o[c] + (P.c[c] - P.o[c]) * m) * f + P.c[c] * borde * luz);
-    d[k + 3] = 255 * Math.max(0, Math.min(1, (1 - Math.sqrt(q)) * R));
-  }
-  g.putImageData(im, 0, 0);
-  if (P.anillo) {
-    const aro = (desde, hasta) => { for (let j = 0; j < 9; j++) { g.strokeStyle = `rgba(215,200,255,${.55 - (j % 3) * .15})`; g.lineWidth = 1.6; g.beginPath(); g.ellipse(N / 2, N / 2, R * (1.3 + j * .033), R * (.34 + j * .009), -.3, desde, hasta); g.stroke(); } };
-    g.globalCompositeOperation = 'destination-over'; aro(Math.PI, 2 * Math.PI); g.globalCompositeOperation = 'source-over'; aro(0, Math.PI);
-  }
-  return e;
-}
-const ESFERAS = PINTAS.map((_, i) => esfera(i));
-for (const c of $$('canvas[data-esfera]')) { c.width = c.height = 224; c.getContext('2d').drawImage(ESFERAS[+c.dataset.esfera], 0, 0); }
-
-/* ---------- el sistema solar ---------- */
-{
-  const cv = $('#solar'), g = cv.getContext('2d'), botones = $$('#orbitas button'), paradas = $$('.paradas li'), a = azar(5);
-  const cinturon = Array.from({ length: 240 }, () => ({ a: a() * 6.283, r: .65 + a() * .07, t: a() * 1.6 + .5, o: .2 + a() * .5 }));
-  const P = [{ r: .29, v: .11, a: 2.5, t: 32 }, { r: .50, v: .075, a: .5, t: 36 }, { r: .82, v: .05, a: 3.9, t: 56 }, { r: 1, v: .03, a: 5.6, t: 36 }];
-  let elegido = 2, motor = null;
-  const elige = i => { elegido = i; paradas.forEach((l, j) => l.classList.toggle('activa', i === j)); motor?.pinta(); };
-  motor = lienzo(cv, p => {
-    const W = p.ancho, H = p.alto, cx = W / 2, cy = H / 2, Rx = Math.max(1, Math.min(W / 2 - 28, H * .85)), Ry = Math.max(1, Math.min(H / 2 - 30, Rx * .72));
-    g.setTransform(p.dpr, 0, 0, p.dpr, 0, 0); g.clearRect(0, 0, W, H);
-    P.forEach((o, i) => { g.strokeStyle = i === elegido ? '#c3ceffaa' : '#8ea2ff40'; g.lineWidth = 1; g.setLineDash(i === 3 ? [3, 7] : []); g.beginPath(); g.ellipse(cx, cy, Rx * o.r, Ry * o.r, 0, 0, 6.283); g.stroke(); });
-    g.setLineDash([]); g.fillStyle = '#cfc6e8';
-    for (const c of cinturon) { const an = c.a + p.t * .02; g.globalAlpha = c.o; g.fillRect(cx + Math.cos(an) * Rx * c.r, cy + Math.sin(an) * Ry * c.r, c.t, c.t); }
-    g.globalAlpha = 1;
-    const S = Math.max(1, Math.min(W, H) * .2), sol = g.createRadialGradient(cx, cy, 0, cx, cy, S * 1.1);
-    sol.addColorStop(0, '#fff'); sol.addColorStop(.16, '#fff1ea'); sol.addColorStop(.24, '#ff9a80'); sol.addColorStop(.4, '#c2406a66'); sol.addColorStop(1, '#4a105000');
-    g.fillStyle = sol; g.beginPath(); g.arc(cx, cy, S * (1 + .03 * Math.sin(p.t * 2)), 0, 6.283); g.fill();
-    P.forEach((o, i) => { const x = cx + Math.cos(o.a) * Rx * o.r, y = cy + Math.sin(o.a) * Ry * o.r, flota = Math.sin(p.t * o.v * 14 + i) * 2.5, t = o.t * (W < 500 ? .9 : 1.3) * (i === elegido ? 1.2 : 1);
-      g.save(); g.translate(x, y + flota); g.rotate(Math.atan2(cy - y, cx - x) - Math.atan2(-.45, -.6)); g.drawImage(ESFERAS[i], -t / 2, -t / 2, t, t); g.restore();
-      botones[i].style.transform = `translate(${x - 24}px,${y - 24}px)`; });
-  }, { tope: 2 });
-  botones.forEach((b, i) => b.onclick = () => elige(i));
-  paradas.forEach((l, i) => l.addEventListener('pointerenter', () => elige(i)));
-  elige(2);
-}
-
-/* ---------- la batería de lunas ---------- */
-{
-  let audio = null;
-  const golpe = tipo => {
-    audio ??= new (window.AudioContext || window.webkitAudioContext)(); audio.resume();
-    const t = audio.currentTime, sal = audio.createGain(); sal.connect(audio.destination);
-    const apaga = (desde, dura) => { sal.gain.setValueAtTime(desde, t); sal.gain.exponentialRampToValueAtTime(.001, t + dura); };
-    if (tipo === 'bombo' || tipo === 'tom') { const o = audio.createOscillator(); o.frequency.setValueAtTime(tipo === 'bombo' ? 150 : 240, t); o.frequency.exponentialRampToValueAtTime(tipo === 'bombo' ? 42 : 100, t + .25); apaga(.6, .4); o.connect(sal); o.start(t); o.stop(t + .4); return; }
-    const d = .5, b = audio.createBuffer(1, audio.sampleRate * d, audio.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1;
-    const s = audio.createBufferSource(), f = audio.createBiquadFilter(); s.buffer = b; f.type = 'highpass'; f.frequency.value = tipo === 'caja' ? 1200 : 6000; apaga(tipo === 'caja' ? .35 : .2, tipo === 'caja' ? .18 : .45); s.connect(f); f.connect(sal); s.start(t);
+  const T = { con: ['Con ella', 'With it'], sin: ['Sin ella', 'Without it'], hoy: ['Ahora', 'Now'], ayer: ['Antes', 'Before'] };
+  const OFICIOS = [
+    ['skill-forge', 'Hace las demás: entrevista, contrato, pruebas y medida.', 'Makes the others: interview, contract, tests and measurement.', [19, 9, 19, 'hoy', 'ayer'], '3 casos, con un juez que no sabía cuál era cuál.', '3 cases, with a judge who didn’t know which was which.'],
+    ['investigar', 'Dice si algo va o no va, con lo que está a favor y lo que está en contra.', 'Says whether something is worth it, with the evidence for and against.', [21, 12, 21, 'con', 'sin'], '4 casos, con un juez que no sabía cuál era cuál.', '4 cases, with a judge who didn’t know which was which.'],
+    ['exponer', 'Prepara la exposición: láminas, guion y las preguntas difíciles.', 'Prepares the talk: slides, script and the hard questions.', [22, 6, 22, 'con', 'sin'], '3 casos, con un juez que no sabía cuál era cuál.', '3 cases, with a judge who didn’t know which was which.'],
+    ['developer', 'Cambia el código, lo prueba y explica cada archivo.', 'Changes the code, tests it and explains every file.', [9, 3, 9, 'hoy', 'ayer'], 'Corregir un informe de seguridad. Lo califica un programa.', 'Fixing a security report. Graded by a program.'],
+    ['po', 'Convierte un pedido vago en uno claro y lo parte en pasos.', 'Turns a vague request into a clear one and splits it into steps.'],
+    ['frontend', 'Diseña páginas con una idea propia y las mira en movimiento. Esta la hice con ella.', 'Designs pages with an idea of their own and watches them move. I made this one with it.'],
+    ['estudiar', 'Enseña con casos hasta que los resuelves sin ayuda.', 'Teaches with cases until you solve them on your own.'],
+    ['tribunal', 'Pone a prueba una idea: qué la tumba, qué la sostiene y qué nadie dijo.', 'Puts an idea on trial: what sinks it, what holds it and what nobody said.'],
+  ];
+  const caja = $('#oficio'), figura = $('.figura'), puntos = CIELOS.skills[0];
+  const botones = OFICIOS.map((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', o[0]); b.style.left = puntos[i][0] / 3.2 + '%'; b.style.top = puntos[i][1] / 1.9 + '%'; b.onclick = () => elige(i); figura.appendChild(b); return b; });
+  let cual = 0;
+  const pinta = () => {
+    const o = OFICIOS[cual], en = lengua === 'en' ? 1 : 0, luces = (n, de) => `<i class="luces" aria-hidden="true">${Array.from({ length: de }, (_, i) => `<u class="${i < n ? 'si' : ''}" style="--n:${i}"></u>`).join('')}</i>`;
+    caja.innerHTML = `<h4>${o[0]}</h4><p>${o[1 + en]}</p>` + (o[3] ? `<dl>${[[o[3][0], o[3][3]], [o[3][1], o[3][4]]].map(([n, t]) => `<div><dt>${T[t][en]}</dt><dd>${luces(n, o[3][2])}<span>${n} ${en ? 'of' : 'de'} ${o[3][2]}</span></dd></div>`).join('')}</dl><p class="nota">${o[4 + en]}</p>` : '');
   };
-  for (const b of $$('[data-golpe]')) b.addEventListener('click', () => { golpe(b.dataset.golpe); b.classList.add('golpeada'); setTimeout(() => b.classList.remove('golpeada'), 90); });
+  const elige = i => { cual = i; botones.forEach((b, j) => b.setAttribute('aria-pressed', i === j)); pinta(); };
+  alTraducir.push(pinta); elige(1);
+}
+
+/* ---------- mundos explorados: la cámara avanza con la página ---------- */
+{
+  const cv = $('#viaje'), sec = $('#mundos'), paradas = $$('.paradas li');
+  const M = [
+    { tipo: 'construir', sol: [-.52, .50, .69], hacia: .22, lado: .30, vel: .055, g: 1, ancho: 1.75 },
+    { tipo: 'probar', sol: [-.60, .42, .68], hacia: .30, lado: -.28, vel: .07, g: 0, ancho: 1.5 },
+    { tipo: 'desplegar', sol: [-.55, .46, .70], hacia: .30, lado: .38, vel: .10, g: 0, ancho: 2.35, menos: .74 },
+    { tipo: 'dirigir', sol: [-.80, .50, .33], hacia: .20, lado: .20, vel: .06, g: 2, ancho: 1.6, menos: .90 },
+    { tipo: 'fundar', sol: [.80, .46, -.30], hacia: .10, lado: .15, vel: 0, g: 0, ancho: 1.9 },
+  ];
+  const a = azar(19), polvo = Array.from({ length: 260 }, () => [a() * 3.2 - 1.6, a() * 3.2 - 1.6, a(), a()]);
+  const F = nor([-.12, -.05, 1]);
+  let s = -1, sPrevio = -1;
+  /* el octavo que se levanta: tres ejes alrededor de una dirección que mira hacia ti, y por dónde sale la tapa */
+  const corte = t => { const D = nor([.40 + .05 * Math.sin(t * .23), .36 + .04 * Math.sin(t * .31), .84]), u = nor([-D[0] * D[1], 1 - D[1] * D[1], -D[2] * D[1]]), w = [D[1] * u[2] - D[2] * u[1], D[2] * u[0] - D[0] * u[2], D[0] * u[1] - D[1] * u[0]];
+    const K = [0, 1, 2].flatMap(k => { const a = Math.PI / 2 - k * 2.0944, c = Math.cos(a) * .8165, z = Math.sin(a) * .8165; return [0, 1, 2].map(i => D[i] * .57735 + z * u[i] + c * w[i]); });
+    const f = suaviza(.10, .90, .5 - .5 * Math.cos(t * .42)), x = suaviza(0, .45, f), y = suaviza(.12, 1, f); return { uK: new Float32Array(K), uX: f, uS: [D[0] * .3 * x + .50 * y, D[1] * .3 * x + .74 * y, D[2] * .3 * x] }; };
+  const motor = astros(cv, p => {
+    const W = p.ancho, H = p.alto, grande = W >= 860, tope = cv.getBoundingClientRect().top;
+    const c = paradas.map(l => { const r = l.getBoundingClientRect(); return r.top - tope + r.height / 2 - H / 2; });
+    let i = c.findLastIndex(x => x <= 0);
+    s = i < 0 ? -suaviza(0, 1.05, c[0] / H) : i === c.length - 1 ? i : i + suaviza(.24, .76, -c[i] / (c[i + 1] - c[i]));
+    if (QUIETO.matches) s = Math.round(Math.max(0, s));
+    paradas.forEach((l, j) => { const x = c[j] / H; l.style.opacity = x < 0 ? 1 - (grande ? suaviza(.22, .50, -x) : suaviza(.07, .20, -x)) : 1 - suaviza(.45, .75, x); });
+    const v = Math.min(1, Math.abs(s - sPrevio) / Math.max(p.dt, .008) * .35); sPrevio = s;
+    const sx = grande ? W * .69 : W * .5, sy = grande ? H * .5 : H * .345, R = grande ? Math.min(W * .19, H * .33) : Math.min(W * .375, H * .235), fx = grande ? W * .93 : W * .86, fy = grande ? H * .14 : H * .10;
+    const cuerpos = [];
+    for (let j = M.length - 1; j >= 0; j--) { const o = M[j], d = j - s; if (d > 2.4 || d < -.98) continue;
+      const k = d > 0 ? 1 / (1 + 4.2 * d) : 1 - d * .9, x = d > 0 ? fx + (sx - fx) * k : sx + d * d * -W * 1.35 + d * W * .15, y = d > 0 ? fy + (sy - fy) * k : sy + d * d * H * .22;
+      const g = o.tipo === 'fundar' ? .28 * Math.sin(p.t * .13) : o.g - p.t * o.vel;
+      cuerpos.push({ tipo: o.tipo, x, y, r: R * k * (o.menos || 1), t: p.t, alfa: d > 0 ? 1 - suaviza(1.3, 2.3, d) : 1 - suaviza(.55, .96, -d), sol: nor(o.sol), M: mira(g, o.hacia, o.lado), ancho: o.ancho, F, K: o.tipo === 'construir' ? corte(p.t + 4) : null });
+    }
+    const lluvia = datos => { let n = 0; const cam = s * .85 + p.t * .006;
+      for (const q of polvo) { let z = q[2] - cam; z -= Math.floor(z); const largo = v > .06 ? 5 : 1; for (let e = 0; e < largo; e++) { const zz = z + e * v * .02, k = .32 / (zz * 1.5 + .1), x = fx + q[0] * k * W * .7, y = fy + q[1] * k * H * .5; if (x < -9 || x > W + 9 || y < -9 || y > H + 9) continue; const f = Math.min(1, (1 - z) * 4) * Math.min(1, z * 9) * (1 - e / largo); datos.set([x, y, .55 + k * .5, .78, .86, 1, f * (.25 + q[3] * .55)], n++ * 7); } }
+      return n; };
+    return { cuerpos, polvo: lluvia };
+  });
+  if (motor) { sec.classList.add('vuela'); addEventListener('scroll', () => { if (QUIETO.matches) motor.pinta(); }, { passive: true }); }
+}
+
+/* ---------- lunas: se pasan con el dedo ---------- */
+{
+  const carril = $('#carril'), lis = [...carril.children], huecos = $$('.luna'), fases = $('#fases');
+  const TIPO = [['riego', .10, .25], ['rutas', .22, .15], ['cupones', .30, .12], ['contextos', .15, .2]], F = nor([.05, .12, .99]);
+  const b = azar(23), S = new Float32Array(Array.from({ length: 9 }, (_, i) => { const z = 1 - (i + .5) / 9 * 2, t = i * 2.4 + b() * .8, r = Math.sqrt(1 - z * z); return [Math.cos(t) * r, z, Math.sin(t) * r]; }).flat());
+  lis.forEach(() => fases.append(document.createElement('i')));
+  const centro = l => l.offsetLeft + l.offsetWidth / 2 - carril.clientWidth / 2;
+  const actual = () => { const x = carril.scrollLeft; return lis.reduce((m, l, i) => Math.abs(centro(l) - x) < Math.abs(centro(lis[m]) - x) ? i : m, 0); };
+  const marca = () => { const n = actual(); [...fases.children].forEach((f, i) => f.classList.toggle('llena', i === n)); lis.forEach((l, i) => l.classList.toggle('lejos', i !== n)); $('#antes').disabled = carril.scrollLeft < 8; $('#luego').disabled = carril.scrollLeft > carril.scrollWidth - carril.clientWidth - 8; };
+  const motor = astros($('#satelites'), p => {
+    const base = $('#satelites').getBoundingClientRect(), W = p.ancho;
+    const cuerpos = huecos.map((h, i) => { const r = h.getBoundingClientRect(), x0 = r.left - base.left + r.width / 2, x = W / 2 + (x0 - W / 2) * (W < 860 ? .74 : .92), y = r.top - base.top + r.height / 2, k = Math.min(1, Math.abs(x - W / 2) / Math.max(320, W * .6)), [tipo, hacia, lado] = TIPO[i];
+      return { tipo, x, y, r: Math.min(r.width, r.height) * .40 * (1 - .22 * k), t: p.t + i * 3, alfa: 1 - .45 * k, sol: nor([-.58, .48, .66]), M: mira((tipo === 'rutas' ? .3 * Math.sin(p.t * .12) : -p.t * .09) + (W / 2 - x) / 300, hacia, lado), ancho: 1.7, F, S }; });
+    return { cuerpos };
+  });
+  carril.addEventListener('scroll', () => { marca(); if (QUIETO.matches) motor?.pinta(); }, { passive: true }); new ResizeObserver(marca).observe(carril);
+  if (innerWidth >= 860) carril.scrollLeft = centro(lis[1]);
+  marca();
+  const ve = n => { const l = lis[Math.max(0, Math.min(lis.length - 1, actual() + n))]; carril.scrollTo({ left: centro(l), behavior: QUIETO.matches ? 'auto' : 'smooth' }); };
+  $('#antes').onclick = () => ve(-1); $('#luego').onclick = () => ve(1);
+}
+
+/* ---------- la bitácora: una foto de larga exposición que se abre al leer ---------- */
+{
+  const cv = $('#noche'), sec = $('#bitacora'), g = cv.getContext('2d'), a = azar(907);
+  const E = Array.from({ length: 560 }, () => ({ r: .02 + a() ** .62 * 1.5, a: a() * 6.283, l: .35 + a() * .65, g: .6 + a() ** 4 * 2, o: .26 + a() ** 2 * .74, c: a() < .16 ? '#ffb9a6' : a() < .5 ? '#a9c0ff' : '#eef2ff' }));
+  let abre = 0;
+  lienzo(cv, p => {
+    const W = p.ancho, H = p.alto, r = sec.getBoundingClientRect(), meta = Math.max(0, Math.min(1, (innerHeight * .75 - r.top) / Math.max(1, r.height - innerHeight * .25)));
+    abre += (meta - abre) * (QUIETO.matches ? 1 : 1 - Math.exp(-p.dt * 5));
+    const x = W * (W >= 860 ? .76 : .72), y = H * .34, D = Math.max(W, H);
+    g.setTransform(p.dpr, 0, 0, p.dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = 'round';
+    for (const e of E) { const R = e.r * D * .75, fin = e.a + p.t * .012 + abre * .5, largo = (.015 + abre * 1.15) * e.l; if (R - 4 > Math.hypot(Math.max(x, W - x), Math.max(y, H - y))) continue; g.strokeStyle = e.c; g.globalAlpha = e.o * (1 - abre * .28); g.lineWidth = e.g; g.beginPath(); g.arc(x, y, R, fin - largo, fin); g.stroke(); }
+    g.globalAlpha = 1;
+  }, { tope: 1.5 });
+}
+
+/* ---------- contacto: el dato se arma recién cuando alguien lo pide ---------- */
+{
+  const DATOS = { telefono: 'MTUwIDM1OSAzMTkgMTUr', correo: '' }, lee = k => atob(DATOS[k]).split('').reverse().join('');
+  const caja = $('#escapa'); let abierto = null;
+  const T = { copiar: ['Copiar', 'Copy'], listo: ['Copiado', 'Copied'], telefono: ['Llamar', 'Call'], correo: ['Escribir', 'Write'] }, en = () => lengua === 'en' ? 1 : 0;
+  const pinta = nuevo => {
+    if (!abierto) return; const v = lee(abierto), href = abierto === 'correo' ? 'mailto:' + v : 'tel:' + v.replace(/\s/g, '');
+    caja.innerHTML = `<p class="dato" aria-label="${v}">${[...v].map((c, i) => `<span aria-hidden="true" style="--n:${i};--x:${(v.length / 2 - i) * .55}ch">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</p><div><a class="accion" href="${href}">${T[abierto][en()]}</a><button type="button" class="copiar">${T.copiar[en()]}</button></div>`;
+    caja.classList.toggle('sale', nuevo && !QUIETO.matches);
+    caja.querySelector('.copiar').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(v); b.textContent = T.listo[en()]; } catch { getSelection().selectAllChildren(caja.querySelector('.dato')); } };
+  };
+  for (const b of $$('[data-dato]')) { if (!DATOS[b.dataset.dato]) { b.closest('li').remove(); continue; }
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'escapa');
+    b.onclick = () => { abierto = b.dataset.dato; $$('[data-dato]').forEach(o => o.setAttribute('aria-expanded', o === b)); pinta(true); caja.scrollIntoView({ block: 'nearest', behavior: QUIETO.matches ? 'auto' : 'smooth' }); }; }
+  alTraducir.push(() => pinta(false));
 }
 
 /* ---------- el final: agujero negro y salida por el blanco ---------- */

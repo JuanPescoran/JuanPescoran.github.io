@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Juan Pescoran · Ustedes traen la idea. Yo la despliego.</title>
-<meta name="description" content="Juan Pescoran, Lima. DevOps, backend y seguridad. Se suma a equipos de hackatón.">
+<meta name="description" content="Juan Pescoran, ingeniería de IA: agentes con límites, medidos y desplegados. Se suma a equipos de hackatón.">
 <meta property="og:title" content="Ustedes traen la idea. Yo la despliego.">
-<meta property="og:description" content="Juan Pescoran. DevOps, backend y seguridad. Busco equipo para la próxima hackatón.">
+<meta property="og:description" content="Juan Pescoran, ingeniería de IA. Busco equipo para la próxima hackatón.">
 <link rel="canonical" href="https://juanpescoran.vercel.app/">
-<meta property="og:image" content="https://juanpescoran.vercel.app/portada.jpg">
+<meta property="og:image" content="https://juanpescoran.vercel.app/portada.jpg?v=2">
 <meta property="og:url" content="https://juanpescoran.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#03030a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%230d2a44'/%3E%3Cpath d='M16 5a11 11 0 0 1 0 22c5-3 7-7 7-11s-2-8-7-11z' fill='%23ff9a88'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/tierra-dia.webp">
+<link rel="preload" as="image" href="img/tierra-luces.webp">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -20,8 +22,8 @@
   <a class="yo" href="#portada">Juan Pescoran</a>
   <nav class="anclas" aria-label="Secciones">
     <a href="#proyectos" data-en="Projects">Proyectos</a>
-    <a href="#recorrido" data-en="Journey">Recorrido</a>
-    <a href="#bitacora" data-en="Log">Bitácora</a>
+    <a href="#mundos" data-en="Worlds">Mundos</a>
+    <a href="#bitacora" data-en="How I think">Cómo pienso</a>
     <a href="#contacto" data-en="Contact">Contacto</a>
   </nav>
   <div class="lenguas" role="group" aria-label="Idioma / Language">
@@ -32,167 +34,177 @@
 
 <main>
 <section id="portada">
-  <canvas id="planeta" role="img" aria-label="Un planeta con su luna: de noche en español, de día en inglés"></canvas>
+  <canvas id="planeta" role="img" aria-label="La Tierra con la Luna: de noche en español, de día en inglés"></canvas>
   <div class="texto amanece">
     <h1 data-en="You bring the idea. I ship it.">Ustedes traen la idea. Yo la despliego.</h1>
-    <p data-en="I’m Juan, from Lima. DevOps, backend and security. I’m looking for a team for the next hackathon.">Soy Juan, de Lima. DevOps, backend y seguridad. Busco equipo para la próxima hackatón.</p>
+    <p data-en="I’m Juan and I do AI engineering: I build agents, set their limits and measure whether they really help. I’m looking for a team for the next hackathon.">Soy Juan y hago ingeniería de IA: construyo agentes, les pongo límites y mido si de verdad ayudan. Busco equipo para la próxima hackatón.</p>
   </div>
   <button type="button" id="mundo" aria-label="Tocar el planeta para cambiar de idioma / Tap the planet to switch language"></button>
   <div class="acciones amanece">
-    <a class="accion" href="https://www.linkedin.com/in/juanpescoran" data-en="Invite me to your team">Invítame a tu equipo</a>
+    <a class="accion" href="#contacto" data-en="Invite me to your team">Invítame a tu equipo</a>
     <button type="button" class="alba" id="alba" data-en="Back to night, en español">Que amanezca in English</button>
   </div>
 </section>
 
 <section id="proyectos">
-  <div class="nube" aria-hidden="true"><canvas id="galaxia"></canvas></div>
   <header class="titulo">
-    <h2 data-en="Every constellation is something I built">Cada constelación es algo que construí</h2>
-    <p data-en="University projects were team work: here is what part was mine.">Los de la universidad fueron en equipo: aquí está qué parte fue mía.</p>
+    <h2 data-en="Every constellation is something I’m building from scratch">Cada constelación es algo que construyo desde cero</h2>
   </header>
   <ul class="cielo">
     <li class="astro mayor">
-      <svg data-c="pgso" viewBox="0 0 120 120" aria-hidden="true"></svg>
+      <svg data-c="pgso" viewBox="0 0 320 190" aria-hidden="true"></svg>
       <div>
         <h3>PGSO</h3>
-        <p class="que" data-en="My 2026 thesis, team of two: I lead development, Lucio Yen leads the project.">Mi tesis (2026), en equipo de dos: soy jefe de desarrollo y Lucio Yen, jefe de proyecto.</p>
-        <p data-en="A Rust SDK that decides what an AI voice agent may do. It measures the voice without transcribing it and, with fixed rules, removes tools or asks for confirmation. Everything is logged.">Un SDK en Rust que decide qué puede hacer un agente de voz con IA. Mide la voz sin transcribirla y, con reglas fijas, quita herramientas o pide confirmación. Todo queda registrado.</p>
-        <p data-en="In simulated text episodes, restricted actions ran in 45 of 57 with a prompt-only limit and 0 of 59 with PGSO. It does not detect emotions.">En episodios simulados de texto, las acciones restringidas se ejecutaron en 45 de 57 con el límite solo en el prompt y en 0 de 59 con PGSO. No detecta emociones.</p>
-        <p class="ver"><a href="https://github.com/PGSO-Workspace/pgso-sdk" data-en="Code and 5 crates (0.2.0)">Código y 5 crates (0.2.0)</a> <a href="https://doi.org/10.5281/zenodo.24413934" data-en="Open data on Zenodo">Datos abiertos en Zenodo</a></p>
+        <p class="que" data-en="Decides what an AI voice agent is allowed to do, before it does it.">Decide qué puede hacer un agente de voz con IA, antes de que lo haga.</p>
+        <p data-en="A Rust SDK. It measures the voice without transcribing it and, with fixed rules, removes tools or asks for confirmation. It is my thesis, in a team of two: I lead development and Lucio Yen leads the project.">Un SDK en Rust. Mide la voz sin transcribirla y, con reglas fijas, quita herramientas o pide confirmación. Es mi tesis, en equipo de dos: soy jefe de desarrollo y Lucio Yen, jefe de proyecto.</p>
+        <p class="prueba"><b>45 <span data-en="of">de</span> 57 <i aria-hidden="true">→</i><span class="oculto" data-en=" down to "> a </span> 0 <span data-en="of">de</span> 59</b> <span data-en="restricted actions executed, with the limit only in the prompt and then with PGSO. Simulated text episodes.">acciones restringidas ejecutadas, con el límite solo en el prompt y después con PGSO. Episodios simulados de texto.</span></p>
+        <p class="ver"><a href="https://github.com/PGSO-Workspace/pgso-sdk" data-en="Code and 5 crates">Código y 5 crates</a> <a href="https://doi.org/10.5281/zenodo.24413934" data-en="Open data">Datos abiertos</a></p>
+      </div>
+    </li>
+    <li class="astro mayor fragua">
+      <div class="figura"><svg data-c="skills" viewBox="0 0 320 190" aria-hidden="true"></svg></div>
+      <div>
+        <h3 data-en="Skills for agents">Skills para agentes</h3>
+        <p class="que" data-en="Eight trades I teach an AI agent, written from scratch. Tap a star.">Ocho oficios que le enseño a un agente de IA, escritos desde cero. Toca una estrella.</p>
+        <div class="oficio" id="oficio" aria-live="polite"></div>
+        <noscript><p>skill-forge, investigar, exponer, developer, po, frontend, estudiar, tribunal.</p></noscript>
       </div>
     </li>
     <li class="astro">
-      <svg data-c="macetech" viewBox="0 0 120 120" aria-hidden="true"></svg>
+      <svg data-c="kallpa" viewBox="0 0 320 190" aria-hidden="true"></svg>
       <div>
-        <h3>Macetech <small>2025</small></h3>
-        <p data-en="Smart plant pots with sensors, watering and advice. Mine: 27 of 30 commits in the Python app beside the pot, 12 of 20 in the C# backend.">Macetas con sensores, riego y recomendaciones. Mío: 27 de 30 commits en la aplicación en Python que corre junto a la maceta y 12 de 20 en el backend en C#.</p>
-        <p class="ver"><a href="https://github.com/SevenSync/upc-pre-202510-1asi0572-2956-SevenSync-Edge-Application" data-en="Pot app">Aplicación de la maceta</a> <a href="https://github.com/JuanPescoran/Macetech-C4-DDD-Architecture" data-en="Architecture">Arquitectura</a></p>
+        <h3>Kallpa</h3>
+        <p class="que" data-en="Turns a vague request into a reviewed code change.">Convierte un pedido vago en un cambio de código revisado.</p>
+        <p data-en="Which team of agents does it best? A test bench runs the same task four ways: one agent, one that loads only what it needs, a team that talks, and steps with gates where a person decides. For now it runs simulated.">¿Qué equipo de agentes lo hace mejor? Un banco de pruebas corre la misma tarea de cuatro formas: un solo agente, uno que carga solo lo que necesita, un equipo que conversa y pasos con compuertas donde decide una persona. Por ahora corre en simulado.</p>
       </div>
     </li>
     <li class="astro">
-      <svg data-c="mushroom" viewBox="0 0 120 120" aria-hidden="true"></svg>
+      <svg data-c="cerebro" viewBox="0 0 320 190" aria-hidden="true"></svg>
       <div>
-        <h3>Mushroom <small>2025</small></h3>
-        <p data-en="By Teemo Solutions: the best sea route between ports under weather, closures or conflicts. Mine: 19 of 27 commits in the Java backend.">De Teemo Solutions: la mejor ruta marítima entre puertos cuando hay clima, cierres o conflictos. Mío: 19 de 27 commits del backend en Java.</p>
-        <p class="ver"><a href="https://github.com/1ASI0732-2510-4441-TEEMO-SOLUTIONS/Teemo-Backend-Staging">Backend</a></p>
+        <h3>Cerebro</h3>
+        <p class="que" data-en="A memory agents share, so they don’t start from zero in every chat.">Una memoria que los agentes comparten, para no empezar de cero en cada chat.</p>
+        <p data-en="Each fact carries its source and an expiry date: once expired, it is checked again before use. Decisions are never deleted, and no key gets in.">Cada dato lleva su fuente y su fecha de vencimiento: si venció, se comprueba antes de usarlo. Las decisiones no se borran y ninguna clave entra.</p>
       </div>
     </li>
     <li class="astro">
-      <svg data-c="bondcalc" viewBox="0 0 120 120" aria-hidden="true"></svg>
+      <svg data-c="taller" viewBox="0 0 320 190" aria-hidden="true"></svg>
       <div>
-        <h3>BondCalc <small>2025</small></h3>
-        <p data-en="Team project that values bonds and their risk. Mine: the whole Java backend (11 of 11 commits) and the Next.js web app.">En equipo: valora bonos y su riesgo. Mío: todo el backend en Java (11 de 11 commits) y la web en Next.js.</p>
-        <p class="ver"><a href="https://github.com/JuanPescoran/bond-valuation-app" data-en="Code">Código</a></p>
-      </div>
-    </li>
-    <li class="astro">
-      <svg data-c="game4u" viewBox="0 0 120 120" aria-hidden="true"></svg>
-      <div>
-        <h3>Game4U <small>2024</small></h3>
-        <p data-en="Team website to pick video games by your taste and your computer. Mine: 27 of 39 commits.">En equipo: web para elegir videojuegos según tus gustos y tu computadora. Mío: 27 de 39 commits.</p>
+        <h3>Taller de palabras</h3>
+        <p class="que" data-en="An app to write better Spanish, a little every day.">Una app para escribir mejor, un poco cada día.</p>
+        <p data-en="Short exercises to find the exact word and explain your ideas better. Six already work and it is on its way to Android.">Ejercicios cortos para encontrar la palabra justa y explicar mejor tus ideas. Ya funcionan seis y va camino a Android.</p>
       </div>
     </li>
     <li class="astro falta">
-      <svg data-c="falta" viewBox="0 0 120 120" aria-hidden="true"></svg>
+      <svg data-c="falta" viewBox="0 0 320 190" aria-hidden="true"></svg>
       <div>
         <h3 data-en="What we build together">Lo que armemos juntos</h3>
-        <p data-en="This one is empty on purpose. We draw it at the next hackathon: you bring the problem, I bring the backend, the pipeline and the deploy.">Esta la dejé vacía a propósito. La dibujamos en la próxima hackatón: ustedes ponen el problema; yo, el backend, el pipeline y el despliegue.</p>
-        <p class="ver"><a href="https://www.linkedin.com/in/juanpescoran" data-en="Invite me to your team">Invítame a tu equipo</a></p>
+        <p data-en="I left this one empty on purpose. We draw it at the next hackathon.">Esta la dejé vacía a propósito. La dibujamos en la próxima hackatón.</p>
+        <p class="ver"><a href="#contacto" data-en="Let’s draw it">Dibujémosla</a></p>
       </div>
     </li>
   </ul>
+</section>
 
-  <div class="satelites">
-    <h3 data-en="Moons I build on my own">Lunas que construyo por mi cuenta</h3>
-    <ul>
-      <li data-en="My own skills for AI agents (research, presenting, studying, designing, debating an idea), each with tests and blind measurement.">Mis propias skills para agentes de IA (investigar, exponer, estudiar, diseñar, debatir una idea), cada una con pruebas y medida a ciegas.</li>
-      <li data-en="A test bench that compares four ways of organising agents.">Un banco de pruebas que compara cuatro formas de organizar agentes.</li>
-      <li data-en="An app to grow your Spanish vocabulary.">Una app para ampliar el vocabulario en español.</li>
-      <li><a href="https://github.com/JuanPescoran/context-mapping-cml-starter-kit" data-en="Context Mapping starter kit with CML">Kit de arranque para Context Mapping con CML</a></li>
-      <li><a href="https://github.com/JuanPescoran/gep-multiservicios" data-en="Angular site for a garage door company (2025)">Sitio en Angular para una empresa de puertas de garaje (2025)</a></li>
-      <li data-en="Tank Bot (2024): my first serious try at a Discord bot.">Tank Bot (2024): mi primer intento serio de crear un bot de Discord.</li>
+<section id="lunas">
+  <header class="titulo">
+    <h2 data-en="Moons that still orbit">Lunas que siguen en órbita</h2>
+    <p data-en="What I made at university, and which part was mine.">Lo que hice en la universidad, y qué parte fue mía.</p>
+  </header>
+  <div class="carrusel">
+    <canvas id="satelites" aria-hidden="true"></canvas>
+    <ul class="carril" id="carril" tabindex="0" role="group" aria-label="Lunas">
+      <li>
+        <div class="luna"></div>
+        <h3>Macetech</h3>
+        <p data-en="Plant pots that decide when to water, and how much. Mine: the Python app that runs beside the pot (27 of 30 commits) and part of the C# backend.">Macetas que deciden cuándo regar y cuánto. Mío: la aplicación en Python que corre junto a la maceta (27 de 30 commits) y parte del backend en C#.</p>
+        <p class="ver"><a href="https://github.com/SevenSync/upc-pre-202510-1asi0572-2956-SevenSync-Edge-Application" data-en="Code">Código</a> <a href="https://github.com/JuanPescoran/Macetech-C4-DDD-Architecture" data-en="Architecture">Arquitectura</a></p>
+      </li>
+      <li>
+        <div class="luna"></div>
+        <h3>Mushroom</h3>
+        <p data-en="Finds another sea route when a port closes, a storm hits or a conflict starts. Mine: almost the whole Java backend, including the route algorithm.">Busca otra ruta por mar cuando se cierra un puerto, cae una tormenta o hay un conflicto. Mío: casi todo el backend en Java, con el algoritmo de rutas.</p>
+      </li>
+      <li>
+        <div class="luna"></div>
+        <h3>BondCalc</h3>
+        <p data-en="Tells you what a bond is worth today and how much risk it carries. Mine: the whole Java backend and the Next.js web app.">Dice cuánto vale hoy un bono y qué riesgo tiene. Mío: todo el backend en Java y la web en Next.js.</p>
+        <p class="ver"><a href="https://github.com/JuanPescoran/bond-valuation-app" data-en="Code">Código</a></p>
+      </li>
+      <li>
+        <div class="luna"></div>
+        <h3>Context Mapping</h3>
+        <p data-en="A starter kit to draw where each part of a system begins and ends, written as code. All mine, and open to anyone.">Un kit para dibujar dónde empieza y dónde termina cada parte de un sistema, escrito como código. Todo mío, y abierto para quien lo quiera.</p>
+        <p class="ver"><a href="https://github.com/JuanPescoran/context-mapping-cml-starter-kit" data-en="Get the kit">Usar el kit</a></p>
+      </li>
     </ul>
+    <div class="mandos">
+      <button type="button" id="antes" aria-label="Luna anterior / Previous moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="fases" id="fases" aria-hidden="true"></div>
+      <button type="button" id="luego" aria-label="Luna siguiente / Next moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </div>
 </section>
 
-<section id="recorrido">
+<section id="mundos">
+  <div class="fondo"><canvas id="viaje" aria-hidden="true"></canvas></div>
   <header class="titulo">
-    <h2 data-en="My orbit: where I learned to deploy">Mi órbita: dónde aprendí a desplegar</h2>
-    <p data-en="Tap a planet.">Toca un planeta.</p>
+    <h2 data-en="Worlds explored">Mundos explorados</h2>
+    <p data-en="Each one left me a craft.">Cada uno me dejó un oficio.</p>
   </header>
-  <div class="sistema">
-    <div class="orbitas" id="orbitas">
-      <canvas id="solar" aria-hidden="true"></canvas>
-      <button type="button" aria-label="UPC"></button>
-      <button type="button" aria-label="BCP"></button>
-      <button type="button" aria-label="Kyndryl"></button>
-      <button type="button" aria-label="Forward deployed engineer"></button>
-    </div>
-    <ol class="paradas">
-      <li>
-        <canvas data-esfera="0" aria-hidden="true"></canvas>
-        <h3>UPC</h3>
-        <p data-en="Software Engineering student at Universidad Peruana de Ciencias Aplicadas, Lima.">Ingeniería de Software en formación, en la Universidad Peruana de Ciencias Aplicadas, Lima.</p>
-      </li>
-      <li>
-        <canvas data-esfera="1" aria-hidden="true"></canvas>
-        <h3>BCP</h3>
-        <p data-en="Platform Engineering intern in the Continuous Testing squad: test automation, agentic flows and observability.">Practicante de Platform Engineering en el squad de Testing Continuo: automatización de pruebas, flujos agénticos y observabilidad.</p>
-      </li>
-      <li>
-        <canvas data-esfera="2" aria-hidden="true"></canvas>
-        <h3>Kyndryl <small data-en="today">hoy</small></h3>
-        <p data-en="DevOps and security on a client’s e-commerce frontend: deployments, workflows, containers, Kubernetes and vulnerabilities.">DevOps y seguridad en el frontend de comercio electrónico de un cliente: despliegues, workflows, contenedores, Kubernetes y vulnerabilidades.</p>
-      </li>
-      <li class="destino">
-        <canvas data-esfera="3" aria-hidden="true"></canvas>
-        <h3 data-en="Where I’m heading">Hacia dónde voy</h3>
-        <p data-en="Architecture of agent systems, DevSecOps and agent governance. I want to be a forward deployed engineer.">Arquitectura de sistemas con agentes, DevSecOps y gobierno de agentes. Quiero ser forward deployed engineer.</p>
-      </li>
-    </ol>
-  </div>
-  <div class="equipaje">
-    <h3 data-en="What I travel with">Con qué viajo</h3>
-    <ul class="astros-menores">
-      <li>Java</li><li>Python</li><li>Rust</li><li>C#</li><li>TypeScript</li><li>React</li><li>Angular</li><li>PostgreSQL</li><li>Jenkins</li><li>GitHub Actions</li><li>Power BI</li>
-    </ul>
-    <p data-en="Courses finished in 2026, from Anthropic: Introduction to agent skills and Introduction to Model Context Protocol.">Cursos terminados en 2026, de Anthropic: Introduction to agent skills e Introduction to Model Context Protocol.</p>
-  </div>
+  <ol class="paradas">
+    <li>
+      <p class="donde" data-en="UPC, Software Engineering">UPC, Ingeniería de Software</p>
+      <h3 data-en="Build">Construir</h3>
+      <p data-en="I learned to see a system from the inside: its layers, its boundaries and who talks to whom.">Aprendí a mirar un sistema por dentro: sus capas, sus límites y quién habla con quién.</p>
+    </li>
+    <li>
+      <p class="donde" data-en="BCP, Platform Engineering intern">BCP, practicante de Platform Engineering</p>
+      <h3 data-en="Test">Probar</h3>
+      <p data-en="In Continuous Testing I worked on test automation, agentic flows and observability: seeing what happens inside while it runs.">En Testing Continuo vi automatización de pruebas, flujos agénticos y observabilidad: saber qué pasa adentro mientras corre.</p>
+    </li>
+    <li>
+      <p class="donde" data-en="Kyndryl, today">Kyndryl, hoy</p>
+      <h3 data-en="Deploy and protect">Desplegar y proteger</h3>
+      <p data-en="A client’s online store: workflows, containers, Kubernetes and vulnerabilities. It has to go out, stay up and let nobody in.">La tienda en línea de un cliente: workflows, contenedores, Kubernetes y vulnerabilidades. Que salga, que no se caiga y que nadie entre.</p>
+    </li>
+    <li>
+      <p class="donde" data-en="On my own, every day">Por mi cuenta, todos los días</p>
+      <h3 data-en="Direct agents">Dirigir agentes</h3>
+      <p data-en="Who does what, what each one may touch, and where it has to stop and ask a person.">Quién hace qué, qué puede tocar cada uno y dónde tiene que parar y preguntarle a una persona.</p>
+    </li>
+    <li class="destino">
+      <p class="donde" data-en="Not explored yet">Todavía sin explorar</p>
+      <h3 data-en="Found">Fundar</h3>
+      <p data-en="My own company. I haven’t landed: I’m gathering everything I need to do it right.">Mi propia empresa. Todavía no aterrizo: estoy reuniendo todo lo que necesito para hacerlo bien.</p>
+    </li>
+  </ol>
 </section>
 
 <section id="bitacora">
-  <header class="titulo">
-    <h2 data-en="Flight log">Bitácora de vuelo</h2>
-  </header>
-  <div class="entradas">
-    <details open>
-      <summary><span data-en="Who decides what a voice agent can do">Quién decide qué puede hacer un agente de voz</span></summary>
-      <p data-en="In PGSO the limit does not live in the prompt. Fixed rules decide which tools the agent has at that moment, and whether it must ask before acting.">En PGSO el límite no vive en el prompt. Unas reglas fijas deciden qué herramientas tiene el agente en ese momento y si debe preguntar antes de actuar.</p>
-      <p data-en="The published comparison uses simulated text episodes. It does not show that the system is safer in production or that it improves customer service.">La comparación publicada usa episodios simulados de texto. No demuestra que sea más seguro en producción ni que mejore la atención.</p>
-    </details>
-    <details>
-      <summary><span data-en="A plant pot that decides how much to water">Una maceta que decide cuánto regar</span></summary>
-      <p data-en="In Macetech the application runs beside the pot. It compares humidity, temperature and light with that plant’s limits and decides whether to water.">En Macetech, la aplicación corre junto a la maceta. Compara humedad, temperatura y luz con los límites de esa planta y decide si riega.</p>
-      <p data-en="Then it works out how long: less water if the soil is still damp, more if it is hot.">Después calcula cuánto dura el riego: menos agua si la tierra sigue húmeda, más si hace calor.</p>
-    </details>
-    <details>
-      <summary><span data-en="Testing my own skills blind">Medir a ciegas mis propias skills</span></summary>
-      <p data-en="I build skills for AI agents. Each one has its own tests and is measured blind.">Construyo skills para agentes de IA. Cada una tiene sus pruebas y se mide a ciegas.</p>
-    </details>
+  <div class="fondo"><canvas id="noche" aria-hidden="true"></canvas></div>
+  <div class="hoja">
+    <h2 data-en="Flight log: how I think">Bitácora de vuelo: cómo pienso</h2>
+    <article>
+      <h3 data-en="It still amazes me that things work">Me sigue sorprendiendo cómo funcionan las cosas</h3>
+      <p data-en="I’m very curious about infrastructure, design and whatever just came out. News of a new architecture or a product nobody had made truly excites me.">Soy muy curioso con las infraestructuras, los diseños y lo que acaba de salir. Una noticia sobre una arquitectura nueva, o un producto que nadie había hecho, me emociona de verdad.</p>
+    </article>
+    <article>
+      <h3 data-en="The ceiling is huge and almost nobody touches it">El techo es enorme y casi nadie lo toca</h3>
+      <p data-en="What bothers me most about AI today is seeing people scratch the surface and stop there. I want to find out how far it goes.">Lo que más me molesta de la IA hoy es ver que la gente rasca la superficie y se queda ahí. Yo quiero averiguar hasta dónde llega.</p>
+    </article>
+    <article>
+      <h3 data-en="Not everything needs AI">No todo necesita IA</h3>
+      <p data-en="I want to be the one who can tell the difference: work on the problems that do ask for it, and solve them with quality software.">Quiero ser quien sabe distinguirlo: trabajar en los problemas que sí la piden, y resolverlos con software de calidad.</p>
+    </article>
+    <article>
+      <h3 data-en="Agents work, I supervise">Los agentes trabajan, yo superviso</h3>
+      <p data-en="I like to follow how each one gets to its answer. I study the best, keep what is good in each and use it every day.">Me gusta seguir cómo llega cada uno a su respuesta. Estudio a los mejores, me quedo con lo bueno de cada uno y lo uso todos los días.</p>
+    </article>
+    <article>
+      <h3 data-en="Never to do harm">Para hacer daño, nunca</h3>
+      <p data-en="Something this powerful can also be used badly. Don’t count on me for that.">Algo con tanta fuerza también se puede usar mal. Para eso no cuenten conmigo.</p>
+    </article>
   </div>
-</section>
-
-<section id="fuera">
-  <header class="titulo">
-    <h2 data-en="Off duty: drums, stories and games">Fuera del código: batería, historias y juegos</h2>
-    <p data-en="Tap a moon: each one sounds like a drum.">Toca una luna: cada una suena como un tambor.</p>
-  </header>
-  <ul class="lunas">
-    <li><button type="button" data-golpe="bombo" aria-label="Tocar el bombo"><canvas data-esfera="4" aria-hidden="true"></canvas></button><h3 data-en="Electronic drums">Batería electrónica</h3></li>
-    <li><button type="button" data-golpe="caja" aria-label="Tocar la caja"><canvas data-esfera="5" aria-hidden="true"></canvas></button><h3 data-en="Writing">Escribir</h3><p data-en="I want to write novels and poems.">Quiero hacer novelas y poemas.</p></li>
-    <li><button type="button" data-golpe="platillo" aria-label="Tocar el platillo"><canvas data-esfera="6" aria-hidden="true"></canvas></button><h3 data-en="Video games">Videojuegos</h3><p>Dota, Elden Ring, Minecraft.</p></li>
-    <li><button type="button" data-golpe="tom" aria-label="Tocar el tom"><canvas data-esfera="7" aria-hidden="true"></canvas></button><h3>Airsoft</h3></li>
-  </ul>
 </section>
 
 <section id="contacto">
@@ -201,15 +213,22 @@
   <div class="cierre">
     <h2 data-en="Is your team one person short?">¿Les falta uno en el equipo?</h2>
     <p data-en="Tell me which hackathon and what you have in mind.">Cuéntenme qué hackatón es y qué tienen en mente.</p>
-    <a class="accion" href="https://www.linkedin.com/in/juanpescoran" data-en="Invite me to your team">Invítame a tu equipo</a>
-    <p class="redes"><a href="https://github.com/JuanPescoran">GitHub</a> <a href="https://www.linkedin.com/in/juanpescoran">LinkedIn</a></p>
+    <ul class="eclipses">
+      <li><a href="https://www.linkedin.com/in/juanpescoran"><b>LinkedIn</b><span>/juanpescoran</span></a></li>
+      <li><a href="https://github.com/JuanPescoran"><b>GitHub</b><span>/JuanPescoran</span></a></li>
+      <li><button type="button" data-dato="correo"><b data-en="Email">Correo</b><span data-en="Tap to see it">Toca para verlo</span></button></li>
+      <li><button type="button" data-dato="telefono"><b data-en="Phone">Teléfono</b><span data-en="Tap to see it">Toca para verlo</span></button></li>
+    </ul>
+    <div class="escapa" id="escapa" aria-live="polite"></div>
     <button type="button" class="alba" id="blanco" data-en="Exit through the white hole">Salir por el agujero blanco</button>
   </div>
 </section>
 </main>
-<footer><p>Juan Fabritzzio Pescoran Angulo · Lima, <span data-en="Peru">Perú</span></p></footer>
+<footer><p>Juan Fabritzzio Pescoran Angulo</p><p class="credito" data-en="Earth: NASA images. The rest is calculated in your browser.">Tierra: imágenes de la NASA. Lo demás se calcula en tu navegador.</p></footer>
+<div class="cometas" aria-hidden="true"></div>
 <div class="destello" id="destello" aria-hidden="true"></div>
 <script src="cielo.js"></script>
+<script src="mundos.js"></script>
 <script src="pagina.js"></script>
 </body>
 </html>
