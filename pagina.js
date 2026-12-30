@@ -124,7 +124,7 @@ for (const s of $$('svg[data-c]')) {
 
 /* ---------- mundos explorados: la cámara avanza con la página ---------- */
 {
-  const cv = $('#viaje'), sec = $('#mundos'), paradas = $$('.paradas li');
+  const cv = $('#viaje'), sec = $('#mundos'), letrero = $('#mundos .titulo'), paradas = $$('.paradas li');
   const M = [
     { tipo: 'construir', sol: [-.52, .50, .69], hacia: .22, lado: .30, vel: .055, g: 1, ancho: 1.75 },
     { tipo: 'probar', sol: [-.60, .42, .68], hacia: .30, lado: -.28, vel: .07, g: 0, ancho: 1.5 },
@@ -143,9 +143,10 @@ for (const s of $$('svg[data-c]')) {
     const W = p.ancho, H = p.alto, grande = W >= 860, tope = cv.getBoundingClientRect().top;
     const c = paradas.map(l => { const r = l.getBoundingClientRect(); return r.top - tope + r.height / 2 - H / 2; });
     let i = c.findLastIndex(x => x <= 0);
-    s = i < 0 ? -suaviza(0, 1.05, c[0] / H) : i === c.length - 1 ? i : i + suaviza(.24, .76, -c[i] / (c[i + 1] - c[i]));
+    s = i < 0 ? -suaviza(0, .62, c[0] / H) : i === c.length - 1 ? i : i + suaviza(.24, .76, -c[i] / (c[i + 1] - c[i]));
+    letrero.style.opacity = 1 - suaviza(.03, .13, (tope - letrero.getBoundingClientRect().top) / H);
     if (QUIETO.matches) s = Math.round(Math.max(0, s));
-    paradas.forEach((l, j) => { const x = c[j] / H; l.style.opacity = x < 0 ? 1 - (grande ? suaviza(.22, .50, -x) : suaviza(.07, .20, -x)) : 1 - suaviza(.45, .75, x); });
+    paradas.forEach((l, j) => { const x = c[j] / H; l.style.opacity = x < 0 ? 1 - (grande ? suaviza(.22, .50, -x) : suaviza(.10, .18, -x)) : 1 - suaviza(.45, .75, x); });
     const v = Math.min(1, Math.abs(s - sPrevio) / Math.max(p.dt, .008) * .35); sPrevio = s;
     const sx = grande ? W * .69 : W * .5, sy = grande ? H * .5 : H * .345, R = grande ? Math.min(W * .19, H * .33) : Math.min(W * .375, H * .235), fx = grande ? W * .93 : W * .86, fy = grande ? H * .14 : H * .10;
     const cuerpos = [];
