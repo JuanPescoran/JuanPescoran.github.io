@@ -1,0 +1,119 @@
+@font-face{font-family:Titulo;src:url(letras/titulo.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Cuerpo;src:url(letras/cuerpo.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#03030a;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:12px}
+body{color:#eef0fa;font:400 1.0625rem/1.55 Cuerpo,system-ui,sans-serif;overflow-x:clip}
+a{color:#cfdcff;text-underline-offset:4px}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+h1,h2,h3{font-family:Titulo,system-ui,sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.2vw,3.7rem)}
+h2{font-size:clamp(1.6rem,3vw,2.5rem)}
+h3{font-size:1.25rem}
+h3 small{font:400 1rem Cuerpo,system-ui,sans-serif;color:#aab0d0}
+p{color:#c6cadf}
+.barra{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;align-items:center;gap:24px;padding:10px clamp(20px,4vw,56px)}
+.yo{color:#fff;text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+.anclas{display:none}
+.lenguas{display:flex;margin-left:auto}
+.lenguas button{font:inherit;font-size:1rem;min-width:44px;min-height:44px;background:none;border:0;border-bottom:2px solid transparent;color:#b9bdd6;cursor:pointer}
+.lenguas button[aria-pressed=true]{color:#fff;border-color:#ff9a88}
+#portada{position:relative;display:grid;grid-template-rows:auto minmax(256px,1fr) auto;height:max(100svh,600px);padding-top:62px}
+#portada>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;background:radial-gradient(closest-side at 50% 50%,#0f1a3a,transparent 60%)}
+#portada.vivo>canvas{background:none}
+#mundo{background:none;border:0;cursor:pointer;width:100%;height:100%;-webkit-tap-highlight-color:transparent}
+.texto{padding:6px 20px 0;display:flex;flex-direction:column;gap:12px}
+.texto p{max-width:34ch}
+.acciones{padding:0 20px 16px;display:flex;flex-direction:column;gap:6px}
+.accion{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;background:#e4f6ff;color:#04141c;font-weight:600;text-decoration:none;transition:transform .16s}
+.accion:active,.alba:active{transform:scale(.96)}
+.alba{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 18px;border:0;background:none;color:#ffd5c9;font:inherit;cursor:pointer;transition:transform .16s}
+.alba::before{content:'';width:14px;height:14px;border-radius:50%;background:#ffc9b8;box-shadow:0 0 12px 4px #ff8a7a80}
+.copia{position:absolute;margin:0;pointer-events:none;z-index:2}
+.titulo{max-width:40rem;display:flex;flex-direction:column;gap:10px;margin-bottom:34px}
+section:not(#portada):not(#contacto){position:relative;padding:88px clamp(20px,6vw,96px) 24px;max-width:1280px;margin:0 auto}
+.nube{position:relative;overflow-x:clip;height:250px;margin:-40px -20px 18px;pointer-events:none}
+#galaxia{position:absolute;left:50%;top:50%;width:460px;height:460px;margin:-230px 0 0 -230px;transform:rotate(-14deg) scaleY(.5) rotate(0deg);animation:gira 160s linear infinite}
+@keyframes gira{to{transform:rotate(-14deg) scaleY(.5) rotate(360deg)}}
+.cielo{display:grid;gap:44px}
+.astro{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}
+.astro svg{width:72px;height:72px;overflow:visible}
+.astro p{margin-top:8px;max-width:52ch}
+.astro .que{color:#fff}
+.ver{display:flex;flex-wrap:wrap;column-gap:20px}
+.ver a,.redes a,.satelites a{display:inline-flex;align-items:center;min-height:44px}
+.falta h3,.falta a{color:#ffb4a6}
+svg line{stroke:#8ea2ff;stroke-opacity:.55;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease}
+.espera svg line{stroke-dashoffset:1}
+svg circle{fill:#fff}
+.falta svg line{stroke:#ff9a88;stroke-dasharray:.08 .08}
+.falta svg circle{fill:#ffb4a6}
+svg .halo{fill:url(#halo)}
+.falta svg .halo{fill:url(#halo-coral)}
+.satelites{margin-top:60px;padding-top:28px;border-top:1px solid #ffffff1f}
+.satelites ul{margin-top:14px;display:grid;gap:10px}
+.satelites li{position:relative;padding-left:24px;color:#c6cadf}
+.satelites li::before{content:'';position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eef,#667 60%,#223)}
+.sistema{display:grid;gap:20px}
+.orbitas{position:relative;height:300px}
+.orbitas canvas{position:absolute;inset:0;width:100%;height:100%}
+.orbitas button{position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;background:none;border:0;cursor:pointer}
+.paradas{display:grid;gap:8px}
+.paradas li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:14px;padding:14px 8px;border-radius:14px;transition:background .3s}
+.paradas li canvas{grid-row:1/3;width:56px;height:56px}
+.paradas li p{margin-top:6px}
+.paradas li.activa{background:linear-gradient(90deg,#7d8cff24,transparent)}
+.destino h3{color:#ffd5c9}
+.equipaje{margin-top:40px}
+.astros-menores{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 16px;color:#fff}
+.astros-menores li{display:flex;align-items:center;gap:8px}
+.astros-menores li::before{content:'';width:5px;height:5px;border-radius:50%;background:#cfdcff;box-shadow:0 0 8px 2px #7d8cff}
+.entradas{max-width:46rem}
+details{border-top:1px solid #ffffff1f}
+details:last-child{border-bottom:1px solid #ffffff1f}
+summary{cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;list-style:none;font:600 1.15rem/1.3 Titulo,system-ui,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font:400 1.5rem Cuerpo,sans-serif;color:#ff9a88}
+details[open] summary::after{content:'−'}
+details p{padding-bottom:16px;max-width:60ch}
+.lunas{display:grid;grid-template-columns:1fr 1fr;gap:30px 18px;text-align:center}
+.lunas button{width:112px;height:112px;border-radius:50%;background:none;border:0;cursor:pointer;transition:transform .5s cubic-bezier(.2,2.4,.4,1)}
+.lunas button.golpeada{transform:scale(.86);transition:transform .06s}
+.lunas canvas{width:100%;height:100%}
+.lunas h3{margin-top:10px;font-size:1.1rem}
+#contacto{position:relative;margin-top:60px;display:grid;grid-template-rows:minmax(300px,48svh) auto}
+#hoyo{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#contacto:not(.vivo) #horizonte{background:radial-gradient(circle,#000 22%,#ff5a5a 25%,#3a0d22 34%,transparent 60%)}
+.cierre{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:0 20px 20px}
+.redes{display:flex;flex-wrap:wrap;justify-content:center;column-gap:28px}
+.redes a{min-width:44px;justify-content:center}
+footer{text-align:center;padding:24px 20px 36px;font-size:1rem}
+.destello{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff,#bfe0ff 45%,#2b4a9a)}
+.destello.ya{animation:destello 1.1s ease-out}
+@keyframes destello{0%{opacity:0;clip-path:circle(0% at 50% 45%)}40%{opacity:1;clip-path:circle(75% at 50% 45%)}100%{opacity:0;clip-path:circle(120% at 50% 45%)}}
+body::before,body::after{content:'';position:fixed;top:12vh;left:100vw;width:110px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,#fff,#9fb4ff55,transparent);rotate:-24deg;opacity:0;pointer-events:none;z-index:-1;animation:cometa 13s linear 4s infinite}
+body::after{top:55vh;width:70px;animation-delay:11s;animation-duration:19s}
+@keyframes cometa{0%{transform:translateX(0);opacity:0}1%{opacity:.9}11%{transform:translateX(-130vw);opacity:0}100%{transform:translateX(-130vw);opacity:0}}
+@media(min-width:860px){
+  .anclas{display:flex;gap:26px;margin-left:auto}
+  .anclas a{color:#c6cadf;text-decoration:none;min-height:44px;display:flex;align-items:center}
+  .lenguas{margin-left:8px}
+  #portada{grid-template:1fr auto auto 1fr/minmax(0,5fr) minmax(0,7fr);height:max(100svh,640px)}
+  .texto{grid-column:1;grid-row:2;padding:0 0 26px 6vw}
+  .acciones{grid-column:1;grid-row:3;align-items:flex-start;padding:0 0 0 6vw}
+  #mundo{grid-column:2;grid-row:1/5}
+  .alba{padding:0 4px}
+  .cielo{grid-template-columns:1fr 1fr;gap:64px 56px}
+  .mayor{grid-column:1/-1;grid-template-columns:170px minmax(0,1fr);gap:34px}
+  .mayor svg{width:170px;height:170px}
+  .satelites ul{grid-template-columns:1fr 1fr;column-gap:56px}
+  .sistema{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
+  .orbitas{height:520px}
+  .nube{height:380px;margin:-50px 0 24px}
+  #galaxia{width:820px;height:820px;margin:-410px 0 0 -410px}
+  #bitacora{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:48px;align-items:start}
+  .lunas{grid-template-columns:repeat(4,1fr)}
+  .lunas button{width:150px;height:150px}
+  #contacto{grid-template-rows:minmax(420px,62svh) auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#galaxia{animation:none}body::before,body::after,.destello.ya{animation:none}}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Juan Pescoran · Ustedes traen la idea. Yo la despliego.</title>
+<meta name="description" content="Juan Pescoran, Lima. DevOps, backend y seguridad. Se suma a equipos de hackatón.">
+<meta property="og:title" content="Ustedes traen la idea. Yo la despliego.">
+<meta property="og:description" content="Juan Pescoran. DevOps, backend y seguridad. Busco equipo para la próxima hackatón.">
+<meta property="og:image" content="https://juanpescoran.github.io/portada.jpg">
+<meta property="og:url" content="https://juanpescoran.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#03030a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%230d2a44'/%3E%3Cpath d='M16 5a11 11 0 0 1 0 22c5-3 7-7 7-11s-2-8-7-11z' fill='%23ff9a88'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra">
+  <a class="yo" href="#portada">Juan Pescoran</a>
+  <nav class="anclas" aria-label="Secciones">
+    <a href="#proyectos" data-en="Projects">Proyectos</a>
+    <a href="#recorrido" data-en="Journey">Recorrido</a>
+    <a href="#bitacora" data-en="Log">Bitácora</a>
+    <a href="#contacto" data-en="Contact">Contacto</a>
+  </nav>
+  <div class="lenguas" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
+    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+  </div>
+</header>
+
+<main>
+<section id="portada">
+  <canvas id="planeta" role="img" aria-label="Un planeta con su luna: de noche en español, de día en inglés"></canvas>
+  <div class="texto amanece">
+    <h1 data-en="You bring the idea. I ship it.">Ustedes traen la idea. Yo la despliego.</h1>
+    <p data-en="I’m Juan, from Lima. DevOps, backend and security. I’m looking for a team for the next hackathon.">Soy Juan, de Lima. DevOps, backend y seguridad. Busco equipo para la próxima hackatón.</p>
+  </div>
+  <button type="button" id="mundo" aria-label="Tocar el planeta para cambiar de idioma / Tap the planet to switch language"></button>
+  <div class="acciones amanece">
+    <a class="accion" href="https://www.linkedin.com/in/juanpescoran" data-en="Invite me to your team">Invítame a tu equipo</a>
+    <button type="button" class="alba" id="alba" data-en="Back to night, en español">Que amanezca in English</button>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="nube" aria-hidden="true"><canvas id="galaxia"></canvas></div>
+  <header class="titulo">
+    <h2 data-en="Every constellation is something I built">Cada constelación es algo que construí</h2>
+    <p data-en="University projects were team work: here is what part was mine.">Los de la universidad fueron en equipo: aquí está qué parte fue mía.</p>
+  </header>
+  <ul class="cielo">
+    <li class="astro mayor">
+      <svg data-c="pgso" viewBox="0 0 120 120" aria-hidden="true"></svg>
+      <div>
+        <h3>PGSO</h3>
+        <p class="que" data-en="My 2026 thesis, team of two: I lead development, Lucio Yen leads the project.">Mi tesis (2026), en equipo de dos: soy jefe de desarrollo y Lucio Yen, jefe de proyecto.</p>
+        <p data-en="A Rust SDK that decides what an AI voice agent may do. It measures the voice without transcribing it and, with fixed rules, removes tools or asks for confirmation. Everything is logged.">Un SDK en Rust que decide qué puede hacer un agente de voz con IA. Mide la voz sin transcribirla y, con reglas fijas, quita herramientas o pide confirmación. Todo queda registrado.</p>
+        <p data-en="In simulated text episodes, restricted actions ran in 45 of 57 with a prompt-only limit and 0 of 59 with PGSO. It does not detect emotions.">En episodios simulados de texto, las acciones restringidas se ejecutaron en 45 de 57 con el límite solo en el prompt y en 0 de 59 con PGSO. No detecta emociones.</p>
+        <p class="ver"><a href="https://github.com/PGSO-Workspace/pgso-sdk" data-en="Code and 5 crates (0.2.0)">Código y 5 crates (0.2.0)</a> <a href="https://doi.org/10.5281/zenodo.24413934" data-en="Open data on Zenodo">Datos abiertos en Zenodo</a></p>
+      </div>
+    </li>
+    <li class="astro">
+      <svg data-c="macetech" viewBox="0 0 120 120" aria-hidden="true"></svg>
+      <div>
+        <h3>Macetech <small>2025</small></h3>
+        <p data-en="Smart plant pots with sensors, watering and advice. Mine: 27 of 30 commits in the Python app beside the pot, 12 of 20 in the C# backend.">Macetas con sensores, riego y recomendaciones. Mío: 27 de 30 commits en la aplicación en Python que corre junto a la maceta y 12 de 20 en el backend en C#.</p>
+        <p class="ver"><a href="https://github.com/SevenSync/upc-pre-202510-1asi0572-2956-SevenSync-Edge-Application" data-en="Pot app">Aplicación de la maceta</a> <a href="https://github.com/JuanPescoran/Macetech-C4-DDD-Architecture" data-en="Architecture">Arquitectura</a></p>
+      </div>
+    </li>
+    <li class="astro">
+      <svg data-c="mushroom" viewBox="0 0 120 120" aria-hidden="true"></svg>
+      <div>
+        <h3>Mushroom <small>2025</small></h3>
+        <p data-en="By Teemo Solutions: the best sea route between ports under weather, closures or conflicts. Mine: 19 of 27 commits in the Java backend.">De Teemo Solutions: la mejor ruta marítima entre puertos cuando hay clima, cierres o conflictos. Mío: 19 de 27 commits del backend en Java.</p>
+        <p class="ver"><a href="https://github.com/1ASI0732-2510-4441-TEEMO-SOLUTIONS/Teemo-Backend-Staging">Backend</a></p>
+      </div>
+    </li>
+    <li class="astro">
+      <svg data-c="bondcalc" viewBox="0 0 120 120" aria-hidden="true"></svg>
+      <div>
+        <h3>BondCalc <small>2025</small></h3>
+        <p data-en="Team project that values bonds and their risk. Mine: the whole Java backend (11 of 11 commits) and the Next.js web app.">En equipo: valora bonos y su riesgo. Mío: todo el backend en Java (11 de 11 commits) y la web en Next.js.</p>
+        <p class="ver"><a href="https://github.com/JuanPescoran/bond-valuation-app" data-en="Code">Código</a></p>
+      </div>
+    </li>
+    <li class="astro">
+      <svg data-c="game4u" viewBox="0 0 120 120" aria-hidden="true"></svg>
+      <div>
+        <h3>Game4U <small>2024</small></h3>
+        <p data-en="Team website to pick video games by your taste and your computer. Mine: 27 of 39 commits.">En equipo: web para elegir videojuegos según tus gustos y tu computadora. Mío: 27 de 39 commits.</p>
+      </div>
+    </li>
+    <li class="astro falta">
+      <svg data-c="falta" viewBox="0 0 120 120" aria-hidden="true"></svg>
+      <div>
+        <h3 data-en="What we build together">Lo que armemos juntos</h3>
+        <p data-en="This one is empty on purpose. We draw it at the next hackathon: you bring the problem, I bring the backend, the pipeline and the deploy.">Esta la dejé vacía a propósito. La dibujamos en la próxima hackatón: ustedes ponen el problema; yo, el backend, el pipeline y el despliegue.</p>
+        <p class="ver"><a href="https://www.linkedin.com/in/juanpescoran" data-en="Invite me to your team">Invítame a tu equipo</a></p>
+      </div>
+    </li>
+  </ul>
+
+  <div class="satelites">
+    <h3 data-en="Moons I build on my own">Lunas que construyo por mi cuenta</h3>
+    <ul>
+      <li data-en="My own skills for AI agents (research, presenting, studying, designing, debating an idea), each with tests and blind measurement.">Mis propias skills para agentes de IA (investigar, exponer, estudiar, diseñar, debatir una idea), cada una con pruebas y medida a ciegas.</li>
+      <li data-en="A test bench that compares four ways of organising agents.">Un banco de pruebas que compara cuatro formas de organizar agentes.</li>
+      <li data-en="An app to grow your Spanish vocabulary.">Una app para ampliar el vocabulario en español.</li>
+      <li><a href="https://github.com/JuanPescoran/context-mapping-cml-starter-kit" data-en="Context Mapping starter kit with CML">Kit de arranque para Context Mapping con CML</a></li>
+      <li><a href="https://github.com/JuanPescoran/gep-multiservicios" data-en="Angular site for a garage door company (2025)">Sitio en Angular para una empresa de puertas de garaje (2025)</a></li>
+      <li data-en="Tank Bot (2024): my first serious try at a Discord bot.">Tank Bot (2024): mi primer intento serio de crear un bot de Discord.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="recorrido">
+  <header class="titulo">
+    <h2 data-en="My orbit: where I learned to deploy">Mi órbita: dónde aprendí a desplegar</h2>
+    <p data-en="Tap a planet.">Toca un planeta.</p>
+  </header>
+  <div class="sistema">
+    <div class="orbitas" id="orbitas">
+      <canvas id="solar" aria-hidden="true"></canvas>
+      <button type="button" aria-label="UPC"></button>
+      <button type="button" aria-label="BCP"></button>
+      <button type="button" aria-label="Kyndryl"></button>
+      <button type="button" aria-label="Forward deployed engineer"></button>
+    </div>
+    <ol class="paradas">
+      <li>
+        <canvas data-esfera="0" aria-hidden="true"></canvas>
+        <h3>UPC</h3>
+        <p data-en="Software Engineering student at Universidad Peruana de Ciencias Aplicadas, Lima.">Ingeniería de Software en formación, en la Universidad Peruana de Ciencias Aplicadas, Lima.</p>
+      </li>
+      <li>
+        <canvas data-esfera="1" aria-hidden="true"></canvas>
+        <h3>BCP</h3>
+        <p data-en="Platform Engineering intern in the Continuous Testing squad: test automation, agentic flows and observability.">Practicante de Platform Engineering en el squad de Testing Continuo: automatización de pruebas, flujos agénticos y observabilidad.</p>
+      </li>
+      <li>
+        <canvas data-esfera="2" aria-hidden="true"></canvas>
+        <h3>Kyndryl <small data-en="today">hoy</small></h3>
+        <p data-en="DevOps and security on a client’s e-commerce frontend: deployments, workflows, containers, Kubernetes and vulnerabilities.">DevOps y seguridad en el frontend de comercio electrónico de un cliente: despliegues, workflows, contenedores, Kubernetes y vulnerabilidades.</p>
+      </li>
+      <li class="destino">
+        <canvas data-esfera="3" aria-hidden="true"></canvas>
+        <h3 data-en="Where I’m heading">Hacia dónde voy</h3>
+        <p data-en="Architecture of agent systems, DevSecOps and agent governance. I want to be a forward deployed engineer.">Arquitectura de sistemas con agentes, DevSecOps y gobierno de agentes. Quiero ser forward deployed engineer.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="equipaje">
+    <h3 data-en="What I travel with">Con qué viajo</h3>
+    <ul class="astros-menores">
+      <li>Java</li><li>Python</li><li>Rust</li><li>C#</li><li>TypeScript</li><li>React</li><li>Angular</li><li>PostgreSQL</li><li>Jenkins</li><li>GitHub Actions</li><li>Power BI</li>
+    </ul>
+    <p data-en="Courses finished in 2026, from Anthropic: Introduction to agent skills and Introduction to Model Context Protocol.">Cursos terminados en 2026, de Anthropic: Introduction to agent skills e Introduction to Model Context Protocol.</p>
+  </div>
+</section>
+
+<section id="bitacora">
+  <header class="titulo">
+    <h2 data-en="Flight log">Bitácora de vuelo</h2>
+  </header>
+  <div class="entradas">
+    <details open>
+      <summary><span data-en="Who decides what a voice agent can do">Quién decide qué puede hacer un agente de voz</span></summary>
+      <p data-en="In PGSO the limit does not live in the prompt. Fixed rules decide which tools the agent has at that moment, and whether it must ask before acting.">En PGSO el límite no vive en el prompt. Unas reglas fijas deciden qué herramientas tiene el agente en ese momento y si debe preguntar antes de actuar.</p>
+      <p data-en="The published comparison uses simulated text episodes. It does not show that the system is safer in production or that it improves customer service.">La comparación publicada usa episodios simulados de texto. No demuestra que sea más seguro en producción ni que mejore la atención.</p>
+    </details>
+    <details>
+      <summary><span data-en="A plant pot that decides how much to water">Una maceta que decide cuánto regar</span></summary>
+      <p data-en="In Macetech the application runs beside the pot. It compares humidity, temperature and light with that plant’s limits and decides whether to water.">En Macetech, la aplicación corre junto a la maceta. Compara humedad, temperatura y luz con los límites de esa planta y decide si riega.</p>
+      <p data-en="Then it works out how long: less water if the soil is still damp, more if it is hot.">Después calcula cuánto dura el riego: menos agua si la tierra sigue húmeda, más si hace calor.</p>
+    </details>
+    <details>
+      <summary><span data-en="Testing my own skills blind">Medir a ciegas mis propias skills</span></summary>
+      <p data-en="I build skills for AI agents. Each one has its own tests and is measured blind.">Construyo skills para agentes de IA. Cada una tiene sus pruebas y se mide a ciegas.</p>
+    </details>
+  </div>
+</section>
+
+<section id="fuera">
+  <header class="titulo">
+    <h2 data-en="Off duty: drums, stories and games">Fuera del código: batería, historias y juegos</h2>
+    <p data-en="Tap a moon: each one sounds like a drum.">Toca una luna: cada una suena como un tambor.</p>
+  </header>
+  <ul class="lunas">
+    <li><button type="button" data-golpe="bombo" aria-label="Tocar el bombo"><canvas data-esfera="4" aria-hidden="true"></canvas></button><h3 data-en="Electronic drums">Batería electrónica</h3></li>
+    <li><button type="button" data-golpe="caja" aria-label="Tocar la caja"><canvas data-esfera="5" aria-hidden="true"></canvas></button><h3 data-en="Writing">Escribir</h3><p data-en="I want to write novels and poems.">Quiero hacer novelas y poemas.</p></li>
+    <li><button type="button" data-golpe="platillo" aria-label="Tocar el platillo"><canvas data-esfera="6" aria-hidden="true"></canvas></button><h3 data-en="Video games">Videojuegos</h3><p>Dota, Elden Ring, Minecraft.</p></li>
+    <li><button type="button" data-golpe="tom" aria-label="Tocar el tom"><canvas data-esfera="7" aria-hidden="true"></canvas></button><h3>Airsoft</h3></li>
+  </ul>
+</section>
+
+<section id="contacto">
+  <canvas id="hoyo" role="img" aria-label="Un agujero negro con su disco de materia encendida"></canvas>
+  <div id="horizonte"></div>
+  <div class="cierre">
+    <h2 data-en="Is your team one person short?">¿Les falta uno en el equipo?</h2>
+    <p data-en="Tell me which hackathon and what you have in mind.">Cuéntenme qué hackatón es y qué tienen en mente.</p>
+    <a class="accion" href="https://www.linkedin.com/in/juanpescoran" data-en="Invite me to your team">Invítame a tu equipo</a>
+    <p class="redes"><a href="https://github.com/JuanPescoran">GitHub</a> <a href="https://www.linkedin.com/in/juanpescoran">LinkedIn</a></p>
+    <button type="button" class="alba" id="blanco" data-en="Exit through the white hole">Salir por el agujero blanco</button>
+  </div>
+</section>
+</main>
+<footer><p>Juan Fabritzzio Pescoran Angulo · Lima, <span data-en="Peru">Perú</span></p></footer>
+<div class="destello" id="destello" aria-hidden="true"></div>
+<script src="cielo.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>
