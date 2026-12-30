@@ -7,7 +7,7 @@ a{color:#cfdcff;text-underline-offset:4px}
 ul,ol{list-style:none}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 h1,h2,h3{font-family:Titulo,system-ui,sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
-h1{font-size:clamp(1.9rem,4.2vw,3.7rem)}
+h1{font-size:clamp(1.78rem,4.2vw,3.7rem)}
 h2{font-size:clamp(1.6rem,3vw,2.5rem)}
 h3{font-size:1.25rem}
 h3 small{font:400 1rem Cuerpo,system-ui,sans-serif;color:#aab0d0}
