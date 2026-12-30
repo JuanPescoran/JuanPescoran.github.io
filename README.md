@@ -9,7 +9,7 @@ HTML, CSS y JavaScript, sin dependencias ni compilación. Para verla en tu equip
 | Archivo | Qué hace |
 |---|---|
 | `cielo.js` | La Tierra, el agujero negro y lo que comparten todos los planetas |
-| `mundos.js` | Los cinco mundos y las cuatro lunas |
+| `mundos.js` | Los cinco mundos, las siete lunas y sus familias de color |
 | `pagina.js` | Idioma, constelaciones, viaje, carrusel, bitácora y contacto |
 | `img/` | Día y luces de la Tierra: NASA. Nubes: Tom Patterson, [shadedrelief.com](https://www.shadedrelief.com). Llegaron por [three-globe](https://github.com/vasturiano/three-globe). Los relieves de los otros planetas están calculados |
 | `letras/` | Outfit y Bricolage Grotesque, con licencia OFL |

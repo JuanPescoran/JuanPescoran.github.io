@@ -57,7 +57,7 @@
       <div>
         <h3>PGSO</h3>
         <p class="que" data-en="Decides what an AI voice agent is allowed to do, before it does it.">Decide qué puede hacer un agente de voz con IA, antes de que lo haga.</p>
-        <p data-en="A Rust SDK. It measures the voice without transcribing it and, with fixed rules, removes tools or asks for confirmation. It is my thesis, in a team of two: I lead development and Lucio Yen leads the project.">Un SDK en Rust. Mide la voz sin transcribirla y, con reglas fijas, quita herramientas o pide confirmación. Es mi tesis, en equipo de dos: soy jefe de desarrollo y Lucio Yen, jefe de proyecto.</p>
+        <p data-en="A Rust SDK. It measures the voice without transcribing it and, with fixed rules, removes tools or asks for confirmation. It is my thesis, made by two people.">Un SDK en Rust. Mide la voz sin transcribirla y, con reglas fijas, quita herramientas o pide confirmación. Es mi tesis, hecha entre dos.</p>
         <p class="prueba"><b>45 <span data-en="of">de</span> 57 <i aria-hidden="true">→</i><span class="oculto" data-en=" down to "> a </span> 0 <span data-en="of">de</span> 59</b> <span data-en="restricted actions executed, with the limit only in the prompt and then with PGSO. Simulated text episodes.">acciones restringidas ejecutadas, con el límite solo en el prompt y después con PGSO. Episodios simulados de texto.</span></p>
         <p class="ver"><a href="https://github.com/PGSO-Workspace/pgso-sdk" data-en="Code and 5 crates">Código y 5 crates</a> <a href="https://doi.org/10.5281/zenodo.24413934" data-en="Open data">Datos abiertos</a></p>
       </div>
@@ -80,14 +80,6 @@
       </div>
     </li>
     <li class="astro">
-      <svg data-c="cerebro" viewBox="0 0 320 190" aria-hidden="true"></svg>
-      <div>
-        <h3>Cerebro</h3>
-        <p class="que" data-en="A memory agents share, so they don’t start from zero in every chat.">Una memoria que los agentes comparten, para no empezar de cero en cada chat.</p>
-        <p data-en="Each fact carries its source and an expiry date: once expired, it is checked again before use. Decisions are never deleted, and no key gets in.">Cada dato lleva su fuente y su fecha de vencimiento: si venció, se comprueba antes de usarlo. Las decisiones no se borran y ninguna clave entra.</p>
-      </div>
-    </li>
-    <li class="astro">
       <svg data-c="taller" viewBox="0 0 320 190" aria-hidden="true"></svg>
       <div>
         <h3>Taller de palabras</h3>
@@ -95,7 +87,7 @@
         <p data-en="Short exercises to find the exact word and explain your ideas better. Six already work and it is on its way to Android.">Ejercicios cortos para encontrar la palabra justa y explicar mejor tus ideas. Ya funcionan seis y va camino a Android.</p>
       </div>
     </li>
-    <li class="astro falta">
+    <li class="astro mayor falta">
       <svg data-c="falta" viewBox="0 0 320 190" aria-hidden="true"></svg>
       <div>
         <h3 data-en="What we build together">Lo que armemos juntos</h3>
@@ -108,33 +100,46 @@
 
 <section id="lunas">
   <header class="titulo">
-    <h2 data-en="Moons that still orbit">Lunas que siguen en órbita</h2>
-    <p data-en="What I made at university, and which part was mine.">Lo que hice en la universidad, y qué parte fue mía.</p>
+    <h2 data-en="Moons I put back in orbit">Lunas que volví a poner en órbita</h2>
+    <p data-en="Ideas I rebuilt from scratch, directing a team of agents.">Ideas que rehíce desde cero, dirigiendo a un grupo de agentes.</p>
   </header>
   <div class="carrusel">
     <canvas id="satelites" aria-hidden="true"></canvas>
     <ul class="carril" id="carril" tabindex="0" role="group" aria-label="Lunas">
       <li>
         <div class="luna"></div>
-        <h3>Macetech</h3>
-        <p data-en="Plant pots that decide when to water, and how much. Mine: the Python app that runs beside the pot (27 of 30 commits) and part of the C# backend.">Macetas que deciden cuándo regar y cuánto. Mío: la aplicación en Python que corre junto a la maceta (27 de 30 commits) y parte del backend en C#.</p>
-        <p class="ver"><a href="https://github.com/SevenSync/upc-pre-202510-1asi0572-2956-SevenSync-Edge-Application" data-en="Code">Código</a> <a href="https://github.com/JuanPescoran/Macetech-C4-DDD-Architecture" data-en="Architecture">Arquitectura</a></p>
+        <h3>Testigo</h3>
+        <p data-en="Checks the history of a batch of coffee or cacao and tells you which event fails: a signature, the order or the amounts. The file never leaves your computer.">Revisa el historial de un lote de café o cacao y dice qué evento falla: una firma, el orden o las cantidades. El archivo no sale de tu equipo.</p>
       </li>
       <li>
         <div class="luna"></div>
-        <h3>Mushroom</h3>
-        <p data-en="Finds another sea route when a port closes, a storm hits or a conflict starts. Mine: almost the whole Java backend, including the route algorithm.">Busca otra ruta por mar cuando se cierra un puerto, cae una tormenta o hay un conflicto. Mío: casi todo el backend en Java, con el algoritmo de rutas.</p>
+        <h3>Devengo</h3>
+        <p data-en="Explains every number in a bond and tells you which row of your Excel is wrong.">Explica cada número de un bono y te dice en qué fila de tu Excel está el error.</p>
       </li>
       <li>
         <div class="luna"></div>
-        <h3>BondCalc</h3>
-        <p data-en="Tells you what a bond is worth today and how much risk it carries. Mine: the whole Java backend and the Next.js web app.">Dice cuánto vale hoy un bono y qué riesgo tiene. Mío: todo el backend en Java y la web en Next.js.</p>
-        <p class="ver"><a href="https://github.com/JuanPescoran/bond-valuation-app" data-en="Code">Código</a></p>
+        <h3>Cimiento</h3>
+        <p data-en="To study a technical topic in parts: each one opens only when the ones below are solid. It comes with routes for Git and GitHub Actions.">Para estudiar un tema técnico por partes: cada una se abre solo cuando las de abajo están firmes. Trae rutas de Git y de GitHub Actions.</p>
+      </li>
+      <li>
+        <div class="luna"></div>
+        <h3>Un disco más</h3>
+        <p data-en="Compares what the coach asked for with what was lifted and proposes the next load, with its reason. The coach decides.">Compara lo que se pidió con lo que se levantó y propone la próxima carga, con su motivo. El entrenador decide.</p>
+      </li>
+      <li>
+        <div class="luna"></div>
+        <h3>Atajo</h3>
+        <p data-en="Name three to five games you liked and it shows you the path to a new one.">Le dices de tres a cinco juegos que te gustaron y te enseña el camino hasta uno nuevo.</p>
+      </li>
+      <li>
+        <div class="luna"></div>
+        <h3>Tara</h3>
+        <p data-en="Waters a plant by the weight of its pot. If it doubts the sensor, it doesn’t water and says so.">Riega una planta según el peso de su maceta. Si duda del sensor, no riega y lo dice.</p>
       </li>
       <li>
         <div class="luna"></div>
         <h3>Context Mapping</h3>
-        <p data-en="A starter kit to draw where each part of a system begins and ends, written as code. All mine, and open to anyone.">Un kit para dibujar dónde empieza y dónde termina cada parte de un sistema, escrito como código. Todo mío, y abierto para quien lo quiera.</p>
+        <p data-en="A starter kit to draw where each part of a system begins and ends, written as code.">Un kit para dibujar dónde empieza y dónde termina cada parte de un sistema, escrito como código.</p>
         <p class="ver"><a href="https://github.com/JuanPescoran/context-mapping-cml-starter-kit" data-en="Get the kit">Usar el kit</a></p>
       </li>
     </ul>

@@ -82,7 +82,6 @@ const CIELOS = {
   skills: [[[160, 96], [64, 40], [254, 38], [106, 156], [28, 108], [212, 158], [294, 104], [158, 24]], [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [1, 4], [2, 6]], [0]],
   /* un pedido, cuatro formas de organizarse, una revisión y un solo cambio */
   kallpa: [[[14, 95], [112, 22], [94, 68], [134, 68], [92, 110], [130, 102], [116, 132], [84, 170], [114, 170], [144, 170], [232, 95], [306, 95]], [[0, 1], [1, 10], [0, 2], [2, 3], [3, 10], [0, 4], [4, 5], [5, 6], [6, 4], [5, 10], [0, 7], [7, 8], [8, 9], [9, 10], [10, 11]], [0, 10, 11]],
-  cerebro: [[[62, 120], [48, 84], [70, 46], [112, 24], [160, 16], [210, 28], [250, 58], [266, 98], [240, 128], [198, 134], [184, 170], [158, 146], [106, 142], [124, 72], [98, 98], [172, 66], [214, 88]], [...fila(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0), [3, 13], [13, 14], [4, 15], [15, 16], [13, 15]], [4, 13, 15, 7]],
   /* una pluma que escribe */
   taller: [[[92, 158], [58, 92], [82, 30], [140, 24], [152, 84], [98, 88], [132, 172], [168, 152], [204, 172], [240, 152], [276, 168], [308, 150]], [...fila(0, 1, 2, 3, 4, 0, 5), ...fila(0, 6, 7, 8, 9, 10, 11)], [0, 2, 11]],
   falta: [[[160, 14], [181, 71], [240, 71], [193, 107], [211, 166], [160, 130], [109, 166], [127, 107], [80, 71], [139, 71]], fila(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0), [0, 2, 4, 6, 8]],
@@ -166,7 +165,7 @@ for (const s of $$('svg[data-c]')) {
 /* ---------- lunas: se pasan con el dedo ---------- */
 {
   const carril = $('#carril'), lis = [...carril.children], huecos = $$('.luna'), fases = $('#fases');
-  const TIPO = [['riego', .10, .25], ['rutas', .22, .15], ['cupones', .30, .12], ['contextos', .15, .2]], F = nor([.05, .12, .99]);
+  const TIPO = [['sello', .34, .14, .10], ['cupones', .30, .12, -.09], ['obra', .16, -.16, -.07], ['discos', .34, .32, -.09], ['rutas', .12, .10, 0], ['riego', .10, .25, -.09], ['contextos', .15, .2, -.09]], F = nor([.05, .12, .99]);
   const b = azar(23), S = new Float32Array(Array.from({ length: 9 }, (_, i) => { const z = 1 - (i + .5) / 9 * 2, t = i * 2.4 + b() * .8, r = Math.sqrt(1 - z * z); return [Math.cos(t) * r, z, Math.sin(t) * r]; }).flat());
   lis.forEach(() => fases.append(document.createElement('i')));
   const centro = l => l.offsetLeft + l.offsetWidth / 2 - carril.clientWidth / 2;
@@ -174,8 +173,8 @@ for (const s of $$('svg[data-c]')) {
   const marca = () => { const n = actual(); [...fases.children].forEach((f, i) => f.classList.toggle('llena', i === n)); lis.forEach((l, i) => l.classList.toggle('lejos', i !== n)); $('#antes').disabled = carril.scrollLeft < 8; $('#luego').disabled = carril.scrollLeft > carril.scrollWidth - carril.clientWidth - 8; };
   const motor = astros($('#satelites'), p => {
     const base = $('#satelites').getBoundingClientRect(), W = p.ancho;
-    const cuerpos = huecos.map((h, i) => { const r = h.getBoundingClientRect(), x0 = r.left - base.left + r.width / 2, x = W / 2 + (x0 - W / 2) * (W < 860 ? .74 : .92), y = r.top - base.top + r.height / 2, k = Math.min(1, Math.abs(x - W / 2) / Math.max(320, W * .6)), [tipo, hacia, lado] = TIPO[i];
-      return { tipo, x, y, r: Math.min(r.width, r.height) * .40 * (1 - .22 * k), t: p.t + i * 3, alfa: 1 - .45 * k, sol: nor([-.58, .48, .66]), M: mira((tipo === 'rutas' ? .3 * Math.sin(p.t * .12) : -p.t * .09) + (W / 2 - x) / 300, hacia, lado), ancho: 1.7, F, S }; });
+    const cuerpos = huecos.map((h, i) => { const r = h.getBoundingClientRect(), x0 = r.left - base.left + r.width / 2, x = W / 2 + (x0 - W / 2) * (W < 860 ? .74 : .92), y = r.top - base.top + r.height / 2, k = Math.min(1, Math.abs(x - W / 2) / Math.max(320, W * .6)), [tipo, hacia, lado, vel] = TIPO[i];
+      return { tipo, x, y, r: Math.min(r.width, r.height) * (tipo === 'discos' ? .32 : .40) * (1 - .22 * k), t: p.t + i * 3, alfa: 1 - .45 * k, sol: nor([-.58, .48, .66]), M: mira((vel ? p.t * vel : .3 * Math.sin(p.t * .12)) + (W / 2 - x) / 300, hacia, lado), ancho: 1.7, F, S }; });
     return { cuerpos };
   });
   carril.addEventListener('scroll', () => { marca(); if (QUIETO.matches) motor?.pinta(); }, { passive: true }); new ResizeObserver(marca).observe(carril);

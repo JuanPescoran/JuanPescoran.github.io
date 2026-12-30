@@ -100,7 +100,7 @@ svg .halo{fill:url(#halo)}
 .mandos button{width:48px;height:48px;border:0;background:none;color:#fff;cursor:pointer;border-radius:50%}
 .mandos button:disabled{opacity:.3;cursor:default}
 .mandos svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
-.fases{display:flex;gap:12px}
+.fases{display:flex;gap:10px}
 .fases i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 34% 34%,#0a0d20 58%,#aab6e6 64%);transition:background .3s}
 .fases i.llena{background:radial-gradient(circle at 40% 36%,#fff,#ffc9b8)}
 
