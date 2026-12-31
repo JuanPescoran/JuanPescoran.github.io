@@ -24,6 +24,5 @@ if(process.argv[1]===new URL(import.meta.url).pathname){
   s.nuevo=junta(listas,Date.now());
   const dia=s.nuevo.filter(i=>i.f>Date.now()-864e5);
   console.log(`MEDIDA fuentes ${F.length-fallas.length}/${F.length} · titulares 48h ${s.nuevo.length} · 24h ${dia.length} · fuentes con algo en 24h ${new Set(dia.map(i=>i.de)).size}`);
-  for(const i of s.nuevo)console.log('T',i.c,'|',i.de,'|',i.t);
   for(const f of fallas)console.log('FALLO',f);
   fs.writeFileSync(A,JSON.stringify(s,null,1)+'\n');console.log(s.kev.length,'fallas,',s.nuevo.length,'titulares')}
