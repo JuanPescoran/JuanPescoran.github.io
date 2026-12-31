@@ -210,12 +210,11 @@ html:not(.sinluz) #portada:not(.vivo) #mundo::after,html:not(.sinluz) #contacto:
 .clon{position:absolute;left:0;top:0;width:100%;overflow:hidden;z-index:4;pointer-events:none}
 .clon *,.clon *::before,.clon *::after{animation:none!important;transition:none!important}
 
-/* el idioma se puede cambiar desde cualquier altura */
-.barra{padding-right:calc(clamp(20px,4vw,56px) + 112px)}
-.barra .lenguas{position:fixed;top:max(10px,env(safe-area-inset-top));right:clamp(12px,4vw,56px);margin:0;padding:0 6px}
-/* al bajar tienen su propia franja: el texto pasa por detrás y nunca queda debajo de los botones */
-.bajado .barra{z-index:5}
-.bajado .barra .lenguas::before{content:'';position:fixed;left:0;right:0;top:0;height:calc(max(10px,env(safe-area-inset-top)) + 50px);z-index:-1;background:#03030a;border-bottom:1px solid #ffffff14}
+/* la cabecera se queda entera; solo su fondo aparece, de a pocos, al bajar */
+.barra{position:fixed;z-index:5;padding-top:max(10px,env(safe-area-inset-top))}
+.barra::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:0;bottom:-28px;pointer-events:none;opacity:var(--baja,0);background:linear-gradient(#03030a calc(100% - 28px),#03030a00)}
+/* mientras cambia el idioma, la cabecera cambia junto con la línea */
+html:has(>body>.clon) body>.barra,html:has(>body>.clon) body>header>.barra{z-index:3}
 /* la bitácora va en la misma columna que las notas */
 .hoja{max-width:1080px;margin-inline:auto;padding-inline:20px}
 @media(min-width:900px){#bitacora .fondo{-webkit-mask:linear-gradient(90deg,#0005 46%,#000 68%);mask:linear-gradient(90deg,#0005 46%,#000 68%)}}
