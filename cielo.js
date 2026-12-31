@@ -14,6 +14,7 @@ function lienzo(cv, dibuja, { tope = 1.5 } = {}) {
   QUIETO.addEventListener('change', () => { previo = 0; pinta(); sigue(); });
   new IntersectionObserver(([e]) => { visto = e.isIntersecting; previo = 0; sigue(); }).observe(cv);
   new ResizeObserver(talla).observe(cv);
+  cv.pinta = pinta;
   return { p, pinta() { pinta(); sigue(); } };
 }
 function hueco(cv, el) { const a = cv.getBoundingClientRect(), b = el.getBoundingClientRect(); return { x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, w: b.width, h: b.height }; }
