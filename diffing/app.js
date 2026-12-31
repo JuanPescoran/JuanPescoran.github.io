@@ -29,7 +29,7 @@ const mark=s=>`<svg class="mk" width="${s}" height="${s}" viewBox="0 0 32 32" fi
 /* portadas dibujadas: 600x300, con los colores de la paleta */
 function cover(n){const f="var(--face)",sd="var(--side)",tp="var(--top)",ed="var(--edge)",R="var(--minus)",G="var(--plus)",A="var(--acc)",I="var(--ink)",es=L==="es";
 const r=(x,y,w,h,c=f,q=6,st=ed)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" style="fill:${c};stroke:${st};stroke-width:2"/>`,
-t=(x,y,z,s,c=I,a="start",w=700)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="font:${w} ${z}px C;fill:${c}">${s}</text>`,
+t=(x,y,z,s,c=I,a="start",w=700)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="font:${w} ${z}px C,ui-monospace,Consolas,monospace;fill:${c}">${s}</text>`,
 p=(d,c=ed,w=3,e="")=>`<path d="${d}" style="fill:none;stroke:${c};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round;${e}"/>`,
 fl=(d,c=f,st=ed)=>`<path d="${d}" style="fill:${c};stroke:${st};stroke-width:2;stroke-linejoin:round"/>`,
 dot=(x,y,z,c)=>`<circle cx="${x}" cy="${y}" r="${z}" style="fill:${c}"/>`,
