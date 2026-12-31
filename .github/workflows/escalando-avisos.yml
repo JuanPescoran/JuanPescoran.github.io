@@ -1,0 +1,26 @@
+# Escalando: cuenta otra vez los avisos cada día. Get on Board pide que lo que se muestra no tenga más de 24 horas.
+name: avisos de Escalando
+on:
+  schedule: [{ cron: '17 9,21 * * *' }]   # 4:17 y 16:17 en Lima: dos veces, por si una falla
+  workflow_dispatch:
+  push: { paths: ['escalando/lector/**', '.github/workflows/escalando-avisos.yml'] }
+permissions: { contents: write }
+concurrency: { group: escalando-avisos }
+jobs:
+  cuenta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: node --test escalando/lector/prueba.mjs
+      - run: node escalando/lector/lee.mjs
+      - name: guarda los conteos
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git diff --quiet -- escalando/avisos.js && [ -n "$(git ls-files escalando/avisos.js)" ] && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add escalando/avisos.js
+          git commit -m "Escalando: avisos de hoy"
+          git pull --rebase --autostash
+          git push
