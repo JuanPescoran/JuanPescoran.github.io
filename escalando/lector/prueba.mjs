@@ -1,0 +1,13 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { cuenta, puesto, texto, PIDE } from './clasifica.mjs';
+const P = [['Backend Developer', 'programming', 2, 'junior'], ['Backend Developer', 'programming', 3, 'semi'], ['Senior Backend Developer', 'programming', 4, 'senior'], ['Tech Lead', 'programming', 4, 'lider'], ['Engineering Manager', 'programming', 4, 'jefedev'],
+  ['Jefe de Proyectos TI', 'innovation-agile', 4, 'jefeproy'], ['Product Owner', 'innovation-agile', 3, 'po'], ['Analista Funcional', 'programming', 2, 'anfun'], ['QA Automation Engineer', 'sysadmin-devops-qa', 3, 'qaauto'], ['Analista QA', 'sysadmin-devops-qa', 2, 'qa'],
+  ['Ingeniero de Datos', 'data-science-analytics', 3, 'ingdatos'], ['Data Engineer', 'data-science-analytics', 3, 'ingdatos'], ['Arquitecto de Datos', 'data-science-analytics', 4, 'arqdatos'], ['Arquitecto de Software', 'programming', 4, 'arquitecto'], ['DevOps Engineer', 'sysadmin-devops-qa', 3, 'devops'],
+  ['Practicante de Ciberseguridad', 'cybersecurity', 1, 'practicante'], ['Practicante Contable', 'operations-management', 1, null], ['Jefe de Ciberseguridad', 'cybersecurity', 4, 'jefeseg'], ['Mesa de Ayuda', 'sysadmin-devops-qa', 2, null], ['Analista de Cobranza', 'operations-management', 3, null], ['Desarrollador Salesforce', 'programming', 3, null]];
+for (const [t, c, n, q] of P) test(`${t} es ${q}`, () => assert.equal(puesto(t, c, n), q));
+test('redes sociales no es redes', () => { assert.ok(!PIDE.redes.test('manejo de redes sociales')); assert.ok(PIDE.redes.test('conocimiento de redes y firewall')); });
+test('quita el HTML', () => assert.equal(texto('<p>Ingl&eacute;s</p>').trim(), 'Inglés'.normalize('NFC').replace('é', 'e')));
+const A = (id, title, nivel, extra = {}) => ({ categoria: 'programming', aviso: { id, attributes: { title, seniority: { data: { id: nivel } }, countries: ['Peru'], applications_count: 40, published_at: 0, description: 'SQL y Git', ...extra } } });
+test('no cuenta dos veces el mismo aviso', () => assert.equal(cuenta([A('a', 'Dev', 3), A('a', 'Dev', 3)], 864000).total, 1));
+test('junior junta a los juniors de todas las rutas', () => { const r = cuenta([A('a', 'Dev', 2), A('b', 'Analista QA', 2), A('c', 'Practicante de software', 1)], 864000); assert.equal(r.puestos.junior.n, 2); assert.equal(r.puestos.qa.n, 1); assert.equal(r.total, 3); });
+test('el ritmo sale solo con 5 avisos o más', () => { const v = [1, 2, 3, 4, 5].map(i => A('x' + i, 'Dev', 3)); assert.equal(cuenta(v, 864000).puestos.semi.dia, 4); assert.equal(cuenta(v.slice(1), 864000).puestos.semi.dia, undefined); });

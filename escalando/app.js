@@ -1,0 +1,221 @@
+{
+const $ = id => document.getElementById(id);
+const crea = (tag, clase, texto) => { const x = document.createElement(tag); if (clase) x.className = clase; if (texto) x.textContent = texto; return x; };
+const ancho = matchMedia('(min-aspect-ratio:115/100)');
+const quieto = matchMedia('(prefers-reduced-motion:reduce)');
+
+const NUEVO = () => ({ id: crypto.randomUUID(), empezo: new Date().toISOString(), estoy: '', voy: '', dudaba: false, antes: null, tengo: [], semana: '', propia: '', cual: '', cambio: '', contacto: '', enviado: false });
+let e = NUEVO();
+try { const g = JSON.parse(localStorage.getItem('escalando')); if (g?.id) e = { ...e, ...g, estoy: PUESTOS[g.estoy] ? g.estoy : '', voy: PUESTOS[g.voy] ? g.voy : '' }; } catch {}
+const guarda = () => { try { localStorage.setItem('escalando', JSON.stringify(e)); } catch {} };
+const manda = paso => recoge({ id: e.id, empezo: e.empezo, ultimo: new Date().toISOString(), paso, estoy: e.estoy, voy: e.voy, dudaba: e.dudaba ? 'si' : 'no', antes: e.antes ?? '', domina: e.tengo.filter(k => k in lista()).join(' '), falta: faltan().map(f => f[0]).join(' '), semana: e.semana, cambio: e.cambio, contacto: e.contacto, pantalla: innerWidth + 'x' + innerHeight });
+
+// ---- palabras
+const min = t => t.replace(/^(?!(?:SRE|QA|DevOps|Product)\b)./, c => c.toLowerCase());
+const nom = k => min(PUESTOS[k].nombre);
+const comun = t => /^(SQL|APIs|Git|Python|CI|Java|LLM|Docker|Scrum|Jira|Terraform|ETL|Power|Data|Excel|SIEM|Machine)/.test(t) ? t : t.toLowerCase();
+const junta = (a, y = ' y ') => a.length < 2 ? a[0] || '' : a.slice(0, -1).join(', ') + (y === ' y ' && /^h?i/i.test(a.at(-1)) ? ' e ' : y) + a.at(-1);
+const avisos = n => `${n} aviso${n > 1 ? 's' : ''}`;
+const NUM = ['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete'];
+
+// ---- el árbol
+const alcanza = k => { const v = new Set(), q = [k]; while (q.length) for (const s of PUESTOS[q.pop()].sigue) if (!v.has(s)) { v.add(s); q.push(s); } return v; };
+const finales = k => [...alcanza(k)].filter(s => !PUESTOS[s].sigue.length);
+function camino(de, a) {
+  const q = [[de]], v = new Set([de]);
+  while (q.length) { const c = q.shift(), u = c.at(-1); if (u === a) return c.slice(1, -1); for (const s of PUESTOS[u].sigue) if (!v.has(s)) { v.add(s); q.push([...c, s]); } }
+  return null;
+}
+// de dónde se toma lo que piden: del puesto, o del más cercano que sí tenga avisos
+function fuente(k) { const v = new Set(); while (!PUESTOS[k].pide && !v.has(k)) { v.add(k); k = PUESTOS[k].mira; } return PUESTOS[k].pide ? k : 'junior'; }
+const lista = () => e.voy ? PUESTOS[fuente(e.voy)].pide : {};
+const faltan = () => Object.entries(lista()).filter(([k]) => !e.tengo.includes(k));
+
+// ---- el muro
+const NS = 'http://www.w3.org/2000/svg';
+let azar = 7; const giro = () => ((azar = azar * 16807 % 2147483647) % 100 / 100 - .5) * 5;
+const GIRO = {}; let n = 0; for (const k in PUESTOS) GIRO[k] = [giro(), n++ % 3];
+
+// cintas que se curvan para no pasar por detrás de un posit que no es suyo: cuántas filas bajan
+const RODEA = { 'junior>andatos': -.55, 'junior>anseg': -.35, 'junior>anfun': -.4, 'junior>devops': -.12, 'junior>qa': -.12 };
+
+function pintaMapa(centra) {
+  const pc = ancho.matches, caja = $('lienzo'), W = caja.clientWidth, H = caja.clientHeight;
+  const cw = Math.max(pc ? 100 : 104, Math.min(150, (W - 24) / 10.05)), rh = Math.max(66, Math.min(118, (H - 20) / 7.35));
+  const nw = Math.min(cw * .9, 132), nh = Math.min(rh * .84, nw * .78), mw = Math.max(W, cw * 10.05 + 24), mh = Math.max(H, rh * 7.35 + 20);
+  const x0 = (mw - cw * 9.15) / 2, X = c => x0 + c * cw, Y = f => mh - 14 - nh / 2 - f * rh;
+  const m = $('mundo'), svg = $('cintas');
+  m.style.cssText = `width:${mw}px;height:${mh}px;--nw:${nw}px;--nh:${nh}px;--fn:${Math.max(14, Math.min(18, nw * .148))}px`;
+  svg.setAttribute('viewBox', `0 0 ${mw} ${mh}`); svg.textContent = '';
+  m.querySelectorAll('.posit,.rotulo').forEach(x => x.remove());
+  const llega = e.estoy ? alcanza(e.estoy) : null, vivo = k => !llega || k === e.estoy || llega.has(k);
+
+  for (const [k, p] of Object.entries(PUESTOS)) for (const s of p.sigue) {
+    const q = PUESTOS[s], a = [X(p.en[0]), Y(p.en[1])], b = [X(q.en[0]), Y(q.en[1])], on = vivo(k) && vivo(s);
+    const rodea = RODEA[k + '>' + s], cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2 - (rodea || 0) * rh;
+    for (const [clase, dx] of [['som', -2.5], ['', 0]]) {
+      const l = document.createElementNS(NS, 'path'), y = dx ? 3.5 : 0;
+      l.setAttribute('d', `M${a[0] + dx} ${a[1] + y}Q${cx + dx} ${cy + y} ${b[0] + dx} ${b[1] + y}`);
+      l.setAttribute('class', `${clase} ${on ? '' : 'lejos'}`); if (!clase) l.style.stroke = RUTAS[q.ruta].tinta;
+      svg.append(l);
+    }
+  }
+  for (const [k, p] of Object.entries(PUESTOS)) {
+    const b = crea('button', 'posit'); b.type = 'button'; b.dataset.k = k;
+    b.style.cssText = `left:${X(p.en[0])}px;top:${Y(p.en[1])}px;--g:${GIRO[k][0]}deg;--im:url(img/n-${p.ruta}-${GIRO[k][1]}.webp)`;
+    b.append(crea('span', '', p.nombre)); b.title = p.hace; b.onclick = () => toca(k);
+    if (k === e.estoy) { b.classList.add('aqui'); b.setAttribute('aria-current', 'true'); }
+    else if (llega) b.classList.add(PUESTOS[e.estoy].sigue.includes(k) ? 'sigue' : llega.has(k) ? 'puede' : 'lejos');
+    m.append(b);
+  }
+  for (const [r, k] of [['tecnica', 'staff'], ['arquitectura', 'arquitecto'], ['gente', 'gerente'], ['infra', 'jefeinfra'], ['seguridad', 'jefeseg'], ['datos', 'arqdatos'], ['calidad', 'liderqa'], ['proyectos', 'pmo'], ['producto', 'headprod']]) {
+    const t = crea('span', 'cinta negra rotulo', RUTAS[r].nombre), p = PUESTOS[k];
+    t.style.left = X(p.en[0]) + 'px'; t.style.top = Y(p.en[1]) - nh / 2 * (k === e.estoy ? 1.14 : 1) - 10 + 'px'; if (!vivo(k)) t.classList.add('lejos'); m.append(t);
+  }
+  const p = PUESTOS[e.estoy];
+  $('mt').textContent = p ? '¿A dónde quieres llegar?' : '¿Y ahora por dónde subes?';
+  const f = p && finales(e.estoy);
+  $('ms').textContent = !p ? `Toca el puesto donde estás hoy. Son ${Object.keys(PUESTOS).length}, repartidos en ${Object.keys(RUTAS).length - 1} rutas.`
+    : f.length > 1 ? `Desde ${nom(e.estoy)} puedes terminar en ${f.length} sitios distintos. Toca uno, o cualquiera del camino.`
+    : f.length ? `Desde ${nom(e.estoy)} el camino va a ${nom(f[0])}. También puedes tocar otra ruta.`
+    : `Más arriba de ${nom(e.estoy)} no pusimos nada. Toca otra ruta si estás pensando en cambiar.`;
+  $('mb').hidden = !p; $('nose').hidden = !p?.sigue.length; $('mc').hidden = !!p || !HAY_HOJA;
+  if (!ancho.matches) { const h = document.querySelector('#mapa .pie').offsetHeight + 10; if (Math.abs((pintaMapa.pie || 0) - h) > 1) { pintaMapa.pie = h; $('mapa').style.setProperty('--pie', h + 'px'); return pintaMapa(centra); } }
+  if (centra) { const c = PUESTOS[e.estoy || 'junior'].en; caja.scrollTo({ left: X(c[0]) - W / 2, top: Y(c[1]) - H * .62, behavior: centra === 'suave' && !quieto.matches ? 'smooth' : 'instant' }); }
+}
+function toca(k) {
+  if (!e.estoy) { e.estoy = k; e.voy = ''; guarda(); manda('estoy'); return pintaMapa('suave'); }
+  if (k === e.estoy) return cambia();
+  e.dudaba = false; elige(k);
+}
+function elige(k) { if (k !== e.voy) Object.assign(e, { semana: '', cual: '', cambio: '', enviado: false }); e.voy = k; guarda(); manda('voy'); ve('plan'); }
+function cambia() { Object.assign(e, NUEVO(), { id: e.id, empezo: e.empezo }); guarda(); pintaMapa('suave'); }
+$('otro').onclick = cambia;
+$('nose').onclick = () => { e.dudaba = true; guarda(); ve('duda'); };
+
+// ---- los tramos
+function tarjeta(ruta, i) { const t = crea('div', 'tarjeta'); t.style.cssText = `--im:url(img/g-${ruta}.webp);--g:${[-1.1, .8, -.6, 1.2, -.9, .7, 1][i % 7]}deg`; return t; }
+const PINTA = {
+  mapa: () => pintaMapa(true),
+  duda() {
+    // si lo que sigue es uno solo, no hay nada que elegir ahí: se avanza hasta donde la ruta se abre
+    const via = []; let s = PUESTOS[e.estoy].sigue;
+    while (s.length === 1) { via.push(s[0]); s = PUESTOS[s[0]].sigue; }
+    const n = NUM[s.length] || s.length, paso = junta(via.map(nom), ' y ');
+    if (s.length) { $('dh').textContent = '¿Cuál te llama más?'; $('dt').textContent = via.length ? `Primero pasas por ${paso}. De ahí puedes irte por una de estas ${n}.` : `No tienes que saber dónde vas a terminar. Desde ${nom(e.estoy)} lo que sigue es una de estas ${n}.`; }
+    else if (via.length > 1) { s = via; $('dh').textContent = '¿Hasta dónde quieres subir?'; $('dt').textContent = `Desde ${nom(e.estoy)} la ruta va derecho: ${junta(via.map(nom), ' y después ')}.`; }
+    else { s = via; $('dh').textContent = 'Te queda un solo paso.'; $('dt').textContent = `Desde ${nom(e.estoy)} lo que sigue es ${paso}, y ahí termina esa ruta.`; }
+    $('dl').textContent = '';
+    s.forEach((k, i) => { const p = PUESTOS[k], t = tarjeta(p.ruta, i), b = crea('button', 'cinta negra', 'Voy por esta'); b.setAttribute('aria-label', 'Elegir ' + p.nombre); b.onclick = () => { e.dudaba = true; elige(k); };
+      t.append(crea('h3', '', p.nombre), crea('p', '', p.hace), crea('p', 'luego', p.sigue.length ? `Después: ${junta(p.sigue.map(nom), ' o ')}.` : 'Es el final de esa ruta.'), b); $('dl').append(t); });
+  },
+  plan() {
+    $('pt').textContent = `¿Qué ibas a hacer esta semana para llegar a ${nom(e.voy)}?`;
+    $('antes').value = e.antes && e.antes !== 'Nada' ? e.antes : ''; $('pok').disabled = !$('antes').value.trim();
+    const medio = camino(e.estoy, e.voy), c = $('pc'); c.textContent = ''; c.classList.toggle('salto', medio === null);
+    c.setAttribute('aria-label', medio === null ? 'Cambio de ruta' : 'Tu camino');
+    let ruta = [e.estoy, ...(medio || []), e.voy];
+    c.style.setProperty('--n', ruta.length);
+    if (!ancho.matches && ruta.length > 3) ruta = [ruta[0], `${ruta.length - 2} más`, ruta.at(-1)];
+    ruta.forEach((k, i) => {
+      const p = PUESTOS[k] || PUESTOS[medio[0]], sig = PUESTOS[ruta[i + 1]] || PUESTOS[medio?.[0]] || p, x = crea('span', 'posit');
+      x.style.cssText = `--g:${[-1.6, 1.3, -1, 1.8, -1.2, .9, -1.5][i]}deg;--im:url(img/n-${p.ruta}-${i % 3}.webp);--t:${RUTAS[sig.ruta].tinta}`;
+      x.append(crea('span', '', PUESTOS[k]?.nombre || k)); c.append(x);
+    });
+  },
+  pide() {
+    const p = PUESTOS[e.voy], f = fuente(e.voy), q = PUESTOS[f], medio = camino(e.estoy, e.voy);
+    $('qt').textContent = (medio === null ? 'Esto es cambiarte de ruta, no subir. ' : medio.length ? `Antes pasas por ${junta(medio.map(nom))}. ` : '')
+      + (f !== e.voy ? `De ${nom(e.voy)} hoy ${p.n ? `solo hay ${avisos(p.n)}` : 'no hay ni un aviso'}, así que te mostramos lo que piden para ${nom(f)}. ` : q.n < 8 ? `Solo encontramos ${avisos(q.n)}, tómalo como pista. ` : `Lo sacamos de ${avisos(q.n)} de ${nom(f)}. `)
+      + 'Marca las que ya tienes.';
+    $('ql').textContent = '';
+    Object.entries(q.pide).forEach(([k, c], i) => {
+      const b = crea('button', 'posit'); b.type = 'button'; b.style.cssText = `--g:${[-2, 1.4, -1, 2, -1.6, 1.1, -.6][i]}deg;--im:url(img/n-${p.ruta}-${i % 3}.webp)`;
+      b.append(crea('span', '', PEDIDOS[k][0]), crea('small', '', `${c} de ${q.n}`)); b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 60 44" aria-hidden="true"><path d="M6 24 C12 28 17 35 21 40 C28 24 40 11 55 4"/></svg>');
+      b.setAttribute('aria-pressed', e.tengo.includes(k));
+      b.onclick = () => { const s = !e.tengo.includes(k); e.tengo = s ? [...e.tengo, k] : e.tengo.filter(x => x !== k); b.setAttribute('aria-pressed', s); guarda(); boton(); };
+      $('ql').append(b);
+    });
+    $('qf').textContent = AVISOS.leido;
+    boton();
+  },
+  falta() {
+    const p = PUESTOS[e.voy], hoy = PUESTOS[e.estoy], q = PUESTOS[fuente(e.voy)], f = faltan(), top = f.slice(0, 4), resto = f.slice(4);
+    $('ft').textContent = f.length ? `Te ${f.length > 1 ? 'faltan' : 'falta'} ${NUM[f.length]}.\nElige una para esta semana.` : 'No te falta nada de lo que más piden.\nPostula esta semana.';
+    $('fp').textContent = [hoy.dia && p.dia && `A un aviso de ${nom(e.estoy)} le llegan unas ${hoy.dia} postulaciones por día; a uno de ${nom(e.voy)}, ${p.dia}.`, p.peru && `De los ${avisos(p.n)}, ${p.peru} ${p.peru > 1 ? 'aceptan' : 'acepta'} gente desde Perú.`, resto.length && `También piden ${junta(resto.map(x => comun(PEDIDOS[x[0]][0])))}.`].filter(Boolean).join(' ');
+    $('fl').textContent = '';
+    const pon = (k, texto) => { e.cual = k; e.semana = texto; e.enviado = false; guarda(); manda('semana'); ve('cierre'); };
+    top.forEach(([k, c], i) => {
+      const t = tarjeta(p.ruta, i), h = crea('h3', '', PEDIDOS[k][0] + ' '), b = crea('button', 'cinta negra', 'Hago esta'); h.append(crea('small', '', `${c} de ${q.n}`)); b.setAttribute('aria-label', 'Hago esta: ' + PEDIDOS[k][0]); b.onclick = () => pon(k, `${PEDIDOS[k][0]}: ${PEDIDOS[k][2][0].toLowerCase()}${PEDIDOS[k][2].slice(1)}`);
+      const a = crea('p'), s = crea('p'); a.append(crea('b', '', 'Con esto te creen: '), PEDIDOS[k][1]); s.append(crea('b', '', 'Esta semana: '), PEDIDOS[k][2]);
+      t.append(h, a, s, b); $('fl').append(t);
+    });
+    const t = tarjeta('tronco', top.length), a = crea('textarea'), b = crea('button', 'cinta negra', 'Hago esto'); t.classList.add('propia');
+    a.maxLength = 240; a.placeholder = 'Escribe aquí'; a.setAttribute('aria-label', 'Tu propio plan para esta semana'); a.value = e.propia; b.disabled = !a.value.trim();
+    a.oninput = () => { e.propia = a.value; b.disabled = !a.value.trim(); guarda(); }; b.onclick = () => pon('propia', a.value.trim());
+    t.append(crea('h3', '', f.length ? 'O pon la tuya' : 'Pon la tuya'), a, b); $('fl').append(t);
+  },
+  cierre() {
+    const p = PUESTOS[e.voy];
+    $('c1').textContent = e.antes || 'Nada'; $('c2').textContent = e.semana; $('c2n').style.setProperty('--im', `url(img/g-${p.ruta === 'tronco' ? 'infra' : p.ruta}.webp)`);
+    $('contacto').value = e.contacto; $('avisos').href = 'https://www.getonbrd.com/jobs/' + ({ proyectos: 'innovation-agile', producto: 'innovation-agile', datos: 'data-science-analytics', seguridad: 'cybersecurity', calidad: 'sysadmin-devops-qa', infra: 'sysadmin-devops-qa' }[p.ruta] || 'programming');
+    $('fu').textContent = `Los conteos son nuestros, sobre avisos de Get on Board leídos el ${AVISOS.leido}. El orden de los puestos cambia de una empresa a otra.`;
+    cierra();
+  },
+};
+const boton = () => { $('qok').textContent = faltan().length ? 'Ver qué me falta' : 'Las tengo todas'; };
+$('antes').oninput = () => { e.antes = $('antes').value; $('pok').disabled = !e.antes.trim(); guarda(); };
+const planListo = t => { e.antes = t; guarda(); manda('plan'); ve('pide'); };
+$('pok').onclick = () => planListo($('antes').value.trim());
+$('pno').onclick = () => planListo('Nada');
+$('qok').onclick = () => { manda('pide'); ve('falta'); };
+
+function cierra() {
+  document.querySelectorAll('[data-cambio]').forEach(b => b.setAttribute('aria-checked', b.dataset.cambio === e.cambio));
+  $('pega').disabled = !e.cambio; $('pega').textContent = 'Pegar mi posit'; $('aviso').textContent = '';
+  $('fin').hidden = e.enviado; $('listo').hidden = !e.enviado; $('c2n').classList.toggle('pegado', e.enviado);
+  $('ct').textContent = e.enviado ? 'Pegado. Ahora hazlo.' : '¿Te cambió el plan?';
+  $('lt').textContent = e.contacto ? 'En una semana te escribo para ver cómo te fue.' : 'Vuelve en una semana y mira si lo hiciste: tu posit sigue aquí.';
+}
+document.querySelectorAll('[data-cambio]').forEach(b => b.onclick = () => { e.cambio = b.dataset.cambio; guarda(); cierra(); });
+$('contacto').oninput = () => { e.contacto = $('contacto').value.trim(); guarda(); };
+$('fin').onsubmit = async ev => {
+  ev.preventDefault(); if (!e.cambio) return;
+  $('pega').disabled = true; $('pega').textContent = 'Pegando…';
+  const ok = await manda('final');
+  if (ok) { e.enviado = true; guarda(); cierra(); }
+  else { $('pega').disabled = false; $('pega').textContent = 'Intentar otra vez'; $('aviso').textContent = 'No se guardó. Tu ruta sigue aquí, no pierdes nada.'; }
+};
+$('nuevo').onclick = () => { e = NUEVO(); guarda(); ve('mapa'); };
+$('copia').onclick = async () => {
+  const t = `Estoy de ${nom(e.estoy)} y voy por ${nom(e.voy)}.\nEsta semana: ${e.semana}` + (faltan().length ? `\nMe falta: ${junta(faltan().map(f => comun(PEDIDOS[f[0]][0])))}.` : '') + (/github\.io$/.test(location.host) ? `\n${location.origin}${location.pathname}` : '');
+  try { await navigator.clipboard.writeText(t); } catch { const a = crea('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
+  $('copia').textContent = 'Copiado'; setTimeout(() => $('copia').textContent = 'Copiar mi ruta', 1800);
+};
+
+// ---- subir y bajar. Cada tramo tiene su #nombre para que sirva el botón de volver
+const pasos = () => ['mapa', ...(e.dudaba ? ['duda'] : []), 'plan', 'pide', 'falta', 'cierre'];
+const puede = t => t === 'mapa' || (t === 'duda' ? !!e.estoy && e.dudaba : !!e.estoy && !!e.voy) && (t !== 'cierre' || !!e.semana);
+const aqui = () => { const t = location.hash.slice(1) || 'mapa'; return pasos().includes(t) && puede(t) ? t : 'mapa'; };
+function ve(t) { if (aqui() === t && location.hash) return muestra(); location.hash = t; }
+document.querySelectorAll('[data-atras]').forEach(b => b.onclick = () => ve(pasos()[Math.max(0, pasos().indexOf(aqui()) - 1)]));
+function muestra() {
+  const t = aqui(), ps = pasos(), i = ps.indexOf(t);
+  document.querySelectorAll('.tramo').forEach(s => { const j = ps.indexOf(s.id); s.style.top = `${-Math.max(j, 0) * 100}dvh`; s.hidden = j < 0; s.inert = s.id !== t; });
+  PINTA[t](); const r = $(t).querySelector('.rollo'); if (r) r.scrollTop = 0;
+  $('subida').style.transform = `translateY(${i * 100}dvh)`;
+}
+addEventListener('hashchange', muestra);
+let reloj; addEventListener('resize', () => { clearTimeout(reloj); reloj = setTimeout(() => aqui() === 'mapa' && pintaMapa(true), 120); });
+muestra();
+document.fonts?.ready.then(() => {
+  if (aqui() !== 'mapa') return;
+  pintaMapa(true); const c = $('lienzo');
+  if (e.estoy || quieto.matches || c.scrollWidth < c.clientWidth + 80) return;
+  // al entrar, el muro se recorre desde la punta para que se vea lo largo que es
+  const fin = c.scrollLeft, t0 = performance.now(); let suelta = false;
+  for (const x of ['pointerdown', 'wheel', 'touchstart']) c.addEventListener(x, () => suelta = true, { once: true, passive: true });
+  const paso = t => { if (suelta) return; const p = Math.min(1, (t - t0) / 1900), q = 1 - (1 - p) ** 3; c.scrollLeft = fin * q; if (p < 1) requestAnimationFrame(paso); };
+  c.scrollLeft = 0; requestAnimationFrame(paso);
+});
+}
