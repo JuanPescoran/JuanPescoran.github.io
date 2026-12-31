@@ -2,6 +2,8 @@
 const $ = id => document.getElementById(id);
 const crea = (tag, clase, texto) => { const x = document.createElement(tag); if (clase) x.className = clase; if (texto) x.textContent = texto; return x; };
 const ancho = matchMedia('(min-aspect-ratio:115/100)');
+// el texto del mapa va debajo del muro, en vez de a un lado
+const debajo = matchMedia('(max-aspect-ratio:115/100), (max-width:1177px) and (min-height:600px)');
 const quieto = matchMedia('(prefers-reduced-motion:reduce)');
 
 const NUEVO = () => ({ id: crypto.randomUUID(), empezo: new Date().toISOString(), estoy: '', voy: '', dudaba: false, antes: null, tengo: [], semana: '', propia: '', cual: '', cambio: '', contacto: '', enviado: false });
@@ -40,8 +42,8 @@ const GIRO = {}; let n = 0; for (const k in PUESTOS) GIRO[k] = [giro(), n++ % 3]
 const RODEA = { 'junior>andatos': -.55, 'junior>anseg': -.35, 'junior>anfun': -.4, 'junior>devops': -.12, 'junior>qa': -.12 };
 
 function pintaMapa(centra) {
-  const pc = ancho.matches, caja = $('lienzo'), W = caja.clientWidth, H = caja.clientHeight;
-  const cw = Math.max(pc ? 100 : 104, Math.min(150, (W - 24) / 10.05)), rh = Math.max(66, Math.min(118, (H - 20) / 7.35));
+  const caja = $('lienzo'), W = caja.clientWidth, H = caja.clientHeight;
+  const cw = Math.max(innerWidth > 700 ? 92 : 104, Math.min(150, (W - 24) / 10.05)), rh = Math.max(66, Math.min(118, (H - 20) / 7.35));
   const nw = Math.min(cw * .9, 132), nh = Math.min(rh * .84, nw * .78), mw = Math.max(W, cw * 10.05 + 24), mh = Math.max(H, rh * 7.35 + 20);
   const x0 = (mw - cw * 9.15) / 2, X = c => x0 + c * cw, Y = f => mh - 14 - nh / 2 - f * rh;
   const m = $('mundo'), svg = $('cintas');
@@ -80,7 +82,7 @@ function pintaMapa(centra) {
     : f.length ? `Desde ${nom(e.estoy)} el camino va a ${nom(f[0])}. También puedes tocar otra ruta.`
     : `Más arriba de ${nom(e.estoy)} no pusimos nada. Toca otra ruta si estás pensando en cambiar.`;
   $('mb').hidden = !p; $('nose').hidden = !p?.sigue.length; $('mc').hidden = !!p || !HAY_HOJA;
-  if (!ancho.matches) { const h = document.querySelector('#mapa .pie').offsetHeight + 10; if (Math.abs((pintaMapa.pie || 0) - h) > 1) { pintaMapa.pie = h; $('mapa').style.setProperty('--pie', h + 'px'); return pintaMapa(centra); } }
+  if (debajo.matches) { const h = document.querySelector('#mapa .pie').offsetHeight + 10; if (Math.abs((pintaMapa.pie || 0) - h) > 1) { pintaMapa.pie = h; $('mapa').style.setProperty('--pie', h + 'px'); return pintaMapa(centra); } }
   if (centra) { const c = PUESTOS[e.estoy || 'junior'].en; caja.scrollTo({ left: X(c[0]) - W / 2, top: Y(c[1]) - H * .62, behavior: centra === 'suave' && !quieto.matches ? 'smooth' : 'instant' }); }
 }
 function toca(k) {

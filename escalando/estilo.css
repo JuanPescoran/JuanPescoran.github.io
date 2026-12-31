@@ -103,8 +103,11 @@ input::placeholder{color:#5a5146}
 @media (min-aspect-ratio:115/100){
   .a{background-image:url(img/pared-pc-d.webp)}.b,.e{background-image:url(img/pared-pc-e.webp)}.c{background-image:url(img/pared-pc-c.webp)}.d{background-image:url(img/pared-pc-d.webp)}
   h1,h2{--ft:3.5vw}
-  .lienzo{left:29vw}
-  .pie{right:auto;width:29vw;top:0;padding:0 1.5vw 0 3.4vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  /* la columna del texto cede ancho para que el muro entre completo */
+  #mapa{--col:clamp(230px,100vw - 1030px,29vw)}
+  .lienzo{left:var(--col)}
+  .pie{right:auto;width:var(--col);top:0;padding:0 1.5vw 0 3.4vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .pie h1{font-size:clamp(27px,(var(--col) - 5vw)/5.8,64px)}
   .pie p{font-size:clamp(17px,1.3vw,22px)}
   .pie .marca{position:absolute;top:5vh;font-size:clamp(20px,1.6vw,26px)}
   .pie .chico{position:absolute;bottom:4vh;font-size:15px}
@@ -122,6 +125,10 @@ input::placeholder{color:#5a5146}
   .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 6vw;align-items:start}
   #duda .tarjetas{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:48px 40px}#duda .tarjeta{min-height:270px}
   .par{margin:34px 0 34px 14px;gap:40px;flex-direction:column}.chica{width:min(100%,380px);min-height:170px;font-size:18px;padding:20px 22px 26px}
+}
+@media (min-aspect-ratio:115/100) and (max-width:1177px) and (min-height:600px){
+  .lienzo{inset:0 0 var(--pie,190px)}
+  .pie{top:auto;right:0;width:auto;display:block;padding:0 3.4vw 18px}.pie h1{font-size:34px}.pie .marca,.pie .chico{position:static}
 }
 @media (prefers-reduced-motion:reduce){#subida,.posit,.tramo[inert],.notas svg,#c2n{transition-duration:.01s;transition-delay:0s}.sigue{animation:none!important}}
 @media (max-width:340px){.camino{gap:18px;--fn:12.5px}}
