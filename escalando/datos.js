@@ -143,6 +143,24 @@ for (const [k, p] of Object.entries(PUESTOS)) {
   else if (a.n >= 3) p.pide = Object.fromEntries(Object.entries(a.pide).filter(([x]) => PEDIDOS[x] && !(x === 'seguridad' && p.ruta === 'seguridad')).slice(0, 7));
 }
 
+// Lo que alguien hace además de su puesto. No se escribe una respuesta por combinación: cada área dice qué cosas de PEDIDOS trae, y se suman.
+// [cómo se llama en el posit, cómo se dice en una frase, qué trae]
+const AREAS = {
+  tronco: ['Programar', 'programar', ['apis', 'git', 'js', 'sql', 'pruebas']],
+  arquitectura: ['Arquitectura', 'arquitectura', ['diseno']],
+  gente: ['Llevar gente', 'llevar gente', ['guiar']],
+  infra: ['Infra y nube', 'infra', ['nube', 'docker', 'cicd', 'monitoreo', 'terraform', 'redes', 'incidentes']],
+  seguridad: ['Seguridad', 'seguridad', ['seguridad', 'accesos', 'vuln', 'siem', 'normas']],
+  datos: ['Datos', 'datos', ['sql', 'bi', 'excel', 'etl', 'dw']],
+  ia: ['IA', 'IA', ['llm', 'agentes', 'python']],
+  calidad: ['Pruebas', 'pruebas', ['pruebas', 'casos', 'autom']],
+  proyectos: ['Proyectos', 'proyectos', ['agil', 'jira', 'plazos', 'riesgos']],
+  producto: ['Producto', 'producto', ['backlog', 'cliente', 'metricas']],
+  diseno: ['Diseño', 'diseño', ['figma', 'proto', 'sistema', 'usuarios']],
+  cuenta: ['Freelance', 'freelance', ['clientes', 'cotizar', 'contrato', 'cobros', 'alcance', 'portafolio']],
+};
+const area = k => PUESTOS[k].ruta === 'tecnica' ? 'tronco' : PUESTOS[k].ruta;
+
 // lo que más frena, con el color de su posit
 const FRENOS = {
   nose: ['No sé qué me falta', 'tronco'],
