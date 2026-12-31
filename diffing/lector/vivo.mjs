@@ -8,7 +8,7 @@ export function rss(x,de,c){return [...x.matchAll(/<(item|entry)[\s>][\s\S]*?<\/
 // Fuera versiones de prueba; de cada fuente, lo más nuevo de las últimas 48 horas, sin repetir.
 export function junta(listas,ahora){const visto=new Set(),sale=[];
   for(const l of listas){let n=0;for(const i of l.sort((a,b)=>b.f-a.f)){const k=i.t.toLowerCase();
-    if(n>=5||i.f<ahora-2*864e5||i.f>ahora+36e5||visto.has(i.u)||visto.has(k)||/(alpha|beta|nightly|canary|preview|-rc\b)/i.test(i.t)&&/releases/.test(i.u))continue;
+    if(n>=(i.c==='caidas'?2:5)||i.f<ahora-2*864e5||i.f>ahora+36e5||visto.has(i.u)||visto.has(k)||/(alpha|beta|nightly|canary|preview|-rc\b)/i.test(i.t)&&/releases/.test(i.u))continue;
     visto.add(i.u);visto.add(k);sale.push(i);n++}}
   return sale.sort((a,b)=>b.f-a.f)}
 export function kev(d){const m=new Map();for(const v of d.vulnerabilities.sort((a,b)=>b.dateAdded.localeCompare(a.dateAdded)).slice(0,30)){
@@ -24,5 +24,6 @@ if(process.argv[1]===new URL(import.meta.url).pathname){
   s.nuevo=junta(listas,Date.now());
   const dia=s.nuevo.filter(i=>i.f>Date.now()-864e5);
   console.log(`MEDIDA fuentes ${F.length-fallas.length}/${F.length} · titulares 48h ${s.nuevo.length} · 24h ${dia.length} · fuentes con algo en 24h ${new Set(dia.map(i=>i.de)).size}`);
+  for(const i of s.nuevo)console.log('T',i.c,'|',i.de,'|',i.t);
   for(const f of fallas)console.log('FALLO',f);
   fs.writeFileSync(A,JSON.stringify(s,null,1)+'\n');console.log(s.kev.length,'fallas,',s.nuevo.length,'titulares')}
