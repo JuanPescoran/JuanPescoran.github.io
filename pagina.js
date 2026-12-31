@@ -21,49 +21,35 @@ function aplica(l) {
 }
 let barrido = null;
 const portada = $('#portada');
+const suave = k => k * k * (3 - 2 * k);
 const estado = {
   luz: 0,
   paso() {
     if (!barrido) return;
-    const k = Math.min(1, (performance.now() - barrido.desde) / 1300), s = k * k * (3 - 2 * k);
-    this.luz = barrido.a + (barrido.b - barrido.a) * s;
-    recorta();
-    if (k >= 1) termina();
+    const k = Math.min(1, (performance.now() - barrido.desde) / 1300);
+    this.luz = barrido.a + (barrido.b - barrido.a) * suave(k);
   },
 };
-/* la línea del día corta los dos textos: de un lado el idioma viejo y del otro el nuevo */
-function recorta() {
-  const x = portada.getBoundingClientRect().left + portada.clientWidth * (1 - estado.luz * 1.16 + .08);
-  const aDia = barrido.b > barrido.a; /* lo que queda a la derecha de la línea es de día */
-  const corte = (el, izquierda) => { const r = el.getBoundingClientRect(), c = Math.max(0, Math.min(r.width, x - r.left)); el.style.clipPath = izquierda ? `inset(-8px ${r.width - c}px -8px -8px)` : `inset(-8px -8px -8px ${c}px)`; };
-  for (const [viejo, nuevo] of barrido.pares) { corte(viejo, aDia); corte(nuevo, !aDia); }
-}
-function termina() {
-  if (!barrido) return;
-  const { l, pares, b } = barrido; barrido = null; estado.luz = b;
-  aplica(l); pares.forEach(([v, n]) => { v.style.clipPath = ''; n.remove(); });
-}
-let elPlaneta = null;
+let elPlaneta = null, meta = null, paso = null;
+/* la línea del día cruza toda la pantalla: a un lado queda la página de antes y al otro la nueva */
 function cambia(l) {
-  termina();
-  if (l === lengua) return;
-  const enVista = portada.getBoundingClientRect().bottom > innerHeight * .4;
+  paso?.skipTransition();
+  if (l === (meta ?? lengua)) return;
+  meta = l;
   const b = l === 'en' ? 1 : 0;
-  if (!elPlaneta || !enVista || QUIETO.matches) { aplica(l); estado.luz = b; elPlaneta?.pinta(); return; }
-  const base = portada.getBoundingClientRect(), originales = $$('#portada .amanece');
-  /* dónde va a quedar cada texto en el idioma nuevo: se mide y se vuelve, sin llegar a pintarse */
-  const antes = lengua; aplica(l);
-  const sitios = originales.map(v => v.getBoundingClientRect()); aplica(antes);
-  const pares = originales.map((v, i) => {
-    const n = v.cloneNode(true), r = sitios[i], cs = getComputedStyle(v);
-    n.classList.add('copia'); n.classList.remove('amanece'); n.setAttribute('aria-hidden', 'true'); n.inert = true; n.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
-    Object.assign(n.style, { gridArea: 'auto', left: r.left - base.left + 'px', top: r.top - base.top + 'px', width: r.width + 'px', height: r.height + 'px', padding: cs.padding });
-    n.querySelectorAll('[data-en]').forEach(e => traduce(e, l));
-    portada.appendChild(n); return [v, n];
-  });
-  barrido = { l, b, a: estado.luz, desde: performance.now(), pares };
-  recorta(); elPlaneta.pinta();
-  setTimeout(() => barrido?.pares === pares && (termina(), elPlaneta.pinta()), 1800);
+  const listo = () => { barrido = null; meta = null; estado.luz = b; elPlaneta?.pinta(); };
+  if (QUIETO.matches || !document.startViewTransition) { aplica(l); listo(); return; }
+  const raya = document.createElement('div'); raya.className = 'raya'; raya.setAttribute('aria-hidden', 'true');
+  const este = paso = document.startViewTransition(() => { aplica(l); document.body.appendChild(raya); });
+  este.ready.then(() => {
+    barrido = { a: estado.luz, b, desde: performance.now() }; elPlaneta?.pinta();
+    const W = document.documentElement.clientWidth, desde = b ? 1.08 * W : -.08 * W, hasta = b ? -.08 * W : 1.08 * W;
+    const xs = Array.from({ length: 25 }, (_, i) => desde + (hasta - desde) * suave(i / 24));
+    const anima = (pseudoElement, cuadros) => document.documentElement.animate(cuadros, { duration: 1300, fill: 'both', pseudoElement });
+    anima('::view-transition-new(root)', { clipPath: xs.map(x => b ? `inset(0 0 0 ${x}px)` : `inset(0 ${W - x}px 0 0)`) });
+    anima('::view-transition-group(raya)', { transform: xs.map(x => `translateX(${x - 60}px)`) });
+  }).catch(() => {});
+  este.finished.finally(() => { raya.remove(); if (paso === este) { paso = null; listo(); } });
 }
 $$('[data-lang]').forEach(b => b.onclick = () => cambia(b.dataset.lang));
 $('#alba').onclick = $('#mundo').onclick = () => cambia(lengua === 'es' ? 'en' : 'es');

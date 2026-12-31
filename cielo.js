@@ -115,14 +115,13 @@ function tierra(cv, sitio, estado) {
     const h = hueco(cv, sitio), R = Math.min(h.w * .37, h.h * .45), linea = p.ancho * (1 - estado.luz * 1.16 + .08);
     const x = Math.max(-.60, Math.min(.90, (linea - h.x) / R)), sf = Math.sqrt(1 - x * x), giro = -1.15 - p.t * .02;
     gl.viewport(0, 0, cv.width, cv.height);
-    dibuja({ ...T, uTam: [p.ancho, p.alto], uC: [h.x, h.y], uR: R, uT: p.t, uLinea: barridoVivo(estado) ? linea : -99, uDpr: p.dpr, uVe: ve, uL: [sf * .94, sf * .34, -x], uM: mira(giro, .28, .30) });
+    dibuja({ ...T, uTam: [p.ancho, p.alto], uC: [h.x, h.y], uR: R, uT: p.t, uLinea: -99, uDpr: p.dpr, uVe: ve, uL: [sf * .94, sf * .34, -x], uM: mira(giro, .28, .30) });
   }, { tope: 2 });
   const listo = () => cv.parentElement.classList.add('vivo');
   Promise.all([m.imagen('img/tierra-dia.webp', true), ...['tierra-nubes', 'tierra-luces', 'tierra-mar', 'crateres'].map(n => m.imagen(`img/${n}.webp`))])
     .then(([uDia, uNube, uLuz, uMar, uLuna]) => { T = { uDia, uNube, uLuz, uMar, uLuna }; listo(); l.pinta(); }).catch(() => {});
   return l;
 }
-const barridoVivo = e => e.luz > .002 && e.luz < .998;
 /* de cómo lo ves a cómo gira: giro sobre su eje, eje hacia ti, eje de lado */
 function mira(giro, hacia, lado) {
   const [c, s, C, S, k, z] = [Math.cos(giro), Math.sin(giro), Math.cos(hacia), Math.sin(hacia), Math.cos(lado), Math.sin(lado)];
