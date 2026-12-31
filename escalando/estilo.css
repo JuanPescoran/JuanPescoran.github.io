@@ -33,7 +33,11 @@ h1,h2{font:850 clamp(27px,var(--ft,7.8vw),64px)/1 Anybody,sans-serif;letter-spac
 .mundo .som{stroke:#5b4f40;opacity:.28}
 .mundo path.lejos{opacity:.12}
 .mundo .posit{position:absolute;translate:-50% -50%}
-.mundo .lejos.posit,.rotulo.lejos{filter:saturate(.12) brightness(1.08);opacity:.5}
+/* se apagan sin volverse transparentes: si no, la cinta se ve detrás de la palabra */
+.mundo .lejos.posit{filter:saturate(.16) contrast(.5) brightness(1.13)}.rotulo.lejos{filter:saturate(.12) brightness(1.08);opacity:.5}
+/* por donde ya pasó: sigue siendo su camino, pero no se elige */
+.mundo .pasado{cursor:default;filter:saturate(.5) contrast(.8) brightness(1.06)}.mundo .pasado:active{scale:1}
+.mundo .pasado::after{content:"";position:absolute;right:13%;top:12%;width:7px;height:13px;border:solid #1f1b17;border-width:0 3px 3px 0;border-radius:1px;rotate:40deg}
 .mundo .aqui{scale:1.14;z-index:2}
 .mundo .aqui span{text-decoration:underline 3px;text-underline-offset:3px}
 .mundo .sigue{animation:late 1.2s ease-in-out infinite alternate}

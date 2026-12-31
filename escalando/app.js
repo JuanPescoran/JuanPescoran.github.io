@@ -22,6 +22,9 @@ const NUM = ['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete'];
 
 // ---- el árbol
 const alcanza = k => { const v = new Set(), q = [k]; while (q.length) for (const s of PUESTOS[q.pop()].sigue) if (!v.has(s)) { v.add(s); q.push(s); } return v; };
+// desde ahí se llega a donde está hoy: ya pasó por ese puesto y no puede ser su meta
+const pasado = k => !!k && !!e.estoy && alcanza(k).has(e.estoy);
+if (pasado(e.voy)) e.voy = '';
 const finales = k => [...alcanza(k)].filter(s => !PUESTOS[s].sigue.length);
 function camino(de, a) {
   const q = [[de]], v = new Set([de]);
@@ -50,7 +53,7 @@ function pintaMapa(centra) {
   m.style.cssText = `width:${mw}px;height:${mh}px;--nw:${nw}px;--nh:${nh}px;--fn:${Math.max(14, Math.min(18, nw * .148))}px`;
   svg.setAttribute('viewBox', `0 0 ${mw} ${mh}`); svg.textContent = '';
   m.querySelectorAll('.posit,.rotulo').forEach(x => x.remove());
-  const llega = e.estoy ? alcanza(e.estoy) : null, vivo = k => !llega || k === e.estoy || llega.has(k);
+  const llega = e.estoy ? alcanza(e.estoy) : null, vivo = k => !llega || k === e.estoy || llega.has(k) || pasado(k);
 
   for (const [k, p] of Object.entries(PUESTOS)) for (const s of p.sigue) {
     const q = PUESTOS[s], a = [X(p.en[0]), Y(p.en[1])], b = [X(q.en[0]), Y(q.en[1])], on = vivo(k) && vivo(s);
@@ -67,6 +70,7 @@ function pintaMapa(centra) {
     b.style.cssText = `left:${X(p.en[0])}px;top:${Y(p.en[1])}px;--g:${GIRO[k][0]}deg;--im:url(img/n-${p.ruta}-${GIRO[k][1]}.webp)`;
     b.append(crea('span', '', p.nombre)); b.title = p.hace; b.onclick = () => toca(k);
     if (k === e.estoy) { b.classList.add('aqui'); b.setAttribute('aria-current', 'true'); }
+    else if (pasado(k)) { b.classList.add('pasado'); b.setAttribute('aria-disabled', 'true'); b.title = 'Ya pasaste por aquí'; }
     else if (llega) b.classList.add(PUESTOS[e.estoy].sigue.includes(k) ? 'sigue' : llega.has(k) ? 'puede' : 'lejos');
     m.append(b);
   }
@@ -78,9 +82,9 @@ function pintaMapa(centra) {
   $('mt').textContent = p ? '¿A dónde quieres llegar?' : '¿Y ahora por dónde subes?';
   const f = p && finales(e.estoy);
   $('ms').textContent = !p ? `Toca el puesto donde estás hoy. Son ${Object.keys(PUESTOS).length}, repartidos en ${Object.keys(RUTAS).length - 1} rutas.`
-    : f.length > 1 ? `Desde ${nom(e.estoy)} puedes terminar en ${f.length} sitios distintos. Toca uno, o cualquiera del camino.`
-    : f.length ? `Desde ${nom(e.estoy)} el camino va a ${nom(f[0])}. También puedes tocar otra ruta.`
-    : `Más arriba de ${nom(e.estoy)} no pusimos nada. Toca otra ruta si estás pensando en cambiar.`;
+    : (f.length > 1 ? `Desde ${nom(e.estoy)} puedes terminar en ${f.length} sitios distintos. Toca uno, o cualquiera del camino.`
+    : f.length ? `Desde ${nom(e.estoy)} el camino va a ${nom(f[0])}.`
+    : `Más arriba de ${nom(e.estoy)} no pusimos nada.`) + (Object.keys(PUESTOS).every(vivo) ? '' : ' Lo gris es cambiar de carrera.');
   $('mb').hidden = !p; $('nose').hidden = !p?.sigue.length; $('mc').hidden = !!p || !HAY_HOJA;
   if (debajo.matches) { const h = document.querySelector('#mapa .pie').offsetHeight + 10; if (Math.abs((pintaMapa.pie || 0) - h) > 1) { pintaMapa.pie = h; $('mapa').style.setProperty('--pie', h + 'px'); return pintaMapa(centra); } }
   if (centra) { const c = PUESTOS[e.estoy || 'junior'].en; caja.scrollTo({ left: X(c[0]) - W / 2, top: Y(c[1]) - H * .62, behavior: centra === 'suave' && !quieto.matches ? 'smooth' : 'instant' }); }
@@ -88,6 +92,7 @@ function pintaMapa(centra) {
 function toca(k) {
   if (!e.estoy) { e.estoy = k; e.voy = ''; guarda(); manda('estoy'); return pintaMapa('suave'); }
   if (k === e.estoy) return cambia();
+  if (pasado(k)) { $('ms').textContent = `Por ${nom(k)} ya pasaste. Toca algo más arriba o, si te equivocaste de puesto, cámbialo.`; return; }
   e.dudaba = false; elige(k);
 }
 function elige(k) { if (k !== e.voy) Object.assign(e, { semana: '', cual: '', cambio: '', enviado: false }); e.voy = k; guarda(); manda('voy'); ve('plan'); }
@@ -112,9 +117,10 @@ const PINTA = {
       t.append(crea('h3', '', p.nombre), crea('p', '', p.hace), crea('p', 'luego', p.sigue.length ? `Después: ${junta(p.sigue.map(nom), ' o ')}.` : 'Es el final de esa ruta.'), b); $('dl').append(t); });
   },
   plan() {
-    $('pt').textContent = `¿Qué ibas a hacer esta semana para llegar a ${nom(e.voy)}?`;
     $('antes').value = e.antes && e.antes !== 'Nada' ? e.antes : ''; $('pok').disabled = !$('antes').value.trim();
-    const medio = camino(e.estoy, e.voy), c = $('pc'); c.textContent = ''; c.classList.toggle('salto', medio === null);
+    const medio = camino(e.estoy, e.voy), c = $('pc');
+    $('pt').textContent = `¿Qué ibas a hacer esta semana para ${medio === null ? 'pasarte' : 'llegar'} a ${nom(e.voy)}?`;
+    $('pi').hidden = medio !== null; $('pi').textContent = `De ${nom(e.estoy)} no se sube a ${nom(e.voy)}: sería cambiar de carrera. Si no era eso, vuelve y toca otro.`; c.textContent = ''; c.classList.toggle('salto', medio === null);
     c.setAttribute('aria-label', medio === null ? 'Cambio de ruta' : 'Tu camino');
     let ruta = [e.estoy, ...(medio || []), e.voy];
     c.style.setProperty('--n', ruta.length);
@@ -127,7 +133,7 @@ const PINTA = {
   },
   pide() {
     const p = PUESTOS[e.voy], f = fuente(e.voy), q = PUESTOS[f], medio = camino(e.estoy, e.voy);
-    $('qt').textContent = (medio === null ? 'Esto es cambiarte de ruta, no subir. ' : medio.length ? `Antes pasas por ${junta(medio.map(nom))}. ` : '')
+    $('qt').textContent = (medio?.length ? `Antes pasas por ${junta(medio.map(nom))}. ` : '')
       + (f !== e.voy ? `De ${nom(e.voy)} hoy ${p.n ? `solo hay ${avisos(p.n)}` : 'no hay ni un aviso'}, así que te mostramos lo que piden para ${nom(f)}. ` : q.n < 8 ? `Solo encontramos ${avisos(q.n)}, tómalo como pista. ` : `Lo sacamos de ${avisos(q.n)} de ${nom(f)}. `)
       + 'Marca las que ya tienes.';
     $('ql').textContent = '';
