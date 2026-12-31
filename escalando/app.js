@@ -118,8 +118,11 @@ function toca(k) {
   if (pasado(k)) { $('ms').textContent = `Por ${nom(k)} ya pasaste. Toca algo más arriba o, si te equivocaste de puesto, cámbialo.`; return; }
   e.dudaba = false; elige(k);
 }
-function elige(k) { if (k !== e.voy) Object.assign(e, { semana: '', cual: '', cambio: '', ia: '', enviado: false }); e.voy = k; guarda(); manda('voy'); ve('plan'); }
-function cambia() { Object.assign(e, NUEVO(), { id: e.id, empezo: e.empezo }); guarda(); pintaMapa('suave'); }
+// quien ya terminó y hace otra ruta va en otra fila, para no pisar la primera. Comparten la hora de inicio: así se sabe que es la misma persona.
+// Lo que es suyo y no de la ruta no se pregunta dos veces
+const otraVuelta = () => { const { empezo, estoy, dudaba, tengo, contacto, tiempo, jefe, revisa } = e; e = { ...NUEVO(), empezo, estoy, dudaba, tengo, contacto, tiempo, jefe, revisa }; };
+function elige(k) { if (k !== e.voy && e.enviado) otraVuelta(); if (k !== e.voy) Object.assign(e, { semana: '', cual: '', cambio: '', ia: '', enviado: false }); e.voy = k; guarda(); manda('voy'); ve('plan'); }
+function cambia() { const { id, empezo, contacto, enviado } = e; e = { ...NUEVO(), empezo, contacto, ...(enviado ? {} : { id }) }; guarda(); pintaMapa('suave'); }
 $('otro').onclick = cambia;
 $('nose').onclick = () => { e.dudaba = true; guarda(); ve('duda'); };
 
@@ -220,6 +223,7 @@ $('qok').onclick = () => { manda('pide'); ve('falta'); };
 
 function cierra() {
   document.querySelectorAll('[data-campo]').forEach(g => g.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-checked', b.dataset.v === e[g.dataset.campo])));
+  for (const c of ['intento', 'opinion']) if (document.activeElement !== $(c)) $(c).value = e[c];
   $('pega').disabled = !e.cambio || !e.ia; $('pega').textContent = 'Pegar mi posit'; $('aviso').textContent = '';
   $('fin').hidden = $('c1n').hidden = e.enviado; $('listo').hidden = $('mas').hidden = !e.enviado; $('c2n').classList.toggle('pegado', e.enviado);
   $('ct').textContent = e.enviado ? 'Pegado. Ahora hazlo.' : '¿Te cambió el plan?';
@@ -238,7 +242,7 @@ $('fin').onsubmit = async ev => {
   if (ok) { e.enviado = true; guarda(); cierra(); }
   else { $('pega').disabled = false; $('pega').textContent = 'Intentar otra vez'; $('aviso').textContent = 'No se guardó. Tu ruta sigue aquí, no pierdes nada.'; }
 };
-$('nuevo').onclick = () => { e = NUEVO(); guarda(); ve('mapa'); };
+$('nuevo').onclick = () => { otraVuelta(); e.dudaba = false; guarda(); ve('mapa'); };
 $('copia').onclick = async () => {
   const t = `Estoy de ${nom(e.estoy)} y voy por ${nom(e.voy)}.\nEsta semana: ${e.semana}` + (faltan().length ? `\nMe falta: ${junta(faltan().map(f => comun(PEDIDOS[f[0]][0])))}.` : '') + (/github\.io$/.test(location.host) ? `\n${location.origin}${location.pathname}` : '');
   try { await navigator.clipboard.writeText(t); } catch { const a = crea('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
