@@ -1,6 +1,6 @@
 /** @OnlyCurrentDoc  Solo puede tocar esta hoja, ninguna otra. */
 // Va en una hoja de Google: Extensiones > Apps Script. Se publica como aplicación web, "Ejecutar como: yo", "Acceso: cualquier persona".
-// Cada persona es una fila. Si vuelve a mandar, se actualiza la suya.
+// Cada ruta es una fila, y mientras se contesta se actualiza la misma. Si alguien hace dos, comparten la hora en «empezo».
 const CAMPOS = ['id', 'empezo', 'ultimo', 'paso', 'estoy', 'voy', 'dudaba', 'antes', 'domina', 'falta', 'semana', 'cambio', 'contacto', 'pantalla', 'freno', 'otro', 'ia', 'tiempo', 'jefe', 'revisa', 'intento', 'opinion'];
 const LARGO = { antes: 240, semana: 240, contacto: 80, otro: 160, intento: 400, opinion: 400 };
 
