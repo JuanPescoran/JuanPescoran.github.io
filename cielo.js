@@ -95,11 +95,15 @@ function tierra(cv, sitio, estado) {
    float k=smoothstep(1.+.7/uR,1.-.7/uR,d);
    vec4 a=aire(q,d,uL,vec3(.16,.42,1.1),vec3(1.1,.34,.12),.028); a.rgb+=vec3(.012,.03,.09)*exp(-max(0.,d-1.)*14.)*smoothstep(.985,1.004,d);
    vec3 col=a.rgb*(1.-k)+c*k; float alfa=k;
-   /* la Luna */
-   float la=uT*.075+2.5; vec3 lp=vec3(cos(la)*1.30,sin(la)*.42+.20,sin(la)*1.2); vec2 o=(q-lp.xy)/.125; float dm=length(o);
-   vec3 nm=dm<1.?vec3(o,sqrt(1.-dm*dm)):vec3(o/dm,0.); vec2 ul=uvDe(nm.xyz); ul.x+=.1; float hm=lee(uLuna,ul).r;
-   if(dm<1.02&&(lp.z>0.||d>1.)){ mat3 I=mat3(1.); vec3 r=relieve(uLuna,ul,nm,nm,I,1.6,.004);
-     float s=max(0.,dot(r,uL))*smoothstep(-.02,.1,dot(nm,uL)); vec3 g=vec3(.62,.60,.58)*(.28+.62*hm)*(s*2.3+.012); float km=smoothstep(1.+.7/(uR*.125),1.-.7/(uR*.125),dm); col=mix(col,g,km); alfa=max(alfa*(1.-km)+km,km); }
+   /* la Luna: gira sobre sí misma, crece al acercarse y recibe el azul de la Tierra por el lado oscuro */
+   float la=uT*.11+2.5, rl=.14*(1.+.24*sin(la)); vec3 lp=vec3(cos(la)*1.30,sin(la)*.42+.20,sin(la)*1.2); vec2 o=(q-lp.xy)/rl; float dm=length(o);
+   if(dm<1.6&&(lp.z>0.||d>1.)){
+     vec3 nm=dm<1.?vec3(o,sqrt(1.-dm*dm)):vec3(o/dm,0.); float g=uT*.22, gc=cos(g), gs=sin(g); mat3 I=mat3(gc,0.,-gs, 0.,1.,0., gs,0.,gc); vec3 wm=I*nm;
+     vec2 ul=uvDe(wm); float hm=lee(uLuna,ul).r, mares=smoothstep(.44,.58,textureLod(uNube,vec2(ul.x*2.+.37,ul.y*.6+.2),3.5).r);
+     vec3 r=relieve(uLuna,ul,nm,wm,I,2.6,.004); vec3 Ll=normalize(vec3(-.75,.40,.52)+uL*.3); float ng2=dot(nm,Ll), s=max(0.,dot(r,Ll))*smoothstep(-.04,.14,ng2);
+     vec3 piel=mix(vec3(.74,.66,.55),vec3(.30,.31,.40),mares)*(.30+.95*hm);
+     vec3 g2=piel*vec3(1.,.93,.83)*s*1.75*(.5+.5*nm.z) + piel*vec3(.05,.11,.30)*max(0.,1.-s*1.6)*.8 + vec3(.10,.26,.75)*pow(1.-nm.z,2.5)*.26 + vec3(1.,.55,.30)*smoothstep(.22,0.,abs(ng2))*s*.6;
+     float km=smoothstep(1.+.7/(uR*rl),1.-.7/(uR*rl),dm); col=mix(col,g2,km); alfa=max(alfa*(1.-km)+km,km); }
    /* la raya de luz que cambia el idioma */
    float x=abs(px.x-uLinea); col+=vec3(1.,.36,.26)*(exp(-x/2.)*.5+exp(-x/26.)*.07)*step(-8.,uLinea)*step(uLinea,uTam.x+8.)*smoothstep(0.,uTam.y*.12,px.y)*smoothstep(uTam.y,uTam.y*.88,px.y);
    col=revela(col*uVe); alfa*=uVe; sale=vec4(col,clamp(max(alfa,max(col.r,max(col.g,col.b))),0.,1.));
@@ -227,7 +231,7 @@ function agujero(cv, sitio, estado) {
     doblar(384, (a, b) => {
       const A = m.textura(384, 384, gl.RGBA16F, gl.RGBA, gl.FLOAT, a), B = m.textura(384, 384, gl.RGBA16F, gl.RGBA, gl.FLOAT, b);
       cv.parentElement.classList.add('vivo');
-      motor = lienzo(cv, p => { estado.paso(p); const h = hueco(cv, sitio), R = Math.min(h.w * .31, h.h * .40); gl.viewport(0, 0, cv.width, cv.height); dibuja({ uA: A, uB: B, uN: N, uTam: [p.ancho, p.alto], uC: [h.x, h.y], uR: R, uT: p.t + 20, uBlanco: estado.blanco, uDpr: p.dpr }); });
+      motor = lienzo(cv, p => { estado.paso(p); const h = hueco(cv, sitio), R = Math.min(h.w * .34, h.h * .50); gl.viewport(0, 0, cv.width, cv.height); dibuja({ uA: A, uB: B, uN: N, uTam: [p.ancho, p.alto], uC: [h.x, h.y], uR: R, uT: p.t + 20, uBlanco: estado.blanco, uDpr: p.dpr }); });
     });
   };
   const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ojo.disconnect(); arranca(); } }, { rootMargin: '1200px' }); ojo.observe(cv);
