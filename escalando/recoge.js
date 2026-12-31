@@ -1,6 +1,6 @@
-// A dónde van las respuestas. Mientras DESTINO esté vacío, solo se guardan dentro de claude.ai.
-// Para la página pública: la dirección del Apps Script que está en recoger.gs
-const DESTINO = '';
+// A dónde van las respuestas: el Apps Script que está en recoger.gs, que las escribe en una hoja de Google privada.
+// Con DESTINO vacío, solo se guardan dentro de claude.ai.
+const DESTINO = 'https://script.google.com/macros/s/AKfycbzewGRL51QIEZ5jpxPFAwNrAc_tHcmHpb5zJlOW5-OKIfC3DwvGQ5BeKsF4YljpXNWivQ/exec';
 const HAY_HOJA = !!DESTINO || !!window.claude?.use;
 const recoge = (() => {
   let base;
