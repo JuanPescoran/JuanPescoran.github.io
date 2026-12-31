@@ -1,0 +1,26 @@
+# Diffing: cada hora trae las fallas recién explotadas y los titulares nuevos. Las notas las escribe otra tarea.
+name: Diffing al día
+on:
+  schedule: [{ cron: '23 * * * *' }]
+  workflow_dispatch:
+  push: { paths: ['diffing/lector/**', '.github/workflows/diffing-vivo.yml'] }
+permissions: { contents: write }
+concurrency: { group: diffing-vivo }
+jobs:
+  trae:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node --test diffing/lector/prueba.mjs
+      - run: node diffing/lector/vivo.mjs
+      - name: guarda si cambió
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git add diffing/vivo.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Diffing: lo nuevo de esta hora"
+          git pull --rebase --autostash
+          git push
