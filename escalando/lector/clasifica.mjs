@@ -22,36 +22,52 @@ export const PIDE = {
   ml: /machine learning|aprendizaje autom|modelos predictivos|\bmlops\b|scikit|tensorflow|pytorch/i, estad: /estad[ií]stic|statistic/i,
   normas: /iso\s?-?\s?(iec\s?)?27001|\bnist\b|pci[- ]?dss|\bsox\b|\bcis controls/i, siem: /\bsiem\b|\bsoc\b|splunk|sentinel|qradar|\bedr\b/i,
   vuln: /vulnerabilid|vulnerabilit|pentest|penetraci[oó]n|penetration|hacking [eé]tico/i, incidentes: /incidentes|incident/i,
+  rag: /\brag\b|retrieval[- ]augmented|embeddings|vector (db|database|store|search)|bases? (de datos )?vectorial/i,
+  figma: /\bfigma\b|adobe xd/i, usuarios: /user research|ux research|investigaci[oó]n (de|con) usuarios|usabilidad|usability/i, proto: /prototip|prototyp|wireframe|mockups?\b/i, sistema: /design systems?|sistemas? de dise[nñ]o/i,
   accesos: /\biam\b|gesti[oó]n de (accesos|identidades)|active directory|identity/i,
 };
+export const DISENO = 'design-ux';
 const TECNICAS = ['programming', 'data-science-analytics', 'machine-learning-ai', 'sysadmin-devops-qa', 'mobile-developer', 'cybersecurity'];
-export const CATEGORIAS = [...TECNICAS, 'innovation-agile', 'operations-management'];
+export const CATEGORIAS = [...TECNICAS, DISENO, 'innovation-agile', 'operations-management'];
 
 // nivel: 1 sin experiencia, 2 junior, 3 semi senior, 4 senior, 5 experto. Devuelve la ruta y el puesto dentro de ella
 export function puesto(titulo, categoria, nivel) {
   const t = titulo.toLowerCase(), tec = TECNICAS.includes(categoria);
   if (/salesforce|\bsap\b|abap|cobol|\brpa\b|dynamics|power platform|power apps|servicenow|odoo|outsystems|appian|crm\b|voip|mesa de ayuda|help ?desk|soporte|instructor|docente|profesor|account exec|\bsales\b/.test(t) && !/jefe de proyecto|product owner/.test(t)) return null;
   if (/practicante|\btrainee\b|aprendiz|pasant|becari|\bintern(ship)?\b/.test(t)) return tec || /tecnolog|sistemas|datos|software/.test(t) ? 'practicante' : null;
+  if (categoria === DISENO || /\bux\b|ux\/ui|product designer|dise[nñ]ador[ae]?.{0,14}(producto|interfaz|interacci)/.test(t)) return !/\b(ux|ui)\b|product design|dise[nñ]o de producto|dise[nñ]ador[ae]?.{0,14}(producto|interfaz|interacci|digital)|interaction/.test(t) || /engineer|developer|desarrollador|gr[aá]fic|motion/.test(t) ? null : /lead|l[ií]der|head|jef[ea]|manager/.test(t) ? 'liderux' : 'ux';
+  if (/subgerente.{0,16}(\bti\b|tecnolog|sistemas|desarrollo)|director of (software )?engineering|director.{0,6}de (ingenier|desarrollo)/.test(t)) return 'subger';
   if (/engineering manager|head of product eng|jef[ea].{0,10}desarrollo/.test(t)) return 'jefedev';
-  if (/\bcto\b|\bcio\b|gerente.{0,14}(\bti\b|tecnolog|sistemas)/.test(t)) return 'gerente';
-  if (/(gerente|director|head).{0,12}(proyecto|pmo|project|program)|program manager|\bpmo\b/.test(t)) return 'pmo';
+  if (/\bcto\b|chief technology|chief information officer|director.{0,6}de tecnolog/.test(t)) return 'cto';
+  if (/\bcio\b|gerente.{0,14}(\bti\b|tecnolog|sistemas)/.test(t)) return 'gerente';
+  if (/(director|head).{0,12}(proyecto|pmo|project|program)/.test(t)) return 'dirpmo';
+  if (/(gerente).{0,12}(proyecto|pmo|project|program)|program manager|\bpmo\b/.test(t)) return 'pmo';
   if (/jef[ea](\/a|\(a\))? de proyecto|project manager/.test(t) && !/shopify|operations/.test(t)) return 'jefeproy';
-  if (/head of product\b|chief product|director.{0,8}product/.test(t)) return 'headprod';
+  if (/chief product|\bcpo\b|director.{0,8}product/.test(t)) return 'cpo';
+  if (/head of product\b|jef[ea] de producto digital/.test(t)) return 'headprod';
   if (/product manager/.test(t)) return 'prodman';
   if (/product owner|business analyst \(po\)/.test(t)) return 'po';
-  if (/ciber|cyber|security|seguridad de la info|seguridad inform|pentest|\bsoc\b|\biam\b|ethical|hacking/.test(t)) return /jef[ea]|gerente|\bciso\b|head|manager|encargad|lead|l[ií]der/.test(t) ? 'jefeseg' : /analista|analyst/.test(t) ? 'anseg' : 'ingseg';
-  if (/\bqa\b|tester|testing|pruebas|\bsdet\b|calidad de software/.test(t)) return /lead|l[ií]der|jef[ea]|manager/.test(t) ? 'liderqa' : /automat|sdet|automation/.test(t) ? 'qaauto' : 'qa';
+  if (/ciber|cyber|security|seguridad de la info|seguridad inform|pentest|\bsoc\b|\biam\b|ethical|hacking|red team|offensive|\bciso\b/.test(t)) return /\bciso\b|chief information sec|director/.test(t) ? 'ciso' : /pentest|ethical|hacking|red team|offensive/.test(t) ? (/lead|l[ií]der|jef[ea]|manager/.test(t) ? 'redteam' : 'hacker') : /jef[ea]|gerente|head|manager|encargad|lead|l[ií]der/.test(t) ? 'jefeseg' : /analista|analyst/.test(t) ? 'anseg' : 'ingseg';
+  if (/\bqa\b|tester|testing|pruebas|\bsdet\b|calidad de software/.test(t)) return /lead|l[ií]der|jef[ea]|manager/.test(t) ? (/jef[ea]|manager/.test(t) ? 'jefeqa' : 'liderqa') : /automat|sdet|automation/.test(t) ? 'qaauto' : 'qa';
+  const ia = /\b(ai|ia|ml|llms?|genai|mlops)\b|inteligencia artificial|artificial intelligence|machine learning|agentic|generativ/;
+  if (ia.test(t) && !/product|dise[nñ]|design|market|content|trainer|annotat|analista de negocio|business analyst|data scien|cient[ií]fic/.test(t)) return /chief|director/.test(t) ? 'caio' : /head|jef[ea]|manager|gerente/.test(t) ? 'jefeia' : /lead|l[ií]der/.test(t) ? 'lideria' : 'ingia';
+  if (/chief data|\bcdo\b|director.{0,8}(data|datos|anal[ií]tic|analytics)/.test(t)) return 'cdo';
+  if (/(jef[ea]|head|gerente|l[ií]der|\blead\b|manager).{0,16}(data|datos|\bbi\b|anal[ií]tic|analytics)|(data|\bbi\b|analytics).{0,14}(manager|lead\b)/.test(t)) return 'jefedatos';
   if (/arquitect.{0,12}dat|data architect/.test(t)) return 'arqdatos';
+  if (/enterprise architect|arquitect.{0,4}empresarial/.test(t)) return 'arqemp';
   if (/arquitect|architect/.test(t) && !/l[ií]der|lead/.test(t)) return 'arquitecto';
   if (/(data|datos).{0,14}(engineer|ingenier)|(engineer|ingenier).{0,16}(datos|data)|analytics engineer/.test(t)) return 'ingdatos';
-  if (/data scien|cient[ií]fic|machine learning|\bml\b|mlops/.test(t)) return 'cientifico';
+  if (/data scien|cient[ií]fic/.test(t)) return 'cientifico';
   if (/data analyst|analista.{0,14}(datos|data|\bbi\b|performance)|\bbi\b|business intelligence|power bi|analytics/.test(t)) return 'andatos';
+  if (/gerente.{0,16}(infra|operaciones de ti|cloud)|head of infra/.test(t)) return 'gerinfra';
   if (/(jef[ea]|lead|l[ií]der|team lead|encargad).{0,26}infra|infra.{0,20}(lead|jef)|lead aws/.test(t)) return 'jefeinfra';
   if (/\bsre\b|site reliability|platform engineer|plataforma/.test(t)) return 'sre';
   if (/devops|devsecops|cloud engineer|ingenier.{0,12}(cloud|nube)|infra|sysadmin|administrador.{0,12}(sistema|linux|servid|cloud)/.test(t)) return 'devops';
   if (/analista (funcional|t[eé]cnico funcional|de sistemas)|business analyst|product analyst/.test(t) && !/fraud/.test(t)) return 'anfun';
   if (!tec || /analista|analyst|\bdba\b|\berp\b|network|redes|implementaci[oó]n|consultor/.test(t)) return null;
-  if (/staff|principal/.test(t) && !/lead\b/.test(t)) return 'staff';
+  if (/distinguished|\bfellow\b/.test(t)) return 'distinguido';
+  if (/principal/.test(t) && !/lead\b/.test(t)) return 'principal';
+  if (/staff/.test(t) && !/lead\b/.test(t)) return 'staff';
   if (/tech(nical)? ?lead|l[ií]der|team lead|\blead\b/.test(t)) return 'lider';
   return nivel <= 2 ? 'junior' : nivel === 3 ? 'semi' : 'senior';
 }
