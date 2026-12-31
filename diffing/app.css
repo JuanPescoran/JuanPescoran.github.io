@@ -98,5 +98,5 @@ dl{padding:0 15px 8px}dl div{padding:7px 0;border-top:1px solid var(--line)}dl d
 [data-th=claude] .art{--minus:#bf4d43;--plus:#5c8a58}
 @media(min-width:700px){.nav:has(:focus-visible){width:258px}.nav:has(:focus-visible) :is(span,em){opacity:1}.nav:has(:focus-visible) .pick [data-th]{opacity:1;transform:none;pointer-events:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips a{display:grid;place-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;font-size:14px;color:var(--mut)}.chips a.on{color:var(--hi);border-color:var(--acc)}
+.chips{display:flex;gap:8px;margin-top:14px;overflow-x:auto;scrollbar-width:none}.chips a{flex:none;display:grid;place-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;font-size:14px;color:var(--mut)}.chips a.on{color:var(--hi);border-color:var(--acc)}
 .feed>.new{padding:13px 14px;border-bottom:1px solid var(--line)}.new.more{color:var(--link);font-size:14px}
