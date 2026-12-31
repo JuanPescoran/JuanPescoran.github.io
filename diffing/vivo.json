@@ -59,64 +59,431 @@
  ],
  "nuevo": [
   {
+   "t": "unkernel",
+   "u": "https://simonwillison.net/2026/Dec/31/unkernel/",
+   "de": "Simon Willison",
+   "c": "gente",
+   "f": 1798760859000
+  },
+  {
+   "t": "Grok 5 and River-1-Base",
+   "u": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+   "de": "Simon Willison",
+   "c": "gente",
+   "f": 1798760016000
+  },
+  {
+   "t": "The Mac I Want is Linux",
+   "u": "https://ignorethecode.net/blog/2026/12/30/the_mac_i_want_is_linux/",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798756504000
+  },
+  {
+   "t": "Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)",
+   "u": "https://latent.space/p/2026-recap/",
+   "de": "Latent Space",
+   "c": "gente",
+   "f": 1798753060000
+  },
+  {
+   "t": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
+   "u": "https://twitter.com/thdxr/status/2138493207973376212",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798751555000
+  },
+  {
+   "t": "Virginia declares state of emergency over escalating AI cyberattacks",
+   "u": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+   "de": "BleepingComputer",
+   "c": "seguridad",
+   "f": 1798750614000
+  },
+  {
+   "t": "Google is doubling Gemini Flash prices — and it could cost developers an extra $67,500 a month",
+   "u": "https://thenewstack.io/gemini-flash-price-doubles/",
+   "de": "The New Stack",
+   "c": "comunidad",
+   "f": 1798750459000
+  },
+  {
    "t": "Grok 5",
    "u": "https://spacexsi.com/news/grok-5",
    "de": "Hacker News",
+   "c": "comunidad",
    "f": 1798749819000
+  },
+  {
+   "t": "The Contract Is the DRM, or, That One Time I Was an Expert Witness",
+   "u": "https://zyghost.com/articles/expert-witness.html",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798748019000
+  },
+  {
+   "t": "Anchorsort: Simple Stable In-Place O(n log n) Sorting",
+   "u": "https://orlp.net/blog/anchorsort/",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798746940000
+  },
+  {
+   "t": "DBTrail Uses DuckDB and Parquet for PostgreSQL Analytics",
+   "u": "https://www.infoq.com/news/2026/12/dbtrail-postgresql-analytics/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+   "de": "InfoQ",
+   "c": "comunidad",
+   "f": 1798746720000
   },
   {
    "t": "Amazon Connect Customer now supports proficiency levels from 0 to 10",
    "u": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-proficiency-0-to-10/",
    "de": "AWS",
+   "c": "nube",
    "f": 1798746360000
+  },
+  {
+   "t": "No needle needed! Play your records with an iPhone camera and GPT instead",
+   "u": "https://www.theregister.com/offbeat/2026/12/31/no-needle-needed-play-your-records-with-an-iphone-camera-and-gpt-instead/5318770",
+   "de": "The Register",
+   "c": "comunidad",
+   "f": 1798746170000
+  },
+  {
+   "t": "Some purchases in the Claude iOS app failed or were delayed",
+   "u": "https://status.claude.com/incidents/69zc2j27fhhf",
+   "de": "Estado Claude",
+   "c": "caidas",
+   "f": 1798745536000
   },
   {
    "t": "River-1-Base: 2.66T-parameter open-weight model",
    "u": "https://river.ai/river-1-base",
    "de": "Hacker News",
+   "c": "comunidad",
    "f": 1798742142000
+  },
+  {
+   "t": "Ruby 4.1 changes",
+   "u": "https://rubyreferences.github.io/rubychanges/4.1.html",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798741575000
+  },
+  {
+   "t": "OpenAI engineer says AI helps fix dozens of bugs a week — I’m working harder than ever",
+   "u": "https://thenewstack.io/brendan-gregg-performance-prompts/",
+   "de": "The New Stack",
+   "c": "comunidad",
+   "f": 1798740329000
+  },
+  {
+   "t": "Building a tiny proof checker",
+   "u": "https://bernsteinbear.com/blog/tiny-proof/",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798739515000
+  },
+  {
+   "t": "Rebuilding PayPal's Chargehound in One Week with a Coordinated Multi-Agent Workflow",
+   "u": "https://www.infoq.com/news/2026/12/paypal-multi-agent-workflow/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+   "de": "InfoQ",
+   "c": "comunidad",
+   "f": 1798736400000
+  },
+  {
+   "t": "The Hidden Infrastructure of the Internet",
+   "u": "https://blog.bytebytego.com/p/the-hidden-infrastructure-of-the",
+   "de": "ByteByteGo",
+   "c": "gente",
+   "f": 1798734668000
   },
   {
    "t": "Claude Sift Beacon Evidence",
    "u": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
    "de": "Hacker News",
+   "c": "comunidad",
    "f": 1798734144000
+  },
+  {
+   "t": "Anthropic confirms failed cyberattacks amid Google AI breach",
+   "u": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+   "de": "BleepingComputer",
+   "c": "seguridad",
+   "f": 1798733651000
+  },
+  {
+   "t": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+   "u": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+   "de": "BleepingComputer",
+   "c": "seguridad",
+   "f": 1798732187000
+  },
+  {
+   "t": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+   "u": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+   "de": "The Hacker News",
+   "c": "seguridad",
+   "f": 1798730246000
   },
   {
    "t": "ChatGPT Desktop uploads local code with training and analytics off",
    "u": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
    "de": "Hacker News",
+   "c": "comunidad",
    "f": 1798729285000
+  },
+  {
+   "t": "Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses",
+   "u": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+   "de": "InfoQ",
+   "c": "comunidad",
+   "f": 1798729200000
+  },
+  {
+   "t": "Zoho confirms data breach after hackers compromise employee accounts",
+   "u": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+   "de": "BleepingComputer",
+   "c": "seguridad",
+   "f": 1798728330000
+  },
+  {
+   "t": "Ladybird browser flies onto Windows",
+   "u": "https://www.theregister.com/software/2026/12/31/ladybird-browser-flies-onto-windows/5318719",
+   "de": "The Register",
+   "c": "comunidad",
+   "f": 1798726187000
+  },
+  {
+   "t": "LAX (Los Angeles) on 2026-12-31",
+   "u": "https://www.cloudflarestatus.com/incidents/732ayrtvyk6x",
+   "de": "Estado Cloudflare",
+   "c": "caidas",
+   "f": 1798725624000
+  },
+  {
+   "t": "SEA (Seattle) on 2026-12-31",
+   "u": "https://www.cloudflarestatus.com/incidents/h5bbyki98fpt",
+   "de": "Estado Cloudflare",
+   "c": "caidas",
+   "f": 1798722025000
+  },
+  {
+   "t": "TestMu AI Introduces Embody, Giving AI Agents Access to Real Devices and Desktops",
+   "u": "https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+   "de": "InfoQ",
+   "c": "comunidad",
+   "f": 1798718400000
+  },
+  {
+   "t": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
+   "u": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+   "de": "The Hacker News",
+   "c": "seguridad",
+   "f": 1798718041000
+  },
+  {
+   "t": "How Artificial Intelligence Changes the Work of Software Engineers",
+   "u": "https://www.infoq.com/news/2026/12/AI-work-software-engineer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+   "de": "InfoQ",
+   "c": "comunidad",
+   "f": 1798717980000
+  },
+  {
+   "t": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+   "u": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+   "de": "The Hacker News",
+   "c": "seguridad",
+   "f": 1798707091000
+  },
+  {
+   "t": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+   "u": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+   "de": "The Hacker News",
+   "c": "seguridad",
+   "f": 1798706915000
+  },
+  {
+   "t": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+   "u": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+   "de": "The Hacker News",
+   "c": "seguridad",
+   "f": 1798706059000
+  },
+  {
+   "t": "New Vim flaw allows Linux, macOS command execution when opening files",
+   "u": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+   "de": "BleepingComputer",
+   "c": "seguridad",
+   "f": 1798704923000
+  },
+  {
+   "t": "Show HN: Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP",
+   "u": "https://github.com/sunmodza/picgrep",
+   "de": "Show HN",
+   "c": "comunidad",
+   "f": 1798703734000
+  },
+  {
+   "t": "[AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no lo",
+   "u": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+   "de": "Latent Space",
+   "c": "gente",
+   "f": 1798698829000
+  },
+  {
+   "t": "Run start delays for Actions runners",
+   "u": "https://www.githubstatus.com/incidents/7tc25rmr251l",
+   "de": "Estado GitHub",
+   "c": "caidas",
+   "f": 1798676346000
+  },
+  {
+   "t": "244,000 stars, just 28 commits: GitHub s 10 hottest projects of 2026 are all about AI agents",
+   "u": "https://thenewstack.io/github-stars-ai-agents/",
+   "de": "The New Stack",
+   "c": "comunidad",
+   "f": 1798676189000
+  },
+  {
+   "t": "OpenAI chip verticalization 💻, NSA encryption warning 🔒, against backwards compatibility 🧑‍💻",
+   "u": "https://tldr.tech/tech/2026-12-31",
+   "de": "TLDR",
+   "c": "comunidad",
+   "f": 1798675200000
+  },
+  {
+   "t": "Kimi K3.2 Flash now available on Audited ZDR in AI Gateway",
+   "u": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway",
+   "de": "Vercel",
+   "c": "herramientas",
+   "f": 1798672980000
+  },
+  {
+   "t": "How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure",
+   "u": "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/",
+   "de": "Latent Space",
+   "c": "gente",
+   "f": 1798670731000
+  },
+  {
+   "t": "Pull once, serve every replica: faster vLLM model loading with MatrixHub",
+   "u": "https://www.cncf.io/blog/2026/12/30/pull-once-serve-every-replica-faster-vllm-model-loading-with-matrixhub/",
+   "de": "CNCF",
+   "c": "nube",
+   "f": 1798667128000
   },
   {
    "t": "Kimi K3.2 Flash now available on Amazon Bedrock",
    "u": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
    "de": "AWS",
+   "c": "nube",
    "f": 1798662780000
   },
   {
-   "t": "Datasette video advent calendar retrospective",
-   "u": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+   "t": "ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm.",
+   "u": "https://thenewstack.io/bytedance-ui-tars-npm-vulnerability/",
+   "de": "The New Stack",
+   "c": "comunidad",
+   "f": 1798661771000
+  },
+  {
+   "t": "A developer offered Telegram a cut of his revenue to use its AI. Three weeks later, Telegram changed the licen",
+   "u": "https://thenewstack.io/telegram-tinyasr-apache-license/",
+   "de": "The New Stack",
+   "c": "comunidad",
+   "f": 1798651092000
+  },
+  {
+   "t": "How DoorDash Uses a Transformer to Decide Which Stores We See First",
+   "u": "https://blog.bytebytego.com/p/how-doordash-uses-a-transformer-to",
+   "de": "ByteByteGo",
+   "c": "gente",
+   "f": 1798648260000
+  },
+  {
+   "t": "Delays in Actions runner group updates",
+   "u": "https://www.githubstatus.com/incidents/2cybvqg9d47d",
+   "de": "Estado GitHub",
+   "c": "caidas",
+   "f": 1798647697000
+  },
+  {
+   "t": "Creating your own luck in the tech industry with swyx",
+   "u": "https://newsletter.pragmaticengineer.com/p/creating-your-own-luck-in-the-tech",
+   "de": "Pragmatic Engineer",
+   "c": "gente",
+   "f": 1798647097000
+  },
+  {
+   "t": "6 Best Tools to Pair with Claude Code",
+   "u": "https://www.docker.com/blog/best-tools-claude-code/",
+   "de": "Docker",
+   "c": "herramientas",
+   "f": 1798646400000
+  },
+  {
+   "t": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+   "u": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+   "de": "GitHub Security",
+   "c": "seguridad",
+   "f": 1798646400000
+  },
+  {
+   "t": "Node.js 27.0.0-alpha.0.6.0 (Alpha)",
+   "u": "https://nodejs.org/en/blog/release/v27.0.0-alpha.0.6.0",
+   "de": "Node.js",
+   "c": "lenguajes",
+   "f": 1798639215000
+  },
+  {
+   "t": "Quoting Helen Toner",
+   "u": "https://simonwillison.net/2026/Dec/30/helen-toner/",
    "de": "Simon Willison",
-   "f": 1798575875000
+   "c": "gente",
+   "f": 1798634662000
   },
   {
-   "t": "Amazon EC2 supports Organizations and OUs in Allowed AMIs",
-   "u": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/",
-   "de": "AWS",
-   "f": 1798573800000
+   "t": "[AINews] AI Engineer Europe: the Major Themes of 2027",
+   "u": "https://latent.space/p/ainews-gemini-4-breach/",
+   "de": "Latent Space",
+   "c": "gente",
+   "f": 1798627207000
   },
   {
-   "t": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations",
-   "u": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
-   "de": "Kubernetes",
-   "f": 1798569000000
+   "t": "Vercel’s response to the NSA guidance on post-quantum cryptography",
+   "u": "https://vercel.com/blog/vercels-response-to-the-nsa-guidance-on-post-quantum-cryptography",
+   "de": "Vercel",
+   "c": "herramientas",
+   "f": 1798606800000
   },
   {
-   "t": "Amazon Connect Customer now lets you disable after contact work for individual agents",
-   "u": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/",
-   "de": "AWS",
-   "f": 1798567200000
+   "t": "Jarvis",
+   "u": "https://simonwillison.net/2026/Dec/30/jarvis/",
+   "de": "Simon Willison",
+   "c": "gente",
+   "f": 1798594091000
+  },
+  {
+   "t": "Quoting Amos Wenger",
+   "u": "https://simonwillison.net/2026/Dec/30/amos-wenger/",
+   "de": "Simon Willison",
+   "c": "gente",
+   "f": 1798593563000
+  },
+  {
+   "t": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World’s Open Data",
+   "u": "https://huggingface.co/blog/agentic-resource-discovery",
+   "de": "Hugging Face",
+   "c": "ia",
+   "f": 1798588800000
+  },
+  {
+   "t": "Hackers steal Gemini 🤖, SpaceX lunar internet 🛰️, removing software layers 🧑‍💻",
+   "u": "https://tldr.tech/tech/2026-12-30",
+   "de": "TLDR",
+   "c": "comunidad",
+   "f": 1798588800000
   }
  ]
 }
