@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%230d2a44'/%3E%3Cpath d='M16 5a11 11 0 0 1 0 22c5-3 7-7 7-11s-2-8-7-11z' fill='%23ff9a88'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="img/tierra-dia.webp">
 <link rel="preload" as="image" href="img/tierra-luces.webp">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=5">
 <noscript><style>#mundo{background:url(img/tierra-fija.webp) center/contain no-repeat;mix-blend-mode:lighten}#portada>canvas,.luna,.mandos,.alba,.lenguas,.eclipses button{display:none!important}</style></noscript>
 </head>
 <body>
@@ -66,9 +66,9 @@
       <div class="figura"><svg data-c="skills" viewBox="0 0 320 190" aria-hidden="true"></svg></div>
       <div>
         <h3 data-en="Skills for agents">Skills para agentes</h3>
-        <p class="que" data-en="Eight trades I teach an AI agent, written from scratch. Tap a star.">Ocho oficios que le enseño a un agente de IA, escritos desde cero. Toca una estrella.</p>
+        <p class="que" data-en="Seven trades I teach an AI agent, written from scratch. I retired an eighth one: it tied with a single sentence. Tap a star.">Siete oficios que le enseño a un agente de IA, escritos desde cero. A un octavo lo retiré: empató con una sola frase. Toca una estrella.</p>
         <div class="oficio" id="oficio" aria-live="polite"></div>
-        <noscript><p>skill-forge, investigar, exponer, developer, po, frontend, estudiar, tribunal.</p></noscript>
+        <noscript><p>skill-forge, investigar, exponer, developer, po, frontend, estudiar.</p></noscript>
         <p class="ver"><a href="https://github.com/JuanPescoran/skills" data-en="Read or install them">Leerlas o instalarlas</a></p>
       </div>
     </li>
@@ -83,9 +83,9 @@
     <li class="astro">
       <svg data-c="taller" viewBox="0 0 320 190" aria-hidden="true"></svg>
       <div>
-        <h3>Taller de palabras</h3>
+        <h3>Floro</h3>
         <p class="que" data-en="An app to write better Spanish, a little every day.">Una app para escribir mejor, un poco cada día.</p>
-        <p data-en="Short exercises to find the exact word and explain your ideas better. Six already work and it is on its way to Android.">Ejercicios cortos para encontrar la palabra justa y explicar mejor tus ideas. Ya funcionan seis y va camino a Android.</p>
+        <p data-en="An Android app with short exercises to find the exact word and explain your ideas better.">Una app para Android, con ejercicios cortos para encontrar la palabra justa y explicar mejor tus ideas.</p>
       </div>
     </li>
     <li class="astro mayor falta">
@@ -101,17 +101,17 @@
 
 <section id="lunas">
   <header class="titulo">
-    <h2 data-en="Moons I put back in orbit">Lunas que volví a poner en órbita</h2>
-    <p data-en="Ideas I rebuilt from scratch, directing a team of agents.">Ideas que rehíce desde cero, dirigiendo a un grupo de agentes.</p>
+    <h2 data-en="Moons already in orbit">Lunas que ya están en órbita</h2>
+    <p data-en="Things you can open today, built by directing AI agents.">Cosas que hoy puedes abrir, hechas dirigiendo agentes de IA.</p>
   </header>
   <div class="carrusel">
     <canvas id="satelites" aria-hidden="true"></canvas>
     <ul class="carril" id="carril" tabindex="0" role="group" aria-label="Lunas">
       <li>
         <div class="luna"></div>
-        <h3>Testigo</h3>
-        <p data-en="Checks the history of a batch of coffee or cacao and tells you which event fails: a signature, the order or the amounts. The file never leaves your computer.">Revisa el historial de un lote de café o cacao y dice qué evento falla: una firma, el orden o las cantidades. El archivo no sale de tu equipo.</p>
-        <p class="ver"><a href="https://juanpescoran.github.io/testigo/" data-en="Try it">Probarlo</a> <a href="https://github.com/JuanPescoran/testigo" data-en="Code">Código</a></p>
+        <h3>Escalando</h3>
+        <p data-en="A wall of software roles: tap yours, see where you can get to and leave with one thing to do this week.">Un muro con los puestos de software: toca el tuyo, mira a dónde puedes llegar y sal con una cosa para hacer esta semana.</p>
+        <p class="ver"><a href="https://juanpescoran.github.io/escalando/" data-en="Try it">Probarlo</a></p>
       </li>
       <li>
         <div class="luna"></div>
@@ -121,33 +121,15 @@
       </li>
       <li>
         <div class="luna"></div>
-        <h3>Cimiento</h3>
-        <p data-en="To study a technical topic in parts: each one opens only when the ones below are solid. It comes with routes for Git and GitHub Actions.">Para estudiar un tema técnico por partes: cada una se abre solo cuando las de abajo están firmes. Trae rutas de Git y de GitHub Actions.</p>
-        <p class="ver"><a href="https://juanpescoran.github.io/cimiento/" data-en="Try it">Probarlo</a> <a href="https://github.com/JuanPescoran/cimiento" data-en="Code">Código</a></p>
+        <h3>Cupo</h3>
+        <p data-en="Sign-ups for workshops with few seats: you share a link and more people than fit never get in.">Inscripciones para talleres con pocos lugares: compartes un enlace y nunca entra más gente de la que cabe.</p>
+        <p class="ver"><a href="https://github.com/JuanPescoran/cupo" data-en="Code">Código</a></p>
       </li>
       <li>
         <div class="luna"></div>
-        <h3>Un disco más</h3>
-        <p data-en="Compares what the coach asked for with what was lifted and proposes the next load, with its reason. The coach decides.">Compara lo que se pidió con lo que se levantó y propone la próxima carga, con su motivo. El entrenador decide.</p>
-        <p class="ver"><a href="https://juanpescoran.github.io/un-disco-mas/" data-en="Try it">Probarlo</a> <a href="https://github.com/JuanPescoran/un-disco-mas" data-en="Code">Código</a></p>
-      </li>
-      <li>
-        <div class="luna"></div>
-        <h3>Atajo</h3>
-        <p data-en="Name three to five games you liked and it shows you the path to a new one.">Le dices de tres a cinco juegos que te gustaron y te enseña el camino hasta uno nuevo.</p>
-        <p class="ver"><a href="https://juanpescoran.github.io/atajo/" data-en="Try it">Probarlo</a> <a href="https://github.com/JuanPescoran/atajo" data-en="Code">Código</a></p>
-      </li>
-      <li>
-        <div class="luna"></div>
-        <h3>Tara</h3>
-        <p data-en="Waters a plant by the weight of its pot. If it doubts the sensor, it doesn’t water and says so. For now, with a simulated pot.">Riega una planta según el peso de su maceta. Si duda del sensor, no riega y lo dice. Por ahora, con una maceta simulada.</p>
-        <p class="ver"><a href="https://juanpescoran.github.io/tara/" data-en="Try it">Probarlo</a> <a href="https://github.com/JuanPescoran/tara" data-en="Code">Código</a></p>
-      </li>
-      <li>
-        <div class="luna"></div>
-        <h3>Context Mapping</h3>
-        <p data-en="A starter kit to draw where each part of a system begins and ends, written as code.">Un kit para dibujar dónde empieza y dónde termina cada parte de un sistema, escrito como código.</p>
-        <p class="ver"><a href="https://github.com/JuanPescoran/context-mapping-cml-starter-kit" data-en="Get the kit">Usar el kit</a></p>
+        <h3>Recado</h3>
+        <p data-en="Receives the notices GitHub or a payment gateway sends you, checks their signature and delivers them even if your app was down for a while.">Recibe los avisos que te mandan GitHub o una pasarela de pagos, comprueba su firma y los entrega aunque tu aplicación haya estado caída un rato.</p>
+        <p class="ver"><a href="https://github.com/JuanPescoran/recado" data-en="Code">Código</a></p>
       </li>
     </ul>
     <div class="mandos">
@@ -159,36 +141,50 @@
 </section>
 
 <section id="mundos">
-  <div class="fondo"><canvas id="viaje" aria-hidden="true"></canvas></div>
   <header class="titulo">
     <h2 data-en="Worlds explored">Mundos explorados</h2>
     <p data-en="Each one left me a craft.">Cada uno me dejó un oficio.</p>
   </header>
   <ol class="paradas">
-    <li>
+    <li data-m="construir">
+      <img src="img/mundo-construir.webp" alt="" width="700" height="700" loading="lazy">
+      <div>
       <p class="donde" data-en="UPC, Software Engineering">UPC, Ingeniería de Software</p>
       <h3 data-en="Build">Construir</h3>
       <p data-en="I learned to see a system from the inside: its layers, its boundaries and who talks to whom.">Aprendí a mirar un sistema por dentro: sus capas, sus límites y quién habla con quién.</p>
+      </div>
     </li>
-    <li>
+    <li data-m="probar">
+      <img src="img/mundo-probar.webp" alt="" width="700" height="700" loading="lazy">
+      <div>
       <p class="donde" data-en="BCP, Platform Engineering intern">BCP, practicante de Platform Engineering</p>
       <h3 data-en="Test">Probar</h3>
       <p data-en="In Continuous Testing I worked on test automation, agentic flows and observability: seeing what happens inside while it runs.">En Testing Continuo vi automatización de pruebas, flujos agénticos y observabilidad: saber qué pasa adentro mientras corre.</p>
+      </div>
     </li>
-    <li>
+    <li data-m="desplegar">
+      <img src="img/mundo-desplegar.webp" alt="" width="700" height="700" loading="lazy">
+      <div>
       <p class="donde" data-en="Kyndryl, today">Kyndryl, hoy</p>
       <h3 data-en="Deploy and protect">Desplegar y proteger</h3>
       <p data-en="A client’s online store: workflows, containers, Kubernetes and vulnerabilities. It has to go out, stay up and let nobody in.">La tienda en línea de un cliente: workflows, contenedores, Kubernetes y vulnerabilidades. Que salga, que no se caiga y que nadie entre.</p>
+      </div>
     </li>
-    <li>
+    <li data-m="dirigir">
+      <img src="img/mundo-dirigir.webp" alt="" width="700" height="700" loading="lazy">
+      <div>
       <p class="donde" data-en="On my own, every day">Por mi cuenta, todos los días</p>
       <h3 data-en="Direct agents">Dirigir agentes</h3>
       <p data-en="Who does what, what each one may touch, and where it has to stop and ask a person.">Quién hace qué, qué puede tocar cada uno y dónde tiene que parar y preguntarle a una persona.</p>
+      </div>
     </li>
-    <li class="destino">
+    <li data-m="destino" class="destino">
+      <img src="img/mundo-destino.webp" alt="" width="700" height="700" loading="lazy">
+      <div>
       <p class="donde" data-en="Where I’m heading">Hacia donde voy</p>
       <h3 data-en="AI engineer">Ingeniero en IA</h3>
       <p data-en="The one who knows how to bring agents into a company, and how to do it well. Everything I build points this way.">El que sabe cómo llevar agentes a una empresa, y cómo hacerlo bien. Todo lo que construyo apunta hacia acá.</p>
+      </div>
     </li>
   </ol>
 </section>
@@ -241,11 +237,11 @@
   </div>
 </section>
 </main>
-<footer><p>Juan Fabritzzio Pescoran Angulo</p><p class="credito" data-en="Earth: NASA images; clouds by Tom Patterson, shadedrelief.com.">Tierra: imágenes de la NASA; nubes de Tom Patterson, shadedrelief.com.</p></footer>
+<footer><p>Juan Fabritzzio Pescoran Angulo</p></footer>
 <div class="cometas" aria-hidden="true"></div>
 <div class="destello" id="destello" aria-hidden="true"></div>
-<script src="cielo.js"></script>
-<script src="mundos.js"></script>
-<script src="pagina.js"></script>
+<script src="cielo.js?v=5"></script>
+<script src="mundos.js?v=5"></script>
+<script src="pagina.js?v=5"></script>
 </body>
 </html>
