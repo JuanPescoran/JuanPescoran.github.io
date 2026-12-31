@@ -3,7 +3,7 @@
 @font-face{font-family:Shantell;font-weight:300 800;font-display:swap;src:url(letras/shantell.woff2) format("woff2")}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html,body{height:100%;overflow:hidden}
+html,body{height:100%;overflow:hidden;overflow:clip}
 body{background:#bfb9ae;color:#1f1b17;font:500 17px/1.4 Archivo,sans-serif;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 a.cinta{color:inherit;text-decoration:none}
@@ -12,7 +12,7 @@ h1,h2{font:850 clamp(27px,var(--ft,7.8vw),64px)/1 Anybody,sans-serif;letter-spac
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* El muro tiene varios tramos, uno encima del otro. Avanzar es subir. */
-#subida{position:relative;height:100dvh;transition:transform 1.2s cubic-bezier(.6,.02,.18,1)}
+#subida{position:relative;height:100dvh}#subida.anda{transition:transform 1.2s cubic-bezier(.6,.02,.18,1)}
 .tramo{position:absolute;left:0;right:0;height:100dvh;overflow:hidden;background:#bfb9ae center/cover no-repeat}
 .tramo[inert]{visibility:hidden;transition:visibility 0s 1.2s}
 .tramo::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(#6d6357,#3d352c);opacity:.7;pointer-events:none}
@@ -58,7 +58,7 @@ span.cinta{min-height:0;line-height:1.35}
 .pie p{margin-top:.5em;font-size:17px;text-wrap:pretty}
 .pie .marca{font:800 17px/1 Anybody,sans-serif;margin:0 0 .5em}
 .chico,.pie .chico{font-size:15px;color:#3f382f;margin-top:.5em}
-.rollo{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;padding:16px 18px max(28px,env(safe-area-inset-bottom))}
+.rollo{position:absolute;inset:0;scrollbar-width:thin;scrollbar-color:#8d857866 #0000;overflow:hidden auto;overscroll-behavior:contain;padding:16px 18px max(28px,env(safe-area-inset-bottom))}
 .dentro{max-width:1120px;margin-inline:auto;isolation:isolate}
 .rollo h2{margin-top:18px}
 .volver{display:block}
@@ -141,5 +141,11 @@ input::placeholder{color:#5a5146}
   .lienzo{inset:0 0 var(--pie,190px)}
   .pie{display:block;top:auto;right:0;width:auto;padding:0 3.4vw 18px}.pie>*,.pie .marca,.pie p#mc{position:static}.pie .marca{margin:0 0 .4em}.pie h1{font-size:32px}.pie p#ms{width:auto;height:auto;margin-top:.4em;font-size:17px}.pie .fila{margin-top:14px}
 }
-@media (prefers-reduced-motion:reduce){#subida,.posit,.tramo[inert],.notas svg,#c2n{transition-duration:.01s;transition-delay:0s}.sigue{animation:none!important}}
+/* laptop: que el botón de seguir no quede cortado abajo */
+@media (min-aspect-ratio:115/100) and (max-height:1000px){
+  h1,h2{--ft:min(3.5vw,6vh)}
+  .rollo{padding:3.4vh 5vw 4vh}
+  #plan .hoja{width:min(370px,44vh);margin:3.4vh 0 3.6vh 22px}#plan .hoja textarea{font-size:clamp(17px,2.9vh,24px);padding:2.6vh 26px 3vh}
+}
+@media (prefers-reduced-motion:reduce){#subida.anda,.posit,.tramo[inert],.notas svg,#c2n{transition-duration:.01s;transition-delay:0s}.sigue{animation:none!important}}
 @media (max-width:340px){.camino{gap:18px;--fn:12.5px}}
