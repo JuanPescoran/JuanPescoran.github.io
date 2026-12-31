@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const crea = (tag, clase, texto) => { const x = document.createElement(tag); if (clase) x.className = clase; if (texto) x.textContent = texto; return x; };
 const ancho = matchMedia('(min-aspect-ratio:115/100)');
 // el texto del mapa va debajo del muro, en vez de a un lado
-const debajo = matchMedia('(max-aspect-ratio:115/100), (max-width:1177px) and (min-height:600px)');
+const debajo = matchMedia('(max-aspect-ratio:115/100), (max-width:1269px) and (min-height:600px)');
 const quieto = matchMedia('(prefers-reduced-motion:reduce)');
 
 const NUEVO = () => ({ id: crypto.randomUUID(), empezo: new Date().toISOString(), estoy: '', voy: '', dudaba: false, antes: null, tengo: [], semana: '', propia: '', cual: '', cambio: '', contacto: '', enviado: false });
@@ -15,10 +15,10 @@ const manda = paso => recoge({ id: e.id, empezo: e.empezo, ultimo: new Date().to
 // ---- palabras
 const min = t => t.replace(/^(?!(?:SRE|QA|DevOps|Product)\b)./, c => c.toLowerCase());
 const nom = k => min(PUESTOS[k].nombre);
-const comun = t => /^(SQL|APIs|Git|Python|CI|Java|LLM|Docker|Scrum|Jira|Terraform|ETL|Power|Data|Excel|SIEM|Machine)/.test(t) ? t : t.toLowerCase();
+const comun = t => /^(SQL|RAG|Figma|APIs|Git|Python|CI|Java|LLM|Docker|Scrum|Jira|Terraform|ETL|Power|Data|Excel|SIEM|Machine)/.test(t) ? t : t.toLowerCase();
 const junta = (a, y = ' y ') => a.length < 2 ? a[0] || '' : a.slice(0, -1).join(', ') + (y === ' y ' && /^h?i/i.test(a.at(-1)) ? ' e ' : y) + a.at(-1);
 const avisos = n => `${n} aviso${n > 1 ? 's' : ''}`;
-const NUM = ['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete'];
+const NUM = ['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'];
 
 // ---- el árbol
 const alcanza = k => { const v = new Set(), q = [k]; while (q.length) for (const s of PUESTOS[q.pop()].sigue) if (!v.has(s)) { v.add(s); q.push(s); } return v; };
@@ -42,22 +42,27 @@ let azar = 7; const giro = () => ((azar = azar * 16807 % 2147483647) % 100 / 100
 const GIRO = {}; let n = 0; for (const k in PUESTOS) GIRO[k] = [giro(), n++ % 3];
 
 // cintas que se curvan para no pasar por detrás de un posit que no es suyo: cuántas filas bajan
-const RODEA = { 'junior>andatos': -.55, 'junior>anseg': -.35, 'junior>anfun': -.4, 'junior>devops': -.12, 'junior>qa': -.12 };
+const RODEA = { 'junior>ingia': -.8, 'junior>andatos': -.5, 'junior>anseg': -.28, 'junior>devops': -.05, 'junior>qa': -.05, 'junior>anfun': -.28, 'junior>ux': -.55, 'junior>freelance': -.8 };
+// sale por arriba y dobla: los dos posits están lado a lado y la cinta recta no se vería
+const DOBLA = { 'subger>gerente': [8.04, 7.02] };
+// ancho y alto del muro, en posits
+const COLS = 15.05, FILAS = 8.75;
 
+let paseo = false;
 function pintaMapa(centra) {
   const caja = $('lienzo'), W = caja.clientWidth, H = caja.clientHeight;
-  const cw = Math.max(innerWidth > 700 ? 92 : 104, Math.min(150, (W - 24) / 10.05)), rh = Math.max(66, Math.min(118, (H - 20) / 7.35));
-  const nw = Math.min(cw * .9, 132), nh = Math.min(rh * .84, nw * .78), mw = Math.max(W, cw * 10.05 + 24), mh = Math.max(H, rh * 7.35 + 20);
-  const x0 = (mw - cw * 9.15) / 2, X = c => x0 + c * cw, Y = f => mh - 14 - nh / 2 - f * rh;
+  const cabe = (W - 20) / COLS, cw = cabe < 82 ? (innerWidth > 700 ? 98 : 104) : Math.min(150, cabe), rh = Math.max(63, Math.min(118, (H - 16) / FILAS));
+  const nw = Math.min(cw * .92, 132), nh = Math.min(rh * .84, nw * .78), mw = Math.max(W, cw * COLS + 20), mh = Math.max(H, rh * FILAS + 16);
+  const x0 = (mw - cw * 14) / 2, X = c => x0 + c * cw, Y = f => mh - 12 - nh / 2 - f * rh;
   const m = $('mundo'), svg = $('cintas');
-  m.style.cssText = `width:${mw}px;height:${mh}px;--nw:${nw}px;--nh:${nh}px;--fn:${Math.max(14, Math.min(18, nw * .148))}px`;
+  m.style.cssText = `width:${mw}px;height:${mh}px;--nw:${nw}px;--nh:${nh}px;--fn:${Math.max(13, Math.min(18, nw * .158))}px`;
   svg.setAttribute('viewBox', `0 0 ${mw} ${mh}`); svg.textContent = '';
   m.querySelectorAll('.posit,.rotulo').forEach(x => x.remove());
   const llega = e.estoy ? alcanza(e.estoy) : null, vivo = k => !llega || k === e.estoy || llega.has(k) || pasado(k);
 
   for (const [k, p] of Object.entries(PUESTOS)) for (const s of p.sigue) {
     const q = PUESTOS[s], a = [X(p.en[0]), Y(p.en[1])], b = [X(q.en[0]), Y(q.en[1])], on = vivo(k) && vivo(s);
-    const rodea = RODEA[k + '>' + s], cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2 - (rodea || 0) * rh;
+    const rodea = RODEA[k + '>' + s], dobla = DOBLA[k + '>' + s], cx = dobla ? X(dobla[0]) : (a[0] + b[0]) / 2, cy = dobla ? Y(dobla[1]) : (a[1] + b[1]) / 2 - (rodea || 0) * rh;
     for (const [clase, dx] of [['som', -2.5], ['', 0]]) {
       const l = document.createElementNS(NS, 'path'), y = dx ? 3.5 : 0;
       l.setAttribute('d', `M${a[0] + dx} ${a[1] + y}Q${cx + dx} ${cy + y} ${b[0] + dx} ${b[1] + y}`);
@@ -74,21 +79,30 @@ function pintaMapa(centra) {
     else if (llega) b.classList.add(PUESTOS[e.estoy].sigue.includes(k) ? 'sigue' : llega.has(k) ? 'puede' : 'lejos');
     m.append(b);
   }
-  for (const [r, k] of [['tecnica', 'staff'], ['arquitectura', 'arquitecto'], ['gente', 'gerente'], ['infra', 'jefeinfra'], ['seguridad', 'jefeseg'], ['datos', 'arqdatos'], ['calidad', 'liderqa'], ['proyectos', 'pmo'], ['producto', 'headprod']]) {
+  for (const [r, k] of [['tecnica', 'distinguido'], ['arquitectura', 'arqemp'], ['gente', 'cto'], ['infra', 'gerinfra'], ['seguridad', 'ciso'], ['datos', 'cdo'], ['ia', 'caio'], ['calidad', 'jefeqa'], ['proyectos', 'dirpmo'], ['producto', 'cpo'], ['diseno', 'liderux'], ['cuenta', 'fundador']]) {
     const t = crea('span', 'cinta negra rotulo', RUTAS[r].nombre), p = PUESTOS[k];
     t.style.left = X(p.en[0]) + 'px'; t.style.top = Y(p.en[1]) - nh / 2 * (k === e.estoy ? 1.14 : 1) - 10 + 'px'; if (!vivo(k)) t.classList.add('lejos'); m.append(t);
   }
   const p = PUESTOS[e.estoy];
   $('mt').textContent = p ? '¿A dónde quieres llegar?' : '¿Y ahora por dónde subes?';
   const f = p && finales(e.estoy);
-  $('ms').textContent = !p ? `Toca el puesto donde estás hoy. Son ${Object.keys(PUESTOS).length}, repartidos en ${Object.keys(RUTAS).length - 1} rutas.`
+  $('ms').textContent = !p ? `Toca el puesto donde estás hoy. Son ${Object.keys(PUESTOS).length}, repartidos en ${Object.keys(RUTAS).length - 1} rutas.${mw > W + 20 ? ' Arrastra el muro para ver las demás.' : ''}`
     : (f.length > 1 ? `Desde ${nom(e.estoy)} puedes terminar en ${f.length} sitios distintos. Toca uno, o cualquiera del camino.`
     : f.length ? `Desde ${nom(e.estoy)} el camino va a ${nom(f[0])}.`
     : `Más arriba de ${nom(e.estoy)} no pusimos nada.`) + (Object.keys(PUESTOS).every(vivo) ? '' : ' Lo gris es cambiar de carrera.');
   $('mb').hidden = !p; $('nose').hidden = !p?.sigue.length; $('mc').hidden = !!p || !HAY_HOJA;
   if (debajo.matches) { const h = document.querySelector('#mapa .pie').offsetHeight + 10; if (Math.abs((pintaMapa.pie || 0) - h) > 1) { pintaMapa.pie = h; $('mapa').style.setProperty('--pie', h + 'px'); return pintaMapa(centra); } }
-  if (centra) { const c = PUESTOS[e.estoy || 'junior'].en; caja.scrollTo({ left: X(c[0]) - W / 2, top: Y(c[1]) - H * .62, behavior: centra === 'suave' && !quieto.matches ? 'smooth' : 'instant' }); }
+  if (centra) { const c = PUESTOS[e.estoy || 'junior'].en; caja.scrollTo({ left: X(c[0]) - W / 2, top: Y(c[1]) - H * .62, behavior: centra === 'suave' && !quieto.matches ? 'smooth' : 'instant' });
+    // la primera vez, si el muro no entra, pasa de un lado a otro para que se vea que hay más
+    if (!e.estoy && !paseo && mw > W * 1.3 && !quieto.matches) { const fin = caja.scrollLeft; caja.scrollLeft = 0; setTimeout(() => !e.estoy && caja.scrollLeft < 9 && caja.scrollTo({ left: fin, behavior: 'smooth' }), 700); }
+    paseo = true; }
 }
+// con el ratón el muro también se arrastra. Si se movió, el clic no cuenta
+{ const c = $('lienzo'); let desde = null, movio = false;
+  c.addEventListener('pointerdown', v => { movio = false; if (v.pointerType === 'mouse' && v.button === 0) desde = [v.clientX, v.clientY, c.scrollLeft, c.scrollTop]; });
+  addEventListener('pointermove', v => { if (!desde) return; const x = v.clientX - desde[0], y = v.clientY - desde[1]; if (Math.abs(x) + Math.abs(y) > 6) movio = true; if (movio) c.scrollTo({ left: desde[2] - x, top: desde[3] - y, behavior: 'instant' }); });
+  addEventListener('pointerup', () => { desde = null; });
+  c.addEventListener('click', v => { if (movio) { v.stopPropagation(); v.preventDefault(); movio = false; } }, true); }
 function toca(k) {
   if (!e.estoy) { e.estoy = k; e.voy = ''; guarda(); manda('estoy'); return pintaMapa('suave'); }
   if (k === e.estoy) return cambia();
@@ -123,8 +137,9 @@ const PINTA = {
     $('pi').hidden = medio !== null; $('pi').textContent = `De ${nom(e.estoy)} no se sube a ${nom(e.voy)}: sería cambiar de carrera. Si no era eso, vuelve y toca otro.`; c.textContent = ''; c.classList.toggle('salto', medio === null);
     c.setAttribute('aria-label', medio === null ? 'Cambio de ruta' : 'Tu camino');
     let ruta = [e.estoy, ...(medio || []), e.voy];
+    if (!ancho.matches && ruta.length > 3) ruta = [ruta[0], `${ruta.length - 2}\u00a0más`, ruta.at(-1)];
+    else if (ruta.length > 6) ruta = [...ruta.slice(0, 2), `${ruta.length - 4}\u00a0más`, ...ruta.slice(-2)];
     c.style.setProperty('--n', ruta.length);
-    if (!ancho.matches && ruta.length > 3) ruta = [ruta[0], `${ruta.length - 2} más`, ruta.at(-1)];
     ruta.forEach((k, i) => {
       const p = PUESTOS[k] || PUESTOS[medio[0]], sig = PUESTOS[ruta[i + 1]] || PUESTOS[medio?.[0]] || p, x = crea('span', 'posit');
       x.style.cssText = `--g:${[-1.6, 1.3, -1, 1.8, -1.2, .9, -1.5][i]}deg;--im:url(img/n-${p.ruta}-${i % 3}.webp);--t:${RUTAS[sig.ruta].tinta}`;
@@ -134,27 +149,27 @@ const PINTA = {
   pide() {
     const p = PUESTOS[e.voy], f = fuente(e.voy), q = PUESTOS[f], medio = camino(e.estoy, e.voy);
     $('qt').textContent = (medio?.length ? `Antes pasas por ${junta(medio.map(nom))}. ` : '')
-      + (f !== e.voy ? `De ${nom(e.voy)} hoy ${p.n ? `solo hay ${avisos(p.n)}` : 'no hay ni un aviso'}, así que te mostramos lo que piden para ${nom(f)}. ` : q.n < 8 ? `Solo encontramos ${avisos(q.n)}, tómalo como pista. ` : `Lo sacamos de ${avisos(q.n)} de ${nom(f)}. `)
+      + (q.propio ? `De ${nom(e.voy)} no hay avisos: ahí no te contrata una empresa. Esta lista la armamos nosotros. ` : f !== e.voy ? `De ${nom(e.voy)} hoy ${p.n ? `solo hay ${avisos(p.n)}` : 'no hay ni un aviso'}, así que te mostramos lo que piden para ${nom(f)}. ` : q.n < 8 ? `Solo encontramos ${avisos(q.n)}, tómalo como pista. ` : `Lo sacamos de ${avisos(q.n)} de ${nom(f)}. `)
       + 'Marca las que ya tienes.';
     $('ql').textContent = '';
     Object.entries(q.pide).forEach(([k, c], i) => {
       const b = crea('button', 'posit'); b.type = 'button'; b.style.cssText = `--g:${[-2, 1.4, -1, 2, -1.6, 1.1, -.6][i]}deg;--im:url(img/n-${p.ruta}-${i % 3}.webp)`;
-      b.append(crea('span', '', PEDIDOS[k][0]), crea('small', '', `${c} de ${q.n}`)); b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 60 44" aria-hidden="true"><path d="M6 24 C12 28 17 35 21 40 C28 24 40 11 55 4"/></svg>');
+      b.append(crea('span', '', PEDIDOS[k][0]), q.propio ? '' : crea('small', '', `${c} de ${q.n}`)); b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 60 44" aria-hidden="true"><path d="M6 24 C12 28 17 35 21 40 C28 24 40 11 55 4"/></svg>');
       b.setAttribute('aria-pressed', e.tengo.includes(k));
       b.onclick = () => { const s = !e.tengo.includes(k); e.tengo = s ? [...e.tengo, k] : e.tengo.filter(x => x !== k); b.setAttribute('aria-pressed', s); guarda(); boton(); };
       $('ql').append(b);
     });
-    $('qf').textContent = AVISOS.leido;
+    $('qf').textContent = AVISOS.leido; $('qf').parentElement.hidden = !!q.propio;
     boton();
   },
   falta() {
     const p = PUESTOS[e.voy], hoy = PUESTOS[e.estoy], q = PUESTOS[fuente(e.voy)], f = faltan(), top = f.slice(0, 4), resto = f.slice(4);
-    $('ft').textContent = f.length ? `Te ${f.length > 1 ? 'faltan' : 'falta'} ${NUM[f.length]}.\nElige una para esta semana.` : 'No te falta nada de lo que más piden.\nPostula esta semana.';
-    $('fp').textContent = [hoy.dia && p.dia && `A un aviso de ${nom(e.estoy)} le llegan unas ${hoy.dia} postulaciones por día; a uno de ${nom(e.voy)}, ${p.dia}.`, p.peru && `De los ${avisos(p.n)}, ${p.peru} ${p.peru > 1 ? 'aceptan' : 'acepta'} gente desde Perú.`, resto.length && `También piden ${junta(resto.map(x => comun(PEDIDOS[x[0]][0])))}.`].filter(Boolean).join(' ');
+    $('ft').textContent = f.length ? `Te ${f.length > 1 ? 'faltan' : 'falta'} ${NUM[f.length]}.\nElige una para esta semana.` : q.propio ? 'No te falta nada de la lista.\nBusca un cliente esta semana.' : 'No te falta nada de lo que más piden.\nPostula esta semana.';
+    $('fp').textContent = [hoy.dia && p.dia && `A un aviso de ${nom(e.estoy)} le llegan unas ${hoy.dia} postulaciones por día; a uno de ${nom(e.voy)}, ${p.dia}.`, p.peru && p.n > 2 && `De los ${avisos(p.n)}, ${p.peru} ${p.peru > 1 ? 'aceptan' : 'acepta'} gente desde Perú.`, resto.length && `${q.propio ? 'También te va a hacer falta' : 'También piden'} ${junta(resto.map(x => comun(PEDIDOS[x[0]][0])))}.`].filter(Boolean).join(' ');
     $('fl').textContent = '';
     const pon = (k, texto) => { e.cual = k; e.semana = texto; e.enviado = false; guarda(); manda('semana'); ve('cierre'); };
     top.forEach(([k, c], i) => {
-      const t = tarjeta(p.ruta, i), h = crea('h3', '', PEDIDOS[k][0] + ' '), b = crea('button', 'cinta negra', 'Hago esta'); h.append(crea('small', '', `${c} de ${q.n}`)); b.setAttribute('aria-label', 'Hago esta: ' + PEDIDOS[k][0]); b.onclick = () => pon(k, `${PEDIDOS[k][0]}: ${PEDIDOS[k][2][0].toLowerCase()}${PEDIDOS[k][2].slice(1)}`);
+      const t = tarjeta(p.ruta, i), h = crea('h3', '', PEDIDOS[k][0] + ' '), b = crea('button', 'cinta negra', 'Hago esta'); if (!q.propio) h.append(crea('small', '', `${c} de ${q.n}`)); b.setAttribute('aria-label', 'Hago esta: ' + PEDIDOS[k][0]); b.onclick = () => pon(k, `${PEDIDOS[k][0]}: ${PEDIDOS[k][2][0].toLowerCase()}${PEDIDOS[k][2].slice(1)}`);
       const a = crea('p'), s = crea('p'); a.append(crea('b', '', 'Con esto te creen: '), PEDIDOS[k][1]); s.append(crea('b', '', 'Esta semana: '), PEDIDOS[k][2]);
       t.append(h, a, s, b); $('fl').append(t);
     });
@@ -166,8 +181,9 @@ const PINTA = {
   cierre() {
     const p = PUESTOS[e.voy];
     $('c1').textContent = e.antes || 'Nada'; $('c2').textContent = e.semana; $('c2n').style.setProperty('--im', `url(img/g-${p.ruta === 'tronco' ? 'infra' : p.ruta}.webp)`);
-    $('contacto').value = e.contacto; $('avisos').href = 'https://www.getonbrd.com/jobs/' + ({ proyectos: 'innovation-agile', producto: 'innovation-agile', datos: 'data-science-analytics', seguridad: 'cybersecurity', calidad: 'sysadmin-devops-qa', infra: 'sysadmin-devops-qa' }[p.ruta] || 'programming');
-    $('fu').textContent = `Los conteos son nuestros, sobre avisos de Get on Board leídos el ${AVISOS.leido}. El orden de los puestos cambia de una empresa a otra.`;
+    $('contacto').value = e.contacto; $('avisos').href = 'https://www.getonbrd.com/jobs/' + ({ proyectos: 'innovation-agile', producto: 'innovation-agile', datos: 'data-science-analytics', seguridad: 'cybersecurity', ia: 'machine-learning-ai', diseno: 'design-ux', calidad: 'sysadmin-devops-qa', infra: 'sysadmin-devops-qa' }[p.ruta] || 'programming');
+    $('avisos').hidden = !!p.propio;
+    $('fu').textContent = p.propio ? 'Esta lista es nuestra: para trabajar por tu cuenta no hay avisos que contar.' : `Los conteos son nuestros, sobre avisos de Get on Board leídos el ${AVISOS.leido}. El orden de los puestos cambia de una empresa a otra.`;
     cierra();
   },
 };
