@@ -79,7 +79,7 @@ const CIELOS = {
   /* la voz entra revuelta, pasa por la reja y sale en calma */
   pgso: [[[10, 100], [32, 62], [52, 142], [76, 28], [100, 164], [124, 58], [150, 96], [176, 22], [176, 168], [202, 96], [232, 84], [262, 104], [310, 95]], [...fila(0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12), [7, 8]], [3, 7, 8, 12]],
   /* la fragua en medio y los oficios que salieron de ella */
-  skills: [[[160, 96], [64, 40], [254, 38], [106, 156], [28, 108], [212, 158], [294, 104], [158, 24]], [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [1, 4], [2, 6]], [0]],
+  skills: [[[160, 96], [64, 40], [254, 38], [106, 156], [28, 108], [212, 158], [294, 104]], [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [1, 4], [2, 6]], [0]],
   /* un pedido, cuatro formas de organizarse, una revisión y un solo cambio */
   kallpa: [[[14, 95], [112, 22], [94, 68], [134, 68], [92, 110], [130, 102], [116, 132], [84, 170], [114, 170], [144, 170], [232, 95], [306, 95]], [[0, 1], [1, 10], [0, 2], [2, 3], [3, 10], [0, 4], [4, 5], [5, 6], [6, 4], [5, 10], [0, 7], [7, 8], [8, 9], [9, 10], [10, 11]], [0, 10, 11]],
   /* una pluma que escribe */
@@ -97,75 +97,32 @@ for (const s of $$('svg[data-c]')) {
   if (!QUIETO.matches) { const li = s.closest('li'); li.classList.add('espera'); verSVG.observe(li); }
 }
 
-/* ---------- las ocho skills: cada estrella cuenta la suya ---------- */
+/* ---------- las siete skills: cada estrella cuenta la suya ---------- */
 {
-  const T = { con: ['Con ella', 'With it'], sin: ['Sin ella', 'Without it'], hoy: ['Ahora', 'Now'], ayer: ['Antes', 'Before'] };
   const OFICIOS = [
-    ['skill-forge', 'Hace las demás: entrevista, contrato, pruebas y medida.', 'Makes the others: interview, contract, tests and measurement.', [19, 9, 19, 'hoy', 'ayer'], '3 casos, con un juez que no sabía cuál era cuál.', '3 cases, with a judge who didn’t know which was which.'],
-    ['investigar', 'Dice si algo va o no va, con lo que está a favor y lo que está en contra.', 'Says whether something is worth it, with the evidence for and against.', [21, 12, 21, 'con', 'sin'], '4 casos, con un juez que no sabía cuál era cuál.', '4 cases, with a judge who didn’t know which was which.'],
-    ['exponer', 'Prepara la exposición: láminas, guion y las preguntas difíciles.', 'Prepares the talk: slides, script and the hard questions.', [22, 6, 22, 'con', 'sin'], '3 casos, con un juez que no sabía cuál era cuál.', '3 cases, with a judge who didn’t know which was which.'],
-    ['developer', 'Cambia el código, lo prueba y explica cada archivo.', 'Changes the code, tests it and explains every file.', [9, 3, 9, 'hoy', 'ayer'], 'Corregir un informe de seguridad. Lo califica un programa.', 'Fixing a security report. Graded by a program.'],
+    ['skill-forge', 'Hace las demás: entrevista, contrato, pruebas y medida.', 'Makes the others: interview, contract, tests and measurement.'],
+    ['investigar', 'Dice si algo va o no va, con lo que está a favor y lo que está en contra.', 'Says whether something is worth it, with the evidence for and against.'],
+    ['exponer', 'Prepara la exposición: láminas, guion y las preguntas difíciles.', 'Prepares the talk: slides, script and the hard questions.'],
+    ['developer', 'Cambia el código, lo prueba y explica cada archivo.', 'Changes the code, tests it and explains every file.'],
     ['po', 'Convierte un pedido vago en uno claro y lo parte en pasos.', 'Turns a vague request into a clear one and splits it into steps.'],
     ['frontend', 'Diseña páginas con una idea propia y las mira en movimiento. Esta la hice con ella.', 'Designs pages with an idea of their own and watches them move. I made this one with it.'],
     ['estudiar', 'Enseña con casos hasta que los resuelves sin ayuda.', 'Teaches with cases until you solve them on your own.'],
-    ['tribunal', 'Pone a prueba una idea: qué la tumba, qué la sostiene y qué nadie dijo.', 'Puts an idea on trial: what sinks it, what holds it and what nobody said.'],
   ];
   const caja = $('#oficio'), figura = $('.figura'), puntos = CIELOS.skills[0];
   const botones = OFICIOS.map((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', o[0]); b.style.left = puntos[i][0] / 3.2 + '%'; b.style.top = puntos[i][1] / 1.9 + '%'; b.onclick = () => elige(i); figura.appendChild(b); return b; });
   let cual = 0;
   const pinta = () => {
-    const o = OFICIOS[cual], en = lengua === 'en' ? 1 : 0, luces = (n, de) => `<i class="luces" aria-hidden="true">${Array.from({ length: de }, (_, i) => `<u class="${i < n ? 'si' : ''}" style="--n:${i}"></u>`).join('')}</i>`;
-    caja.innerHTML = `<h4>${o[0]}</h4><p>${o[1 + en]}</p>` + (o[3] ? `<dl>${[[o[3][0], o[3][3]], [o[3][1], o[3][4]]].map(([n, t]) => `<div><dt>${T[t][en]}</dt><dd>${luces(n, o[3][2])}<span>${n} ${en ? 'of' : 'de'} ${o[3][2]}</span></dd></div>`).join('')}</dl><p class="nota">${o[4 + en]}</p>` : '');
+    const o = OFICIOS[cual], en = lengua === 'en' ? 1 : 0;
+    caja.innerHTML = `<h4>${o[0]}</h4><p>${o[1 + en]}</p>`;
   };
   const elige = i => { cual = i; botones.forEach((b, j) => b.setAttribute('aria-pressed', i === j)); pinta(); };
   alTraducir.push(pinta); elige(1);
 }
 
-/* ---------- mundos explorados: la cámara avanza con la página ---------- */
-{
-  const cv = $('#viaje'), sec = $('#mundos'), letrero = $('#mundos .titulo'), paradas = $$('.paradas li');
-  const M = [
-    { tipo: 'construir', sol: [-.52, .50, .69], hacia: .22, lado: .30, vel: .055, g: 1, ancho: 1.75 },
-    { tipo: 'probar', sol: [-.60, .42, .68], hacia: .30, lado: -.28, vel: .07, g: 0, ancho: 1.5 },
-    { tipo: 'desplegar', sol: [-.55, .46, .70], hacia: .30, lado: .38, vel: .10, g: 0, ancho: 2.35, menos: .74 },
-    { tipo: 'dirigir', sol: [-.80, .50, .33], hacia: .20, lado: .20, vel: .06, g: 2, ancho: 1.6, menos: .90 },
-    { tipo: 'destino', sol: [.80, .46, -.30], hacia: .10, lado: .15, vel: 0, g: 0, ancho: 1.9 },
-  ];
-  const a = azar(19), polvo = Array.from({ length: 260 }, () => [a() * 3.2 - 1.6, a() * 3.2 - 1.6, a(), a()]);
-  const F = nor([-.12, -.05, 1]);
-  let s = -1, sPrevio = -1;
-  /* el octavo que se levanta: tres ejes alrededor de una dirección que mira hacia ti, y por dónde sale la tapa */
-  const corte = t => { const D = nor([.40 + .05 * Math.sin(t * .23), .36 + .04 * Math.sin(t * .31), .84]), u = nor([-D[0] * D[1], 1 - D[1] * D[1], -D[2] * D[1]]), w = [D[1] * u[2] - D[2] * u[1], D[2] * u[0] - D[0] * u[2], D[0] * u[1] - D[1] * u[0]];
-    const K = [0, 1, 2].flatMap(k => { const a = Math.PI / 2 - k * 2.0944, c = Math.cos(a) * .8165, z = Math.sin(a) * .8165; return [0, 1, 2].map(i => D[i] * .57735 + z * u[i] + c * w[i]); });
-    const f = suaviza(.10, .90, .5 - .5 * Math.cos(t * .42)), x = suaviza(0, .45, f), y = suaviza(.12, 1, f); return { uK: new Float32Array(K), uX: f, uS: [D[0] * .3 * x + .50 * y, D[1] * .3 * x + .74 * y, D[2] * .3 * x] }; };
-  const motor = astros(cv, p => {
-    const W = p.ancho, H = p.alto, grande = W >= 860, tope = cv.getBoundingClientRect().top;
-    const c = paradas.map(l => { const r = l.getBoundingClientRect(); return r.top - tope + r.height / 2 - H / 2; });
-    let i = c.findLastIndex(x => x <= 0);
-    s = i < 0 ? -suaviza(0, .62, c[0] / H) : i === c.length - 1 ? i : i + suaviza(.24, .76, -c[i] / (c[i + 1] - c[i]));
-    letrero.style.opacity = 1 - suaviza(.03, .13, (tope - letrero.getBoundingClientRect().top) / H);
-    if (QUIETO.matches) s = Math.round(Math.max(0, s));
-    paradas.forEach((l, j) => { const x = c[j] / H; l.style.opacity = x < 0 ? 1 - (grande ? suaviza(.22, .50, -x) : suaviza(.10, .18, -x)) : 1 - suaviza(.45, .75, x); });
-    const v = Math.min(1, Math.abs(s - sPrevio) / Math.max(p.dt, .008) * .35); sPrevio = s;
-    const sx = grande ? W * .69 : W * .5, sy = grande ? H * .5 : H * .345, R = grande ? Math.min(W * .19, H * .33) : Math.min(W * .375, H * .235), fx = grande ? W * .93 : W * .86, fy = grande ? H * .14 : H * .10;
-    const cuerpos = [];
-    for (let j = M.length - 1; j >= 0; j--) { const o = M[j], d = j - s; if (d > 2.4 || d < -.98) continue;
-      const k = d > 0 ? 1 / (1 + 4.2 * d) : 1 - d * .9, x = d > 0 ? fx + (sx - fx) * k : sx + d * d * -W * 1.35 + d * W * .15, y = d > 0 ? fy + (sy - fy) * k : sy + d * d * H * .22;
-      const g = o.tipo === 'destino' ? .28 * Math.sin(p.t * .13) : o.g - p.t * o.vel;
-      cuerpos.push({ tipo: o.tipo, x, y, r: R * k * (o.menos || 1), t: p.t, alfa: d > 0 ? 1 - suaviza(1.3, 2.3, d) : 1 - suaviza(.55, .96, -d), sol: nor(o.sol), M: mira(g, o.hacia, o.lado), ancho: o.ancho, F, K: o.tipo === 'construir' ? corte(p.t + 4) : null });
-    }
-    const lluvia = datos => { let n = 0; const cam = s * .85 + p.t * .006;
-      for (const q of polvo) { let z = q[2] - cam; z -= Math.floor(z); const largo = v > .06 ? 5 : 1; for (let e = 0; e < largo; e++) { const zz = z + e * v * .02, k = .32 / (zz * 1.5 + .1), x = fx + q[0] * k * W * .7, y = fy + q[1] * k * H * .5; if (x < -9 || x > W + 9 || y < -9 || y > H + 9) continue; const f = Math.min(1, (1 - z) * 4) * Math.min(1, z * 9) * (1 - e / largo); datos.set([x, y, .55 + k * .5, .78, .86, 1, f * (.25 + q[3] * .55)], n++ * 7); } }
-      return n; };
-    return { cuerpos, polvo: lluvia };
-  });
-  if (motor) { sec.classList.add('vuela'); addEventListener('scroll', () => { if (QUIETO.matches) motor.pinta(); }, { passive: true }); }
-}
-
 /* ---------- lunas: se pasan con el dedo ---------- */
 {
   const carril = $('#carril'), lis = [...carril.children], huecos = $$('.luna'), fases = $('#fases');
-  const TIPO = [['sello', .34, .14, .10], ['cupones', .30, .12, -.09], ['obra', .16, -.16, -.07], ['discos', .34, .32, -.09], ['rutas', .12, .10, 0], ['riego', .10, .25, -.09], ['contextos', .15, .2, -.09]], F = nor([.05, .12, .99]);
+  const TIPO = [['obra', .16, -.16, -.07], ['cupones', .30, .12, -.09], ['discos', .34, .32, -.09], ['rutas', .12, .10, 0]], F = nor([.05, .12, .99]);
   const b = azar(23), S = new Float32Array(Array.from({ length: 9 }, (_, i) => { const z = 1 - (i + .5) / 9 * 2, t = i * 2.4 + b() * .8, r = Math.sqrt(1 - z * z); return [Math.cos(t) * r, z, Math.sin(t) * r]; }).flat());
   lis.forEach(() => fases.append(document.createElement('i')));
   const centro = l => l.offsetLeft + l.offsetWidth / 2 - carril.clientWidth / 2;
@@ -225,3 +182,41 @@ $('#blanco').onclick = () => {
   setTimeout(() => { const d = $('#destello'); d.classList.remove('ya'); void d.offsetWidth; d.classList.add('ya'); }, 700);
   setTimeout(() => { scrollTo({ top: 0, behavior: 'instant' }); fin.meta = 0; fin.blanco = 0; $('.yo').focus({ preventScroll: true }); }, 1150);
 };
+
+/* ---------- inercia: cada pieza entra y sale con peso, sin mover la cámara ---------- */
+if (!QUIETO.matches) {
+  const limita = x => Math.max(0, Math.min(1, x));
+  /* [quién, de lado (px), de abajo (px), resorte, freno]: lo grande pesa más y tarda más en asentarse */
+  const piezas = [
+    ['.titulo', 0, 46, 130, 18], ['.astro', 0, 70, 95, 15], ['#lunas .carrusel', 0, 90, 80, 14],
+    ['.paradas img', 90, 50, 60, 11], ['.paradas li > div', 0, 64, 120, 17], ['#bitacora article', 0, 50, 120, 17],
+  ].flatMap(([s, dx, dy, k, c]) => $$(s).map(el => ({ el, dx, dy, k, c, x: 1, v: 0, lado: el.closest('li:nth-child(even)') ? 1 : -1 })));
+  let andando = false, antes = 0;
+  const meta = o => {
+    const H = innerHeight, r = o.el.getBoundingClientRect(), corrido = (1 - o.x) * o.dy, arriba = r.top - corrido, abajo = r.bottom - corrido;
+    const alFinal = scrollY + H >= document.documentElement.scrollHeight - 4;
+    const entra = alFinal ? 1 : limita((H - arriba) / (H * .16));
+    const sale = limita((H * .2 - abajo) / (H * .2));
+    o.signo = sale > 0 ? -1 : 1;
+    return sale > 0 ? 1 - sale : entra;
+  };
+  const pon = o => {
+    const falta = 1 - o.x, quieto = Math.abs(falta) < .001 && Math.abs(o.v) < .01;
+    o.el.style.translate = quieto ? '' : `${o.lado * o.dx * falta}px ${o.signo * o.dy * falta}px`;
+    o.el.style.scale = quieto ? '' : String(1 - .07 * falta);
+    o.el.style.opacity = quieto ? '' : String(limita(.62 + o.x * .6));
+  };
+  const paso = t => {
+    const dt = Math.min(.032, (t - antes) / 1000 || .016); antes = t; let sigue = false;
+    for (const o of piezas) {
+      const m = meta(o);
+      o.v += ((m - o.x) * o.k - o.v * o.c) * dt; o.x += o.v * dt;
+      if (Math.abs(m - o.x) < .001 && Math.abs(o.v) < .01) { o.x = m; o.v = 0; } else sigue = true;
+      pon(o);
+    }
+    andando = sigue; if (sigue) requestAnimationFrame(paso);
+  };
+  const despierta = () => { if (!andando) { andando = true; antes = performance.now(); requestAnimationFrame(paso); } };
+  for (const o of piezas) { o.x = meta(o); pon(o); }
+  addEventListener('scroll', despierta, { passive: true }); addEventListener('resize', despierta);
+}
