@@ -20,7 +20,7 @@ main{overflow-x:clip}
 .lenguas button{font:inherit;font-size:1rem;min-width:44px;min-height:44px;background:none;border:0;border-bottom:2px solid transparent;color:#b9bdd6;cursor:pointer}
 .lenguas button[aria-pressed=true]{color:#fff;border-color:#ff9a88}
 #portada{position:relative;display:grid;grid-template-rows:auto minmax(256px,1fr) auto;height:max(100svh,600px);padding-top:62px}
-#portada>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;background:radial-gradient(closest-side at 50% 50%,#0f1a3a,transparent 60%)}
+#portada>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;}
 #portada>canvas{-webkit-mask:linear-gradient(#000 calc(100% - 110px),transparent);mask:linear-gradient(#000 calc(100% - 110px),transparent)}
 #portada.vivo>canvas,.sinluz #portada>canvas{background:none}
 #mundo{background:none;border:0;cursor:pointer;width:100%;height:100%;-webkit-tap-highlight-color:transparent}
@@ -124,7 +124,6 @@ svg .halo{fill:url(#halo)}
 /* contacto */
 #contacto{position:relative;margin-top:40px;padding:56px 0 24px;overflow:clip}
 #hoyo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;-webkit-mask:linear-gradient(#000 calc(100% - 120px),transparent);mask:linear-gradient(#000 calc(100% - 120px),transparent)}
-#contacto:not(.vivo) #horizonte{background:radial-gradient(circle,#000 22%,#ff5a5a 25%,#3a0d22 34%,transparent 60%)}
 .salida{display:flex;flex-direction:column;align-items:center;gap:4px;width:100vw}
 #horizonte{width:100%;height:clamp(300px,80vw,540px)}
 .salida[data-pos=abajo]{flex-direction:column-reverse}
@@ -198,3 +197,16 @@ footer{text-align:center;padding:24px 20px 36px;font-size:1rem}
 ::view-transition{pointer-events:none}
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none;mix-blend-mode:normal}
 ::view-transition-group(raya){right:auto;width:120px;transform:translateX(-200px)}
+
+/* mientras algo carga: una órbita, nunca un relleno a medias */
+.carga{position:relative}
+html:not(.sinluz) #portada:not(.vivo) #mundo,html:not(.sinluz) #contacto:not(.vivo) #horizonte{position:relative}
+html:not(.sinluz) #portada:not(.vivo) #mundo::after,html:not(.sinluz) #contacto:not(.vivo) #horizonte::after,.carga::after{content:'';position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:radial-gradient(circle 4px at 50% 4px,#ffd5c9 98%,transparent),radial-gradient(closest-side,transparent calc(100% - 6px),#ffffff26 calc(100% - 5px),#ffffff26 calc(100% - 3px),transparent calc(100% - 2px));animation:orbita 1.1s linear infinite}
+@keyframes orbita{to{rotate:360deg}}
+#planeta,#hoyo{transition:opacity .7s}
+#portada:not(.vivo)>#planeta,#contacto:not(.vivo)>#hoyo{opacity:0}
+.eclipses li>.carga::before,img.sin{opacity:0}
+.eclipses li>.carga::after{top:34%}
+.paradas li:has(img.sin),#notas a:has(img.sin){position:relative}
+.sinluz #horizonte{background:url(img/agujero-fijo.webp) center/contain no-repeat;mix-blend-mode:lighten}
+@media(prefers-reduced-motion:reduce){.carga::after,#mundo::after,#horizonte::after{animation:none!important}}
