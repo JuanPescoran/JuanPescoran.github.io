@@ -70,7 +70,7 @@ const PEDIDOS = {
   plazos: ['Plazos', 'Una fecha que cumpliste, y cómo calculaste cuánto iba a tomar.', 'Calcula cuánto te tomará tu próxima tarea, anótalo y compara al final.'],
   terraform: ['Terraform', 'Un ambiente que puedes borrar y volver a levantar con código.', 'Escribe en Terraform algo que hoy creas haciendo clics.'],
   monitoreo: ['Monitoreo', 'Una alerta tuya que avisó antes que el cliente.', 'Elige el servicio que más se cae y ponle una sola alarma que sirva.'],
-  incidentes: ['Incidentes', 'Un reporte de una caída que cuenta qué pasó y qué cambiaron, sin culpar a nadie.', 'Escribe el de la última caída que viviste. Una página.'],
+  incidentes: ['Incidentes', 'Un reporte de una caída que cuenta qué pasó y qué cambiaron, sin culpar a nadie.', 'Escribe el de una caída que te tocó. Si no te tocó ninguna, usa una que se hizo pública.'],
   redes: ['Redes', 'Un «no conecta» que resolviste, y puedes dibujar por dónde pasaba el tráfico.', 'Dibuja el camino de una petición desde tu laptop hasta tu servidor.'],
   autom: ['Automatizar pruebas', 'Una prueba que corre sola todos los días y ya encontró algo.', 'Automatiza el flujo que más veces pruebas a mano.'],
   casos: ['Casos de prueba', 'Una lista de casos con la que otra persona encontró un error.', 'Escribe diez casos raros para lo último que probaste.'],
