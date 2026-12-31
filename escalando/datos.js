@@ -142,3 +142,15 @@ for (const [k, p] of Object.entries(PUESTOS)) {
   if (PROPIO[k]) { p.propio = true; p.pide = Object.fromEntries(PROPIO[k].map(x => [x, 0])); }
   else if (a.n >= 3) p.pide = Object.fromEntries(Object.entries(a.pide).filter(([x]) => PEDIDOS[x] && !(x === 'seguridad' && p.ruta === 'seguridad')).slice(0, 7));
 }
+
+// lo que más frena, con el color de su posit
+const FRENOS = {
+  nose: ['No sé qué me falta', 'tronco'],
+  tiempo: ['No me da el tiempo', 'gente'],
+  chamba: ['En mi trabajo no me dan nada más grande', 'infra'],
+  mostrar: ['Sé hacerlo, pero no tengo cómo demostrarlo', 'datos'],
+  llaman: ['Postulo y no me llaman', 'arquitectura'],
+  entrevista: ['Me llaman y no paso la entrevista', 'seguridad'],
+  ingles: ['El inglés', 'calidad'],
+  solo: ['No tengo a quién preguntarle', 'proyectos'],
+};

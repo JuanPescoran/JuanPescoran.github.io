@@ -17,7 +17,7 @@
 <meta property="og:title" content="¿Y ahora por dónde subes?">
 <meta property="og:description" content="Toca tu puesto y mira a dónde puedes llegar.">
 <link rel="icon" type="image/webp" href="img/n-tronco-0.webp">
-<link rel="stylesheet" href="estilo.css?v=c334f8f">
+<link rel="stylesheet" href="estilo.css?v=8d9aecb">
 </head>
 <body>
 <main id="subida">
@@ -28,7 +28,6 @@
       <h1 id="mt"></h1>
       <p id="ms" aria-live="polite"></p>
       <div class="fila" id="mb" hidden><button class="cinta negra" id="nose">No sé todavía</button><button class="cinta" id="otro">Cambiar puesto</button></div>
-      <p class="chico" id="mc">Guardamos lo que respondas, sin tu nombre.</p>
     </div>
   </section>
 
@@ -48,13 +47,19 @@
     <div class="fila"><button class="cinta negra grande" id="pok">Seguir</button><button class="cinta grande" id="pno">Nada, la verdad</button></div>
   </div></div></section>
 
+  <section class="tramo d" id="freno" inert><div class="rollo"><div class="dentro">
+    <button class="cinta volver" data-atras>Volver</button>
+    <h2>¿Qué es lo que más te frena?</h2>
+    <p class="intro">Toca la que más se parezca a lo tuyo.</p>
+    <div class="frenos" id="fr"></div>
+  </div></div></section>
+
   <section class="tramo c" id="pide" inert><div class="rollo"><div class="dentro">
     <button class="cinta volver" data-atras>Volver</button>
     <h2>¿Cuáles ya dominas?</h2>
     <p class="intro" id="qt"></p>
     <div class="notas" id="ql"></div>
     <button class="cinta negra grande" id="qok"></button>
-    <p class="chico">Avisos de <a href="https://www.getonbrd.com/jobs/programming" target="_blank" rel="noopener">Get on Board</a>, <span id="qf"></span>.</p>
   </div></div></section>
 
   <section class="tramo e" id="falta" inert><div class="rollo"><div class="dentro">
@@ -67,23 +72,38 @@
   <section class="tramo d" id="cierre" inert><div class="rollo"><div class="dentro centro">
     <button class="cinta volver" data-atras>Volver</button>
     <h2 id="ct">¿Te cambió el plan?</h2>
-    <div class="dos"><div class="par"><div class="hoja chica" style="--im:url(img/g-tronco.webp)"><b>Ibas a hacer</b><span id="c1"></span></div><div class="hoja chica" id="c2n"><b>Vas a hacer</b><span id="c2"></span></div></div>
-    <form id="fin" novalidate>
-      <div class="fila" role="radiogroup" aria-labelledby="ct"><button type="button" class="cinta grande" role="radio" aria-checked="false" data-cambio="si">Sí, me cambió</button><button type="button" class="cinta grande" role="radio" aria-checked="false" data-cambio="no">No, sigo igual</button></div>
-      <label for="contacto">¿Te escribo en una semana para ver si lo hiciste?</label>
-      <input id="contacto" maxlength="80" autocomplete="off" placeholder="WhatsApp o correo">
-      <p class="chico">Es opcional y solo se usa para eso. Lo guarda Juan Pescoran.</p>
-      <button class="cinta negra grande" id="pega" disabled>Pegar mi posit</button>
-      <p id="aviso" role="alert"></p>
-    </form>
-    <div id="listo" hidden><p class="intro" id="lt"></p><div class="fila"><button class="cinta negra" id="copia">Copiar mi ruta</button><a class="cinta" id="avisos" target="_blank" rel="noopener">Ver avisos abiertos</a><button class="cinta" id="nuevo">Empezar de nuevo</button></div></div>
+    <div class="dos">
+      <div class="par"><div class="hoja chica" id="c1n" style="--im:url(img/g-tronco.webp)"><b>Ibas a hacer</b><span id="c1"></span></div><div class="hoja chica" id="c2n"><b>Vas a hacer</b><span id="c2"></span></div></div>
+      <form id="fin" novalidate>
+        <div class="fila" role="radiogroup" aria-labelledby="ct" data-campo="cambio"><button type="button" class="cinta grande" role="radio" data-v="si">Sí, me cambió</button><button type="button" class="cinta grande" role="radio" data-v="no">No, sigo igual</button></div>
+        <h3 id="q-ia">¿Ya le preguntaste esto a una IA?</h3>
+        <div class="fila" role="radiogroup" aria-labelledby="q-ia" data-campo="ia"><button type="button" class="cinta" role="radio" data-v="esto">Sí, y esto me sirvió más</button><button type="button" class="cinta" role="radio" data-v="igual">Sí, me dijo lo mismo</button><button type="button" class="cinta" role="radio" data-v="ia">Sí, y la IA me sirvió más</button><button type="button" class="cinta" role="radio" data-v="no">No le pregunté</button></div>
+        <h3><label for="contacto">¿Te escribo en una semana para ver si lo hiciste?</label></h3>
+        <input id="contacto" maxlength="80" autocomplete="off" placeholder="WhatsApp o correo, si quieres">
+        <button class="cinta negra grande" id="pega" disabled>Pegar mi posit</button>
+        <p id="aviso" role="alert"></p>
+      </form>
+      <div id="mas" hidden>
+        <h3 class="gran">Cuéntame un poco más</h3>
+        <h3 id="q-tiempo">¿Cuánto llevas en tu puesto?</h3>
+        <div class="fila" role="radiogroup" aria-labelledby="q-tiempo" data-campo="tiempo"><button type="button" class="cinta" role="radio" data-v="-6m">Menos de 6 meses</button><button type="button" class="cinta" role="radio" data-v="6-12m">De 6 meses a 1 año</button><button type="button" class="cinta" role="radio" data-v="1-2a">1 o 2 años</button><button type="button" class="cinta" role="radio" data-v="+2a">Más de 2 años</button></div>
+        <h3 id="q-jefe">¿En tu trabajo te dijeron qué te falta para subir?</h3>
+        <div class="fila" role="radiogroup" aria-labelledby="q-jefe" data-campo="jefe"><button type="button" class="cinta" role="radio" data-v="escrito">Sí, por escrito</button><button type="button" class="cinta" role="radio" data-v="hablado">Sí, conversando</button><button type="button" class="cinta" role="radio" data-v="no">No</button><button type="button" class="cinta" role="radio" data-v="sin">Ahora no trabajo</button></div>
+        <h3 id="q-revisa">¿Le revisarías algo a quien va un paso atrás de ti?</h3>
+        <div class="fila" role="radiogroup" aria-labelledby="q-revisa" data-campo="revisa"><button type="button" class="cinta" role="radio" data-v="si">Sí, claro</button><button type="button" class="cinta" role="radio" data-v="pago">Si me pagan</button><button type="button" class="cinta" role="radio" data-v="no">No</button></div>
+        <h3><label for="intento">¿Qué fue lo último que hiciste para subir, y qué pasó?</label></h3>
+        <textarea id="intento" maxlength="400" rows="3"></textarea>
+        <h3><label for="opinion">¿Qué te faltó aquí, o qué no te creíste?</label></h3>
+        <textarea id="opinion" maxlength="400" rows="3"></textarea>
+        <p id="masok" role="status"></p>
+      </div>
+      <div id="listo" hidden><p class="intro" id="lt"></p><div class="fila"><button class="cinta negra" id="copia">Copiar mi ruta</button><a class="cinta" id="avisos" target="_blank" rel="noopener">Ver avisos abiertos</a><button class="cinta" id="nuevo">Empezar de nuevo</button></div></div>
     </div>
-    <p class="chico fuente" id="fu"></p>
   </div></div></section>
 </main>
 <script src="avisos.js"></script>
-<script src="datos.js?v=c334f8f"></script>
-<script src="recoge.js?v=c334f8f"></script>
-<script src="app.js?v=c334f8f"></script>
+<script src="datos.js?v=8d9aecb"></script>
+<script src="recoge.js?v=8d9aecb"></script>
+<script src="app.js?v=8d9aecb"></script>
 </body>
 </html>

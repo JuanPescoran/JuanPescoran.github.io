@@ -1,18 +1,19 @@
 /** @OnlyCurrentDoc  Solo puede tocar esta hoja, ninguna otra. */
 // Va en una hoja de Google: Extensiones > Apps Script. Se publica como aplicación web, "Ejecutar como: yo", "Acceso: cualquier persona".
 // Cada persona es una fila. Si vuelve a mandar, se actualiza la suya.
-const CAMPOS = ['id', 'empezo', 'ultimo', 'paso', 'estoy', 'voy', 'dudaba', 'antes', 'domina', 'falta', 'semana', 'cambio', 'contacto', 'pantalla'];
-const LARGO = { antes: 240, semana: 240, contacto: 80 };
+const CAMPOS = ['id', 'empezo', 'ultimo', 'paso', 'estoy', 'voy', 'dudaba', 'antes', 'domina', 'falta', 'semana', 'cambio', 'contacto', 'pantalla', 'freno', 'otro', 'ia', 'tiempo', 'jefe', 'revisa', 'intento', 'opinion'];
+const LARGO = { antes: 240, semana: 240, contacto: 80, otro: 160, intento: 400, opinion: 400 };
 
 function doPost(e) {
   const candado = LockService.getScriptLock();
   try {
     candado.waitLock(10000);
-    if (!e.postData || e.postData.contents.length > 4000) throw new Error('muy largo');
+    if (!e.postData || e.postData.contents.length > 6000) throw new Error('muy largo');
     const d = JSON.parse(e.postData.contents);
     if (!/^[0-9a-f-]{36}$/.test(d.id)) throw new Error('sin id');
     const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-    if (hoja.getLastRow() === 0) hoja.appendRow(CAMPOS);
+    // columnas nuevas: se agregan al final y las filas de antes no se mueven
+    if (hoja.getLastColumn() < CAMPOS.length) hoja.getRange(1, 1, 1, CAMPOS.length).setValues([CAMPOS]);
     if (hoja.getLastRow() > 5000) throw new Error('hoja llena');
     // una celda que empieza con =, +, - o @ se leería como fórmula: va con apóstrofo
     const fila = CAMPOS.map(c => { const v = String(d[c] ?? '').slice(0, LARGO[c] || 120); return /^[=+\-@]/.test(v) ? "'" + v : v; });
