@@ -16,7 +16,8 @@ h1,h2{font:850 clamp(27px,var(--ft,7.8vw),64px)/1 Anybody,sans-serif;letter-spac
 .tramo{position:absolute;left:0;right:0;height:100dvh;overflow:hidden;background:#bfb9ae center/cover no-repeat}
 .tramo[inert]{visibility:hidden;transition:visibility 0s 1.2s}
 .tramo::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(#6d6357,#3d352c);opacity:.7;pointer-events:none}
-.a{background-image:url(img/pared-cel-d.webp)}.b,.e{background-image:url(img/pared-cel-e.webp)}.c{background-image:url(img/pared-cel-c.webp)}.d{background-image:url(img/pared-cel-d.webp)}
+.tramo{--luz:linear-gradient(#f6f2ea80,#f6f2ea80)}
+.a{background-image:var(--luz),url(img/pared-cel-d.webp)}.b,.e{background-image:var(--luz),url(img/pared-cel-e.webp)}.c{background-image:var(--luz),url(img/pared-cel-c.webp)}.d{background-image:var(--luz),url(img/pared-cel-d.webp)}
 
 /* Posits: la imagen trae su doblez y su sombra, y sobresale de la caja */
 .posit{position:relative;width:var(--nw);height:var(--nh);rotate:var(--g);font:650 var(--fn)/1.08 Shantell,cursive;display:grid;place-content:center;text-align:center;transition:filter .35s,opacity .35s,scale .3s cubic-bezier(.2,1.5,.4,1)}
@@ -29,20 +30,22 @@ h1,h2{font:850 clamp(27px,var(--ft,7.8vw),64px)/1 Anybody,sans-serif;letter-spac
 .lienzo::-webkit-scrollbar{display:none}
 .mundo{position:relative;isolation:isolate}
 .mundo svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.mundo path{fill:none;stroke-width:9;stroke-linecap:butt;transition:opacity .35s}
-.mundo .som{stroke:#5b4f40;opacity:.28}
-.mundo path.lejos{opacity:.12}
+.mundo path{fill:none;stroke-width:6;opacity:.7;stroke-linecap:butt;transition:opacity .35s}
+.mundo .som{stroke:#5b4f40;opacity:.16}
+.mundo path.lejos{opacity:0}
 .mundo .posit{position:absolute;translate:-50% -50%}
-/* se apagan sin volverse transparentes: si no, la cinta se ve detrás de la palabra */
-.mundo .lejos.posit{filter:saturate(.16) contrast(.5) brightness(1.13)}.rotulo.lejos{filter:saturate(.12) brightness(1.08);opacity:.5}
+/* antes de elegir, lo fuerte es el tronco: por ahí empieza todo el mundo */
+.calma .posit:not(.base)::before{filter:saturate(.72);opacity:var(--papel)}.puede::before{opacity:var(--papel)}.calma .posit:not(.base) span,.puede span{opacity:calc(.66 + var(--papel)*.34)}.calma path{opacity:.55}.calma .som{opacity:.1}
+/* lo que no es su camino queda como papel calcado. Se puede porque detrás no pasa ninguna cinta */
+.mundo .lejos.posit::before{opacity:.42;filter:saturate(.45)}.mundo .lejos.posit span{opacity:.78}.rotulo.lejos{opacity:.82}
 /* por donde ya pasó: sigue siendo su camino, pero no se elige */
 .mundo .pasado{cursor:default;filter:saturate(.5) contrast(.8) brightness(1.06)}.mundo .pasado:active{scale:1}
 .mundo .pasado::after{content:"";position:absolute;right:2px;top:-6px;width:6px;height:12px;border:solid #1f1b17;border-width:0 2.5px 2.5px 0;border-radius:1px;rotate:40deg}
-.mundo .aqui{scale:1.14;z-index:4}
+.mundo .aqui{scale:1.1;z-index:4}
 .mundo .aqui span{text-decoration:underline 3px;text-underline-offset:3px}
-.mundo .sigue{animation:late 1.2s ease-in-out infinite alternate}
+.pocos .sigue{animation:late 1.2s ease-in-out infinite alternate}
 @keyframes late{to{scale:1.07}}
-.rotulo{position:absolute!important;translate:-50% -50%;font-size:13px!important;padding:1px 7px!important;pointer-events:none;z-index:3;transition:filter .35s,opacity .35s}
+.rotulo{position:absolute;translate:-50% -50%;font:750 14px/1.2 Archivo,sans-serif;color:#3a332a;white-space:nowrap;pointer-events:none;z-index:3;transition:opacity .35s}
 
 /* Cinta: botones y rótulos son la misma cinta de tela */
 .cinta{display:inline-block;background:linear-gradient(#fbf7ec,#ebe4d3);box-shadow:-2px 4px 6px #5b4f4077;padding:0 18px;min-height:46px;line-height:46px;white-space:nowrap;font-weight:700;font-size:16px;rotate:-.6deg;transition:rotate .15s,filter .15s,opacity .2s;clip-path:polygon(0 0,2% 25%,0 50%,2% 75%,0 100%,100% 100%,98% 75%,100% 50%,98% 25%,100% 0)}
@@ -54,7 +57,7 @@ span.cinta{min-height:0;line-height:1.35}
 .fila{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:14px}
 
 /* Texto */
-.pie{position:absolute;left:0;right:0;bottom:0;padding:0 18px max(14px,env(safe-area-inset-bottom))}
+.pie{padding:14px 18px 0}
 .pie p{margin-top:.5em;font-size:17px;text-wrap:pretty}
 .pie .marca{font:800 17px/1 Anybody,sans-serif;margin:0 0 .5em}
 .chico,.pie .chico{font-size:15px;color:#3f382f;margin-top:.5em}
@@ -114,14 +117,15 @@ input::placeholder{color:#5a5146}
 #pide .chico{margin-top:18px}
 
 @media (max-aspect-ratio:115/100){
-  .lienzo{inset:0 0 var(--pie,190px)}
+  .lienzo{inset:var(--pie,170px) 0 var(--mb,0px);-webkit-mask:linear-gradient(#0000,#000 20px calc(100% - 9px),#0000);mask:linear-gradient(#0000,#000 20px calc(100% - 9px),#0000)}
+  #mb{position:absolute;left:18px;right:18px;bottom:max(14px,env(safe-area-inset-bottom));margin:0}
 }
 @media (min-aspect-ratio:115/100){
-  .a{background-image:url(img/pared-pc-d.webp)}.b,.e{background-image:url(img/pared-pc-e.webp)}.c{background-image:url(img/pared-pc-c.webp)}.d{background-image:url(img/pared-pc-d.webp)}
+  .a{background-image:var(--luz),url(img/pared-pc-d.webp)}.b,.e{background-image:var(--luz),url(img/pared-pc-e.webp)}.c{background-image:var(--luz),url(img/pared-pc-c.webp)}.d{background-image:var(--luz),url(img/pared-pc-d.webp)}
   h1,h2{--ft:3.5vw}
   /* en pantallas bajas el texto va a un lado; en las normales, en las esquinas de abajo, que el muro deja libres */
   .lienzo{left:29vw}
-  .pie{right:auto;width:29vw;top:0;padding:0 1.5vw 0 3.4vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .pie{position:absolute;left:0;bottom:0;width:29vw;top:0;padding:0 1.5vw 0 3.4vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
   .pie h1{font-size:clamp(22px,(29vw - 5vw)/5.8,64px)}
   .pie p{font-size:clamp(16px,1.2vw,21px)}
   .pie .marca{position:absolute;top:5vh;font-size:clamp(20px,1.6vw,26px)}
@@ -145,15 +149,16 @@ input::placeholder{color:#5a5146}
 }
 @media (min-aspect-ratio:115/100) and (min-height:600px){
   .lienzo{left:0}
-  .pie{display:contents}.pie>*{position:absolute}
-  .pie .marca{left:3vw;top:3.4vh}
-  .pie h1{left:3vw;bottom:calc(2.2vh + 1.55em + 4px);font-size:clamp(28px,2.35vw,46px);margin:0}
-  .pie p#ms{left:3vw;bottom:2.2vh;width:38vw;height:2.8em;font-size:clamp(15px,1.12vw,20px);margin:0}
-  .pie .fila{right:3vw;bottom:3.4vh;margin:0}.pie p#mc{left:auto;right:3vw;bottom:3.4vh;margin:0}
+  /* la frase manda: arriba a la izquierda, con su respuesta y sus botones juntos */
+  .pie{display:block;left:3vw;top:3vh;bottom:auto;width:min(60vw,980px);padding:0;pointer-events:none}.pie button{pointer-events:auto}
+  .pie .marca{position:static;font-size:clamp(17px,1.25vw,22px);margin:0 0 1.5vh}
+  .pie h1{font-size:clamp(34px,min(3.7vw,7.4vh),64px);margin:0}
+  .pie p#ms{font-size:clamp(17px,1.3vw,21px);margin-top:.5em;max-width:42em}
 }
 @media (min-aspect-ratio:115/100) and (max-width:1269px) and (min-height:600px){
-  .lienzo{inset:0 0 var(--pie,190px)}
-  .pie{display:block;top:auto;right:0;width:auto;padding:0 3.4vw 18px}.pie>*,.pie .marca,.pie p#mc{position:static}.pie .marca{margin:0 0 .4em}.pie h1{font-size:32px}.pie p#ms{width:auto;height:auto;margin-top:.4em;font-size:17px}.pie .fila{margin-top:14px}
+  .lienzo{inset:var(--pie,190px) 0 var(--mb,0px)}
+  .pie{position:static;width:auto;padding:18px 3.4vw 0}.pie h1{font-size:40px}
+  #mb{position:absolute;left:3.4vw;right:3.4vw;bottom:18px;margin:0}
 }
 /* celular bajo: lo mismo */
 @media (max-aspect-ratio:115/100) and (max-height:720px){#plan .hoja{width:min(62vw,220px);margin:14px auto 20px 6vw}#plan h2{font-size:26px}#plan .intro{font-size:16px}}
@@ -165,3 +170,6 @@ input::placeholder{color:#5a5146}
 }
 @media (prefers-reduced-motion:reduce){#subida.anda,.posit,.tramo[inert],.notas svg,#c2n{transition-duration:.01s;transition-delay:0s}.sigue{animation:none!important}}
 @media (max-width:340px){.camino{gap:18px;--fn:12.5px}.frenos{--fn:14px}}
+/* celular bajo o echado: primero cabe la pregunta */
+@media (max-aspect-ratio:115/100) and (max-height:720px){.pie .marca{display:none}}
+@media (min-aspect-ratio:115/100) and (max-height:480px){.pie .marca{display:none}.pie h1{font-size:clamp(20px,7vh,34px)}.pie p{font-size:15px}.pie .fila{gap:7px;margin-top:10px}.pie .cinta{min-height:40px;line-height:40px;font-size:15px}}

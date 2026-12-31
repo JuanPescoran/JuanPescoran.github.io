@@ -59,31 +59,32 @@ const NS = 'http://www.w3.org/2000/svg';
 let azar = 7; const giro = () => ((azar = azar * 16807 % 2147483647) % 100 / 100 - .5) * 5;
 const GIRO = {}; let n = 0; for (const k in PUESTOS) GIRO[k] = [giro(), n++ % 3];
 
-// cintas que se curvan para no pasar por detrás de un posit que no es suyo: cuántas filas bajan
-const RODEA = { 'junior>ingia': -.8, 'junior>andatos': -.5, 'junior>anseg': -.28, 'junior>devops': -.05, 'junior>qa': -.05, 'junior>anfun': -.28, 'junior>ux': -.55, 'junior>freelance': -.8 };
-// sale por arriba y dobla: los dos posits están lado a lado y la cinta recta no se vería
-const DOBLA = { 'subger>gerente': [8.04, 7.02] };
 // ancho y alto del muro, en posits
-const COLS = 15.05, FILAS = 8.75;
+const COLS = 15.05, FILAS = 9.15;
 
 function pintaMapa(centra) {
   const caja = $('lienzo'), W = caja.clientWidth, H = caja.clientHeight;
   const cabe = (W - 20) / COLS, cw = cabe < 82 ? (innerWidth > 700 ? 98 : 104) : Math.min(150, cabe), rh = Math.max(63, Math.min(118, (H - 16) / FILAS));
-  const nw = Math.min(cw * .92, 132), nh = Math.min(rh * .84, nw * .78), mw = Math.max(W, cw * COLS + 20), mh = Math.max(H, rh * FILAS + 16);
+  const nw = Math.min(Math.max(cw * .84, 86), cw * .92, 122), nh = Math.min(rh * .74, nw * .72), mw = Math.max(W, cw * COLS + 20), mh = Math.max(H, rh * FILAS + 16);
   const x0 = (mw - cw * 14) / 2, X = c => x0 + c * cw, Y = f => mh - 12 - nh / 2 - f * rh;
   const m = $('mundo'), svg = $('cintas');
   m.style.cssText = `width:${mw}px;height:${mh}px;--nw:${nw}px;--nh:${nh}px;--fn:${Math.max(13, Math.min(18, nw * .158))}px`;
   svg.setAttribute('viewBox', `0 0 ${mw} ${mh}`); svg.textContent = '';
-  m.querySelectorAll('.posit,.rotulo').forEach(x => x.remove());
+  m.querySelectorAll('.posit,.rotulo').forEach(x => x.remove()); m.classList.toggle('calma', !e.estoy); m.classList.toggle('pocos', !!e.estoy && PUESTOS[e.estoy].sigue.length < 4);
+  // a cuántos pasos queda cada puesto: lo que sigue va fuerte y lo lejano se aclara
+  const pasosA = new Map(e.estoy ? [[e.estoy, 0]] : []); for (const [k, n] of pasosA) for (const s of PUESTOS[k].sigue) if (!pasosA.has(s)) pasosA.set(s, n + 1);
   const llega = e.estoy ? alcanza(e.estoy) : null, vivo = k => !llega || k === e.estoy || llega.has(k) || pasado(k);
 
   for (const [k, p] of Object.entries(PUESTOS)) for (const s of p.sigue) {
     const q = PUESTOS[s], a = [X(p.en[0]), Y(p.en[1])], b = [X(q.en[0]), Y(q.en[1])], on = vivo(k) && vivo(s);
-    const rodea = RODEA[k + '>' + s], dobla = DOBLA[k + '>' + s], cx = dobla ? X(dobla[0]) : (a[0] + b[0]) / 2, cy = dobla ? Y(dobla[1]) : (a[1] + b[1]) / 2 - (rodea || 0) * rh;
+    // de junior salen nueve rutas: comparten un solo riel y cada una sube por su lado
+    const riel = k === 'junior' && Math.abs(a[0] - b[0]) > cw / 2, g = 16;
+    // la cinta va de borde a borde: nunca pasa por detrás de un nombre, así el papel puede aclararse
+    const ex = b[0] - a[0], ey = b[1] - a[1], t = Math.min(nw / 2 / (Math.abs(ex) || 1e-6), nh / 2 / (Math.abs(ey) || 1e-6));
     for (const [clase, dx] of [['som', -2.5], ['', 0]]) {
       const l = document.createElementNS(NS, 'path'), y = dx ? 3.5 : 0;
-      l.setAttribute('d', `M${a[0] + dx} ${a[1] + y}Q${cx + dx} ${cy + y} ${b[0] + dx} ${b[1] + y}`);
-      l.setAttribute('class', `${clase} ${on ? '' : 'lejos'}`); if (!clase) l.style.stroke = RUTAS[q.ruta].tinta;
+      l.setAttribute('d', riel ? `M${a[0] + dx + (a[0] > b[0] ? -nw : nw) / 2} ${a[1] + y}H${b[0] + dx + (a[0] > b[0] ? g : -g)}Q${b[0] + dx} ${a[1] + y} ${b[0] + dx} ${a[1] + y - g}V${b[1] + nh / 2 + y}` : `M${a[0] + ex * t + dx} ${a[1] + ey * t + y}L${b[0] - ex * t + dx} ${b[1] - ey * t + y}`);
+      l.setAttribute('class', `${clase} ${on ? '' : 'lejos'}`); if (!clase) l.style.stroke = riel ? '#8d8577' : RUTAS[q.ruta].tinta;
       svg.append(l);
     }
   }
@@ -94,10 +95,13 @@ function pintaMapa(centra) {
     if (k === e.estoy) { b.classList.add('aqui'); b.setAttribute('aria-current', 'true'); }
     else if (pasado(k)) { b.classList.add('pasado'); b.setAttribute('aria-disabled', 'true'); b.title = 'Ya pasaste por aquí'; }
     else if (llega) b.classList.add(PUESTOS[e.estoy].sigue.includes(k) ? 'sigue' : llega.has(k) ? 'puede' : 'lejos');
+    if (!e.estoy && p.ruta === 'tronco') b.classList.add('base');
+    const lejania = e.estoy ? (pasosA.get(k) || 1) - 1 : p.en[1] - 1.6;
+    b.style.setProperty('--papel', Math.max(.36, .98 - .17 * lejania).toFixed(2));
     m.append(b);
   }
   for (const [r, k] of [['tecnica', 'distinguido'], ['arquitectura', 'arqemp'], ['gente', 'cto'], ['infra', 'gerinfra'], ['seguridad', 'ciso'], ['datos', 'cdo'], ['ia', 'caio'], ['calidad', 'jefeqa'], ['proyectos', 'dirpmo'], ['producto', 'cpo'], ['diseno', 'liderux'], ['cuenta', 'fundador']]) {
-    const t = crea('span', 'cinta negra rotulo', RUTAS[r].nombre), p = PUESTOS[k];
+    const t = crea('span', 'rotulo', RUTAS[r].nombre), p = PUESTOS[k];
     t.style.left = X(p.en[0]) + 'px'; t.style.top = Y(p.en[1]) - nh / 2 * (k === e.estoy ? 1.14 : 1) - 10 + 'px'; if (!vivo(k)) t.classList.add('lejos'); m.append(t);
   }
   const p = PUESTOS[e.estoy];
@@ -110,7 +114,7 @@ function pintaMapa(centra) {
   const otras = e.tambien.length + !!e.hace.trim();
   $('mashago').textContent = !otras ? 'Hago más cosas' : otras > 1 ? `Hago ${NUM[otras]} cosas más` : 'Hago una cosa más';
   $('mb').hidden = !p; $('nose').hidden = !p?.sigue.length;
-  if (debajo.matches) { const h = document.querySelector('#mapa .pie').offsetHeight + 10; if (Math.abs((pintaMapa.pie || 0) - h) > 1) { pintaMapa.pie = h; $('mapa').style.setProperty('--pie', h + 'px'); return pintaMapa(centra); } }
+  if (debajo.matches) { const h = document.querySelector('#mapa .pie').offsetHeight + 4, b = p ? $('mb').offsetHeight + 26 : 0; if (pintaMapa.mide !== h + '-' + b) { pintaMapa.mide = h + '-' + b; $('mapa').style.setProperty('--pie', h + 'px'); $('mapa').style.setProperty('--mb', b + 'px'); return pintaMapa(centra); } }
   if (centra) { const c = PUESTOS[e.estoy || 'junior'].en; caja.scrollTo({ left: X(c[0]) - W / 2, top: Y(c[1]) - H * .62, behavior: centra === 'suave' && !quieto.matches ? 'smooth' : 'instant' }); }
 }
 // con el ratón el muro también se arrastra. Si se movió, el clic no cuenta
