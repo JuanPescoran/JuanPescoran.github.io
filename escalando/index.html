@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escalando: ¿y ahora por dónde subes?</title>
+<meta name="description" content="28 puestos de software en un muro. Toca el tuyo, mira a dónde puedes llegar y sal con una cosa para hacer esta semana.">
+<meta name="claude:search" content="Un muro de posits con las líneas de carrera de software: desarrollo, arquitectura, gente, infraestructura, seguridad, datos, calidad, proyectos y producto. Se toca el puesto donde uno está y a dónde quiere llegar, se escribe el plan en un posit y la página dice qué falta y qué hacer esta semana.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://juanpescoran.github.io/escalando/">
+<meta property="og:site_name" content="Escalando">
+<meta property="og:locale" content="es_PE">
+<meta property="og:image" content="https://juanpescoran.github.io/escalando/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="¿Y ahora por dónde subes?">
+<meta property="og:description" content="Toca tu puesto y mira a dónde puedes llegar.">
+<link rel="icon" type="image/webp" href="img/n-tronco-0.webp">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="subida">
+  <section class="tramo a" id="mapa">
+    <div class="lienzo" id="lienzo"><div class="mundo" id="mundo"><svg id="cintas" aria-hidden="true"></svg></div></div>
+    <div class="pie">
+      <p class="marca">Escalando</p>
+      <h1 id="mt"></h1>
+      <p id="ms" aria-live="polite"></p>
+      <div class="fila" id="mb" hidden><button class="cinta negra" id="nose">No sé todavía</button><button class="cinta" id="otro">Cambiar puesto</button></div>
+      <p class="chico" id="mc">Guardamos lo que respondas, sin tu nombre.</p>
+    </div>
+  </section>
+
+  <section class="tramo d" id="duda" inert><div class="rollo"><div class="dentro">
+    <button class="cinta volver" data-atras>Volver</button>
+    <h2 id="dh">¿Cuál te llama más?</h2>
+    <p class="intro" id="dt"></p>
+    <div class="tarjetas" id="dl"></div>
+  </div></div></section>
+
+  <section class="tramo b" id="plan" inert><div class="rollo"><div class="dentro centro">
+    <button class="cinta volver" data-atras>Volver</button>
+    <h2 id="pt"></h2>
+    <label class="hoja" style="--im:url(img/g-tronco.webp)"><span class="oculto">Tu plan de esta semana</span><textarea id="antes" maxlength="240" rows="5" placeholder="Escribe aquí"></textarea></label>
+    <div class="camino" id="pc" role="img"></div>
+    <div class="fila"><button class="cinta negra grande" id="pok">Seguir</button><button class="cinta grande" id="pno">Nada, la verdad</button></div>
+  </div></div></section>
+
+  <section class="tramo c" id="pide" inert><div class="rollo"><div class="dentro">
+    <button class="cinta volver" data-atras>Volver</button>
+    <h2>¿Cuáles ya dominas?</h2>
+    <p class="intro" id="qt"></p>
+    <div class="notas" id="ql"></div>
+    <button class="cinta negra grande" id="qok"></button>
+    <p class="chico">Avisos de <a href="https://www.getonbrd.com/jobs/programming" target="_blank" rel="noopener">Get on Board</a>, <span id="qf"></span>.</p>
+  </div></div></section>
+
+  <section class="tramo e" id="falta" inert><div class="rollo"><div class="dentro">
+    <button class="cinta volver" data-atras>Volver</button>
+    <h2 id="ft"></h2>
+    <p class="intro" id="fp"></p>
+    <div class="tarjetas" id="fl"></div>
+  </div></div></section>
+
+  <section class="tramo d" id="cierre" inert><div class="rollo"><div class="dentro centro">
+    <button class="cinta volver" data-atras>Volver</button>
+    <h2 id="ct">¿Te cambió el plan?</h2>
+    <div class="dos"><div class="par"><div class="hoja chica" style="--im:url(img/g-tronco.webp)"><b>Ibas a hacer</b><span id="c1"></span></div><div class="hoja chica" id="c2n"><b>Vas a hacer</b><span id="c2"></span></div></div>
+    <form id="fin" novalidate>
+      <div class="fila" role="radiogroup" aria-labelledby="ct"><button type="button" class="cinta grande" role="radio" aria-checked="false" data-cambio="si">Sí, me cambió</button><button type="button" class="cinta grande" role="radio" aria-checked="false" data-cambio="no">No, sigo igual</button></div>
+      <label for="contacto">¿Te escribo en una semana para ver si lo hiciste?</label>
+      <input id="contacto" maxlength="80" autocomplete="off" placeholder="WhatsApp o correo">
+      <p class="chico">Es opcional y solo se usa para eso. Lo guarda Juan Pescoran.</p>
+      <button class="cinta negra grande" id="pega" disabled>Pegar mi posit</button>
+      <p id="aviso" role="alert"></p>
+    </form>
+    <div id="listo" hidden><p class="intro" id="lt"></p><div class="fila"><button class="cinta negra" id="copia">Copiar mi ruta</button><a class="cinta" id="avisos" target="_blank" rel="noopener">Ver avisos abiertos</a><button class="cinta" id="nuevo">Empezar de nuevo</button></div></div>
+    </div>
+    <p class="chico fuente" id="fu"></p>
+  </div></div></section>
+</main>
+<script src="avisos.js"></script>
+<script src="datos.js"></script>
+<script src="recoge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
