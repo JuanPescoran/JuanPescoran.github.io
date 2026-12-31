@@ -3,7 +3,7 @@ let N=[],V={kev:[],nuevo:[]};
 const nvd=c=>"https://nvd.nist.gov/vuln/detail/"+c;
 const SAY=[["Guillermo Rauch","CEO, Vercel","Each grain of sand is a merged PR.","https://x.com/rauchg/status/2138451554386813098","Cada grano de arena es un PR aceptado."],["Peter Yang","","I think most people prefer an AI with good enough intelligence and an amazing personality.","https://x.com/petergyang/status/2138443332359700723","La mayoría prefiere una IA lo bastante inteligente y con gran personalidad."]];
 // Comentarios de lectores: giscus, sobre las discusiones del repositorio. Sin categoría no se muestran.
-const GC={repo:"JuanPescoran/JuanPescoran.github.io",id:"R_kgDOWoGGwA",cat:"Announcements",catId:""};
+const GC={repo:"JuanPescoran/JuanPescoran.github.io",id:"R_kgDOWoGGwA",cat:"Announcements",catId:"DIC_kwDOWoGGwM4DO4Kr"};
 
 const ALL=["seguridad","ia","herramientas","nube","oficio","eventos"];let DIRS=ALL;
 const DN={es:{seguridad:"Seguridad",ia:"IA",herramientas:"Herramientas",nube:"Nube",oficio:"Oficio",eventos:"Eventos"},en:{seguridad:"Security",ia:"AI",herramientas:"Tools",nube:"Cloud",oficio:"Craft",eventos:"Events"}};
