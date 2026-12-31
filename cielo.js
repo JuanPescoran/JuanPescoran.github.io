@@ -119,7 +119,7 @@ function tierra(cv, sitio, estado) {
   }, { tope: 2 });
   const listo = () => cv.parentElement.classList.add('vivo');
   Promise.all([m.imagen('img/tierra-dia.webp', true), ...['tierra-nubes', 'tierra-luces', 'tierra-mar', 'crateres'].map(n => m.imagen(`img/${n}.webp`))])
-    .then(([uDia, uNube, uLuz, uMar, uLuna]) => { T = { uDia, uNube, uLuz, uMar, uLuna }; listo(); l.pinta(); }).catch(() => {});
+    .then(([uDia, uNube, uLuz, uMar, uLuna]) => { T = { uDia, uNube, uLuz, uMar, uLuna }; listo(); l.pinta(); }).catch(() => document.documentElement.classList.add('sinluz'));
   return l;
 }
 /* de cómo lo ves a cómo gira: giro sobre su eje, eje hacia ti, eje de lado */
@@ -233,6 +233,9 @@ function agujero(cv, sitio, estado) {
       motor = lienzo(cv, p => { estado.paso(p); const h = hueco(cv, sitio), R = Math.min(h.w * .34, h.h * .50); gl.viewport(0, 0, cv.width, cv.height); dibuja({ uA: A, uB: B, uN: N, uTam: [p.ancho, p.alto], uC: [h.x, h.y], uR: R, uT: p.t + 20, uBlanco: estado.blanco, uDpr: p.dpr }); });
     });
   };
-  const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ojo.disconnect(); arranca(); } }, { rootMargin: '1200px' }); ojo.observe(cv);
+  let pedido = false;
+  const ya = () => { if (pedido) return; pedido = true; ojo.disconnect(); arranca(); };
+  const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) ya(); }, { rootMargin: '1200px' }); ojo.observe(cv);
+  addEventListener('load', () => setTimeout(ya, 1200), { once: true });
   return { pinta() { motor?.pinta(); } };
 }

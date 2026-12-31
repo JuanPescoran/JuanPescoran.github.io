@@ -206,3 +206,14 @@ if (!QUIETO.matches) {
   for (const o of piezas) { o.x = meta(o); pon(o); }
   addEventListener('scroll', despierta, { passive: true }); addEventListener('resize', despierta);
 }
+
+/* ---------- galaxias e imágenes: con órbita hasta que llegan ---------- */
+$$('.eclipses li').forEach(li => {
+  const el = li.firstElementChild, url = /url\("?([^")]+)"?\)/.exec(getComputedStyle(el, '::before').backgroundImage)?.[1];
+  if (!url) return;
+  const i = new Image(); el.classList.add('carga'); i.onload = i.onerror = () => el.classList.remove('carga'); i.src = url;
+});
+$$('.paradas img, #notas img').forEach(i => {
+  if (i.complete && i.naturalWidth) return;
+  i.classList.add('sin'); const listo = () => i.classList.remove('sin'); i.addEventListener('load', listo, { once: true }); i.addEventListener('error', listo, { once: true });
+});
