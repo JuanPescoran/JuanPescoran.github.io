@@ -237,6 +237,8 @@ for (const c of ['intento', 'opinion']) { $(c).oninput = () => { e[c] = $(c).val
 $('contacto').value = e.contacto; $('contacto').oninput = () => { e.contacto = $('contacto').value.trim(); guarda(); };
 $('fin').onsubmit = async ev => {
   ev.preventDefault(); if (!e.cambio || !e.ia) return;
+  // «sí» no sirve para escribirle: hace falta un número o un correo
+  if (e.contacto && !/@|(\d\D?){6}/.test(e.contacto)) { $('aviso').textContent = 'Ahí va tu número o tu correo. Si prefieres no dejarlo, bórralo y sigue.'; $('contacto').focus(); return; }
   $('pega').disabled = true; $('pega').textContent = 'Pegando…';
   const ok = await manda('final');
   if (ok) { e.enviado = true; guarda(); cierra(); }
