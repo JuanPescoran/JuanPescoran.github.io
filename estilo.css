@@ -1,7 +1,7 @@
 @font-face{font-family:Titulo;src:url(letras/titulo.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:Cuerpo;src:url(letras/cuerpo.woff2) format('woff2');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:#03030a;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:12px}
+html{background:#03030a;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top) + 68px)}
 body{color:#eef0fa;font:400 1.0625rem/1.55 Cuerpo,system-ui,sans-serif;overflow-x:clip}
 a{color:#cfdcff;text-underline-offset:4px}
 ul,ol{list-style:none}
@@ -212,8 +212,10 @@ html:not(.sinluz) #portada:not(.vivo) #mundo::after,html:not(.sinluz) #contacto:
 
 /* el idioma se puede cambiar desde cualquier altura */
 .barra{padding-right:calc(clamp(20px,4vw,56px) + 112px)}
-.barra .lenguas{position:fixed;top:max(10px,env(safe-area-inset-top));right:clamp(12px,4vw,56px);margin:0;padding:0 6px;border-radius:99px;transition:background-color .25s,box-shadow .25s}
-.bajado .barra .lenguas{background:#0e0e22e6;box-shadow:inset 0 1px 0 #ffffff1f,0 8px 24px #000a}
+.barra .lenguas{position:fixed;top:max(10px,env(safe-area-inset-top));right:clamp(12px,4vw,56px);margin:0;padding:0 6px}
+/* al bajar tienen su propia franja: el texto pasa por detrás y nunca queda debajo de los botones */
+.bajado .barra{z-index:5}
+.bajado .barra .lenguas::before{content:'';position:fixed;left:0;right:0;top:0;height:calc(max(10px,env(safe-area-inset-top)) + 50px);z-index:-1;background:#03030a;border-bottom:1px solid #ffffff14}
 /* la bitácora va en la misma columna que las notas */
 .hoja{max-width:1080px;margin-inline:auto;padding-inline:20px}
 @media(min-width:900px){#bitacora .fondo{-webkit-mask:linear-gradient(90deg,#0005 46%,#000 68%);mask:linear-gradient(90deg,#0005 46%,#000 68%)}}

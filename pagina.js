@@ -242,5 +242,5 @@ $$('.paradas img, #notas img').forEach(i => {
   i.classList.add('sin'); const listo = () => i.classList.remove('sin'); i.addEventListener('load', listo, { once: true }); i.addEventListener('error', listo, { once: true });
 });
 
-const marcaBajada = () => document.documentElement.classList.toggle('bajado', scrollY > 40);
+const marcaBajada = () => document.documentElement.classList.toggle('bajado', scrollY > 1);
 addEventListener('scroll', marcaBajada, { passive: true }); marcaBajada();
