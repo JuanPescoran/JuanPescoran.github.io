@@ -6,11 +6,11 @@ const ancho = matchMedia('(min-aspect-ratio:115/100)');
 const debajo = matchMedia('(max-aspect-ratio:115/100), (max-width:1269px) and (min-height:600px)');
 const quieto = matchMedia('(prefers-reduced-motion:reduce)');
 
-const NUEVO = () => ({ id: crypto.randomUUID(), empezo: new Date().toISOString(), estoy: '', voy: '', dudaba: false, antes: null, tengo: [], semana: '', propia: '', cual: '', freno: '', otro: '', cambio: '', ia: '', contacto: '', enviado: false, tiempo: '', jefe: '', revisa: '', intento: '', opinion: '' });
+const NUEVO = () => ({ id: crypto.randomUUID(), empezo: new Date().toISOString(), estoy: '', voy: '', dudaba: false, tambien: [], hace: '', antes: null, tengo: [], quito: [], semana: '', propia: '', cual: '', freno: '', otro: '', cambio: '', ia: '', contacto: '', enviado: false, tiempo: '', jefe: '', revisa: '', intento: '', opinion: '' });
 let e = NUEVO();
 try { const g = JSON.parse(localStorage.getItem('escalando')); if (g?.id) e = { ...e, ...g, estoy: PUESTOS[g.estoy] ? g.estoy : '', voy: PUESTOS[g.voy] ? g.voy : '' }; } catch {}
 const guarda = () => { try { localStorage.setItem('escalando', JSON.stringify(e)); } catch {} };
-const manda = paso => recoge({ id: e.id, empezo: e.empezo, ultimo: new Date().toISOString(), paso, estoy: e.estoy, voy: e.voy, dudaba: e.dudaba ? 'si' : 'no', antes: e.antes ?? '', domina: e.tengo.filter(k => k in lista()).join(' '), falta: faltan().map(f => f[0]).join(' '), semana: e.semana, cambio: e.cambio, contacto: e.contacto, pantalla: innerWidth + 'x' + innerHeight, freno: e.freno, otro: e.freno === 'otro' ? e.otro : '', ia: e.ia, tiempo: e.tiempo, jefe: e.jefe, revisa: e.revisa, intento: e.intento, opinion: e.opinion });
+const manda = paso => recoge({ id: e.id, empezo: e.empezo, ultimo: new Date().toISOString(), paso, estoy: e.estoy, voy: e.voy, dudaba: e.dudaba ? 'si' : 'no', antes: e.antes ?? '', domina: Object.keys(lista()).filter(tiene).join(' '), falta: faltan().map(f => f[0]).join(' '), semana: e.semana, cambio: e.cambio, contacto: e.contacto, pantalla: innerWidth + 'x' + innerHeight, freno: e.freno, otro: e.freno === 'otro' ? e.otro : '', ia: e.ia, tiempo: e.tiempo, jefe: e.jefe, revisa: e.revisa, intento: e.intento, opinion: e.opinion, tambien: e.tambien.join(' '), hace: e.hace.trim() });
 
 // ---- palabras
 const min = t => t.replace(/^(?!(?:SRE|QA|DevOps|Product)\b)./, c => c.toLowerCase());
@@ -39,7 +39,8 @@ const altura = k => Math.round(PUESTOS[k].en[1]);
 const desvio = (de, a) => (camino('junior', a) || []).filter(k => k !== de && altura(k) >= altura(de) && !pasado(k));
 function especialidad(de, a) {
   const x = PUESTOS[de].ruta, y = PUESTOS[a].ruta, antes = desvio(de, a), fx = FAMILIA[x] || x, fy = FAMILIA[y] || y;
-  return (fx === fy
+  return (e.tambien.includes(area(a)) ? `No empiezas de cero: ya haces algo de ${AREAS[area(a)][1]}. Ahora sería lo principal.`
+    : fx === fy
     ? 'Queda cerca de lo tuyo: casi todo lo que sabes te sirve.' + (TEMA[x] === TEMA[y] || TEMA[y] === 'desarrollo' ? '' : ` Te falta lo de ${TEMA[y]}.`)
     : `Te toca especializarte. Lo que ya sabes te sirve de base; lo de ${fy === 'dev' ? 'desarrollo' : TEMA[y]} lo aprendes desde cero.`)
     + (antes.length ? ` Lo normal es pasar antes por ${junta(antes.map(nom))}.` : '');
@@ -47,7 +48,11 @@ function especialidad(de, a) {
 // de dónde se toma lo que piden: del puesto, o del más cercano que sí tenga avisos
 function fuente(k) { const v = new Set(); while (!PUESTOS[k].pide && !v.has(k)) { v.add(k); k = PUESTOS[k].mira; } return PUESTOS[k].pide ? k : 'junior'; }
 const lista = () => e.voy ? PUESTOS[fuente(e.voy)].pide : {};
-const faltan = () => Object.entries(lista()).filter(([k]) => !e.tengo.includes(k));
+// lo que trae por las otras áreas que hace, salvo lo que él mismo desmarcó.
+// Tocar seguridad no te hace ingeniero de seguridad: si la meta es esa misma área, no se le marca nada y lo dice él
+const trae = k => e.tambien.some(r => r !== area(e.voy) && AREAS[r][2].includes(k));
+const tiene = k => e.tengo.includes(k) || (trae(k) && !e.quito.includes(k));
+const faltan = () => Object.entries(lista()).filter(([k]) => !tiene(k));
 
 // ---- el muro
 const NS = 'http://www.w3.org/2000/svg';
@@ -102,6 +107,8 @@ function pintaMapa(centra) {
     : (f.length > 1 ? `Desde ${nom(e.estoy)} puedes terminar en ${f.length} sitios distintos. Toca uno, o cualquiera del camino.`
     : f.length ? `Desde ${nom(e.estoy)} el camino va a ${nom(f[0])}.`
     : `Ya estás en lo más alto de tu ruta.`) + (Object.keys(PUESTOS).every(vivo) ? '' : ' Lo gris es otra especialidad.');
+  const otras = e.tambien.length + !!e.hace.trim();
+  $('mashago').textContent = !otras ? 'Hago más cosas' : otras > 1 ? `Hago ${NUM[otras]} cosas más` : 'Hago una cosa más';
   $('mb').hidden = !p; $('nose').hidden = !p?.sigue.length;
   if (debajo.matches) { const h = document.querySelector('#mapa .pie').offsetHeight + 10; if (Math.abs((pintaMapa.pie || 0) - h) > 1) { pintaMapa.pie = h; $('mapa').style.setProperty('--pie', h + 'px'); return pintaMapa(centra); } }
   if (centra) { const c = PUESTOS[e.estoy || 'junior'].en; caja.scrollTo({ left: X(c[0]) - W / 2, top: Y(c[1]) - H * .62, behavior: centra === 'suave' && !quieto.matches ? 'smooth' : 'instant' }); }
@@ -113,23 +120,40 @@ function pintaMapa(centra) {
   addEventListener('pointerup', () => { desde = null; });
   c.addEventListener('click', v => { if (movio) { v.stopPropagation(); v.preventDefault(); movio = false; } }, true); }
 function toca(k) {
-  if (!e.estoy) { e.estoy = k; e.voy = ''; guarda(); manda('estoy'); return pintaMapa('suave'); }
+  if (!e.estoy) { e.estoy = k; e.voy = ''; e.tambien = e.tambien.filter(r => r !== area(k)); guarda(); manda('estoy'); return pintaMapa('suave'); }
   if (k === e.estoy) return cambia();
   if (pasado(k)) { $('ms').textContent = `Por ${nom(k)} ya pasaste. Toca algo más arriba o, si te equivocaste de puesto, cámbialo.`; return; }
   e.dudaba = false; elige(k);
 }
 // quien ya terminó y hace otra ruta va en otra fila, para no pisar la primera. Comparten la hora de inicio: así se sabe que es la misma persona.
 // Lo que es suyo y no de la ruta no se pregunta dos veces
-const otraVuelta = () => { const { empezo, estoy, dudaba, tengo, contacto, tiempo, jefe, revisa } = e; e = { ...NUEVO(), empezo, estoy, dudaba, tengo, contacto, tiempo, jefe, revisa }; };
+const otraVuelta = () => { const { empezo, estoy, dudaba, tambien, hace, tengo, quito, contacto, tiempo, jefe, revisa } = e; e = { ...NUEVO(), empezo, estoy, dudaba, tambien, hace, tengo, quito, contacto, tiempo, jefe, revisa }; };
 function elige(k) { if (k !== e.voy && e.enviado) otraVuelta(); if (k !== e.voy) Object.assign(e, { semana: '', cual: '', cambio: '', ia: '', enviado: false }); e.voy = k; guarda(); manda('voy'); ve('plan'); }
-function cambia() { const { id, empezo, contacto, enviado } = e; e = { ...NUEVO(), empezo, contacto, ...(enviado ? {} : { id }) }; guarda(); pintaMapa('suave'); }
+function cambia() { const { id, empezo, contacto, tambien, hace, enviado } = e; e = { ...NUEVO(), empezo, contacto, tambien, hace, ...(enviado ? {} : { id }) }; guarda(); pintaMapa('suave'); }
 $('otro').onclick = cambia;
+$('mashago').onclick = () => { suma = true; ve('tambien'); };
+$('hok').onclick = () => { manda(e.enviado ? 'mas' : e.voy ? 'voy' : 'estoy'); vuelve(); };
 $('nose').onclick = () => { e.dudaba = true; guarda(); ve('duda'); };
 
 // ---- los tramos
 function tarjeta(ruta, i) { const t = crea('div', 'tarjeta'); t.style.cssText = `--im:url(img/g-${ruta}.webp);--g:${[-1.1, .8, -.6, 1.2, -.9, .7, 1][i % 7]}deg`; return t; }
+const VISTO = '<svg viewBox="0 0 60 44" aria-hidden="true"><path d="M6 24 C12 28 17 35 21 40 C28 24 40 11 55 4"/></svg>';
 const PINTA = {
   mapa: () => pintaMapa(true),
+  tambien() {
+    $('ht').textContent = `Tu puesto sigue siendo ${nom(e.estoy)}. Marca todo lo demás que haces, sin límite.`;
+    $('hl').textContent = '';
+    Object.keys(AREAS).filter(r => r !== area(e.estoy)).forEach((r, i) => {
+      const b = crea('button', 'posit'); b.type = 'button'; b.style.cssText = `--g:${[-1.6, 1.2, -.8, 1.7, -1.3, .9, -1.8, 1.1][i % 8]}deg;--im:url(img/n-${r}-${i % 3}.webp)`;
+      b.append(crea('span', '', AREAS[r][0])); b.insertAdjacentHTML('beforeend', VISTO); b.setAttribute('aria-pressed', e.tambien.includes(r));
+      b.onclick = () => { const s = !e.tambien.includes(r); e.tambien = s ? [...e.tambien, r] : e.tambien.filter(x => x !== r); b.setAttribute('aria-pressed', s); guarda(); };
+      $('hl').append(b);
+    });
+    // lo que no está en la lista se escribe, y el posit crece con el texto
+    const t = crea('label', 'posit propio'), x = crea('textarea'), crece = () => { x.style.height = 'auto'; x.style.height = x.scrollHeight + 'px'; }; t.style.cssText = '--g:.8deg;--im:url(img/g-tecnica.webp)';
+    x.rows = 1; x.maxLength = 160; x.placeholder = '¿Otra? Escríbela'; x.setAttribute('aria-label', 'Otra cosa que haces'); x.value = e.hace; x.oninput = () => { e.hace = x.value; guarda(); crece(); };
+    t.append(x); $('hl').append(t); crece();
+  },
   duda() {
     // si lo que sigue es uno solo, no hay nada que elegir ahí: se avanza hasta donde la ruta se abre
     const via = []; let s = PUESTOS[e.estoy].sigue;
@@ -138,9 +162,12 @@ const PINTA = {
     if (s.length) { $('dh').textContent = '¿Cuál te llama más?'; $('dt').textContent = via.length ? `Primero pasas por ${paso}. De ahí puedes irte por una de estas ${n}.` : `No tienes que saber dónde vas a terminar. Desde ${nom(e.estoy)} lo que sigue es una de estas ${n}.`; }
     else if (via.length > 1) { s = via; $('dh').textContent = '¿Hasta dónde quieres subir?'; $('dt').textContent = `Desde ${nom(e.estoy)} la ruta va derecho: ${junta(via.map(nom), ' y después ')}.`; }
     else { s = via; $('dh').textContent = 'Te queda un solo paso.'; $('dt').textContent = `Desde ${nom(e.estoy)} lo que sigue es ${paso}, y ahí termina esa ruta.`; }
+    // lo que ya hace un poco va primero. Si solo hay un camino, el orden es el de subir
+    const hace = k => e.tambien.includes(area(k)) && area(k) !== area(e.estoy);
+    if (s !== via) s = [...s].sort((x, y) => hace(y) - hace(x));
     $('dl').textContent = '';
     s.forEach((k, i) => { const p = PUESTOS[k], t = tarjeta(p.ruta, i), b = crea('button', 'cinta negra', 'Voy por esta'); b.setAttribute('aria-label', 'Elegir ' + p.nombre); b.onclick = () => { e.dudaba = true; elige(k); };
-      t.append(crea('h3', '', p.nombre), crea('p', '', p.hace), crea('p', 'luego', p.sigue.length ? `Después: ${junta(p.sigue.map(nom), ' o ')}.` : 'Es el final de esa ruta.'), b); $('dl').append(t); });
+      t.append(crea('h3', '', p.nombre), crea('p', '', p.hace), hace(k) ? crea('p', 'luego', 'De esto ya haces algo.') : '', crea('p', 'luego', p.sigue.length ? `Después: ${junta(p.sigue.map(nom), ' o ')}.` : 'Es el final de esa ruta.'), b); $('dl').append(t); });
   },
   plan() {
     $('antes').value = e.antes && e.antes !== 'Nada' ? e.antes : ''; $('pok').disabled = !$('antes').value.trim();
@@ -178,12 +205,14 @@ const PINTA = {
     $('qt').replaceChildren(...q.propio ? [`${antes}Ahí no te contrata una empresa, te contratan clientes. Esto es lo que te va a hacer falta. Marca lo que ya tienes.`]
       : f !== e.voy ? [`${antes}${p.n ? `Hoy ${p.n > 1 ? 'solo hay' : 'hay solo'} ${avisos(p.n)}` : 'Hoy no hay avisos'} de ${nom(e.voy)} en `, fuenteEs, `, así que esto es lo que piden para ${nom(f)}. Marca lo que ya tienes.`]
       : [`${antes}Es lo que más piden ${q.n > 1 ? `los ${avisos(q.n)}` : 'el único aviso'} de ${nom(f)} en `, fuenteEs, '. Marca lo que ya tienes.']);
+    const puse = Object.keys(q.pide).filter(k => trae(k) && !e.quito.includes(k)).length;
+    if (puse) $('qt').lastChild.data = $('qt').lastChild.data.replace('Marca lo que ya tienes.', `Por lo que haces, ya marqué ${puse > 1 ? `${NUM[puse]}. Quita las que no` : 'una. Quítala si no'} y marca las demás que tengas.`);
     $('ql').textContent = '';
     Object.entries(q.pide).forEach(([k, c], i) => {
       const b = crea('button', 'posit'); b.type = 'button'; b.style.cssText = `--g:${[-2, 1.4, -1, 2, -1.6, 1.1, -.6][i]}deg;--im:url(img/n-${p.ruta}-${i % 3}.webp)`;
-      b.append(crea('span', '', PEDIDOS[k][0]), q.propio ? '' : crea('small', '', `${c} de ${q.n}`)); b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 60 44" aria-hidden="true"><path d="M6 24 C12 28 17 35 21 40 C28 24 40 11 55 4"/></svg>');
-      b.setAttribute('aria-pressed', e.tengo.includes(k));
-      b.onclick = () => { const s = !e.tengo.includes(k); e.tengo = s ? [...e.tengo, k] : e.tengo.filter(x => x !== k); b.setAttribute('aria-pressed', s); guarda(); boton(); };
+      b.append(crea('span', '', PEDIDOS[k][0]), q.propio ? '' : crea('small', '', `${c} de ${q.n}`)); b.insertAdjacentHTML('beforeend', VISTO);
+      b.setAttribute('aria-pressed', tiene(k));
+      b.onclick = () => { const s = !tiene(k); e.tengo = e.tengo.filter(x => x !== k); e.quito = e.quito.filter(x => x !== k); (s ? e.tengo : e.quito).push(k); b.setAttribute('aria-pressed', s); guarda(); boton(); };
       $('ql').append(b);
     });
     boton();
@@ -253,10 +282,12 @@ $('copia').onclick = async () => {
 
 // ---- subir y bajar. Cada tramo tiene su dirección para que sirva el botón de volver del navegador.
 // Va con barra, #/plan: si fuera #plan, el navegador buscaría ese id y bajaría la página por su cuenta
-const pasos = () => ['mapa', ...(e.dudaba ? ['duda'] : []), 'plan', 'freno', 'pide', 'falta', 'cierre'];
-const puede = t => t === 'mapa' || (t === 'duda' ? !!e.estoy && e.dudaba : !!e.estoy && !!e.voy) && (t !== 'cierre' || !!e.semana);
+// «qué más haces» es una vuelta corta desde el muro: solo está en la fila mientras se usa
+let suma = false;
+const pasos = () => ['mapa', ...(suma || /^#\/?tambien$/.test(location.hash) ? ['tambien'] : []), ...(e.dudaba ? ['duda'] : []), 'plan', 'freno', 'pide', 'falta', 'cierre'];
+const puede = t => t === 'mapa' || (t === 'tambien' ? !!e.estoy : t === 'duda' ? !!e.estoy && e.dudaba : !!e.estoy && !!e.voy) && (t !== 'cierre' || !!e.semana);
 const aqui = () => { const t = location.hash.replace(/^#\/?/, '') || 'mapa'; return pasos().includes(t) && puede(t) ? t : 'mapa'; };
-function ve(t) { const antes = aqui(); if (antes !== t) history.pushState({ antes }, '', '#/' + t); muestra(); }
+function ve(t) { const antes = aqui(); if (t !== 'mapa' && t !== 'tambien') suma = false; if (antes !== t) history.pushState({ antes }, '', '#/' + t); muestra(); }
 // si el paso anterior es justo el que está antes en el historial, se regresa por ahí: así el botón del navegador no da vueltas
 function vuelve() {
   const t = pasos()[Math.max(0, pasos().indexOf(aqui()) - 1)];
