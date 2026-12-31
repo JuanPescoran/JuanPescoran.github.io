@@ -189,7 +189,7 @@ if (!QUIETO.matches) {
   /* [quién, de lado (px), de abajo (px), resorte, freno]: lo grande pesa más y tarda más en asentarse */
   const piezas = [
     ['.titulo', 0, 46, 130, 18], ['.astro', 0, 70, 95, 15], ['#lunas .carrusel', 0, 90, 80, 14],
-    ['.paradas img', 90, 50, 60, 11], ['.paradas li > div', 0, 64, 120, 17], ['#bitacora article', 0, 50, 120, 17],
+    ['#notas li', 0, 60, 120, 17], ['.paradas img', 90, 50, 60, 11], ['.paradas li > div', 0, 64, 120, 17], ['#bitacora article', 0, 50, 120, 17],
   ].flatMap(([s, dx, dy, k, c]) => $$(s).map(el => ({ el, dx, dy, k, c, x: 1, v: 0, lado: el.closest('li:nth-child(even)') ? 1 : -1 })));
   let andando = false, antes = 0;
   const meta = o => {
