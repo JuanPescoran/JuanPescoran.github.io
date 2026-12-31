@@ -3,6 +3,9 @@ let N=[],V={kev:[],nuevo:[]};
 const nvd=c=>"https://nvd.nist.gov/vuln/detail/"+c;
 const SAY=[["Guillermo Rauch","CEO, Vercel","Each grain of sand is a merged PR.","https://x.com/rauchg/status/2138451554386813098","Cada grano de arena es un PR aceptado."],["Peter Yang","","I think most people prefer an AI with good enough intelligence and an amazing personality.","https://x.com/petergyang/status/2138443332359700723","La mayoría prefiere una IA lo bastante inteligente y con gran personalidad."]];
 // Comentarios de lectores: giscus, sobre las discusiones del repositorio. Sin categoría no se muestran.
+// Al volver de iniciar sesión, giscus pierde el #: se vuelve a la nota que se estaba leyendo.
+const paso={guarda:h=>{try{sessionStorage.setItem("dn",h)}catch(e){}},lee:()=>{try{return sessionStorage.getItem("dn")||""}catch(e){return""}}};
+if(/[?&]giscus=/.test(location.search)&&!location.hash&&paso.lee())history.replaceState(null,"",location.pathname+location.search+paso.lee());
 const GC={repo:"JuanPescoran/JuanPescoran.github.io",id:"R_kgDOWoGGwA",cat:"Announcements",catId:"DIC_kwDOWoGGwM4DO4Kr"};
 
 const ALL=["seguridad","ia","herramientas","nube","oficio","eventos"];let DIRS=ALL;
@@ -81,7 +84,7 @@ function story(n){const t=T[L],x=n[L],H=heads(n);let k=0;const h=()=>`<h2 id="s$
 return `<article class="note">${by(n)}${diff(n,"h1")}<p class="hook">${x.hook}</p>${cover(n)}<div class="body">${x.s.map(s=>`<section>${h()}${s.slice(1).map(p=>`<p>${p}</p>`).join("")}</section>`).join("")}${x.flow?`<section>${h()}${flow(n)}</section>`:""}${x.line?`<section>${h()}${line(n)}</section>`:""}<section>${h()}${n.say.map((s,i)=>cm(s[0],s[1],s[2],s[3],n.es.sayt[i])).join("")}</section><section>${h()}<ul class="todo">${x.todo.map(y=>`<li>${y}</li>`).join("")}</ul></section></div><a class="orig" href="${n.url}" ${ext}>${t.orig(n.site)}${ic("out",18)}</a>${acts(n)}${GC.catId?`<section class="coms">${h()}<div class="giscus"></div></section>`:""}</article>`}
 const gth=()=>TM==="gcp"?"light":"transparent_dark";
 function comments(n){const b=$(".giscus");if(!b||!GC.catId)return;const e=document.createElement("script");Object.assign(e,{src:"https://giscus.app/client.js",async:true,crossOrigin:"anonymous"});
-Object.assign(e.dataset,{repo:GC.repo,repoId:GC.id,category:GC.cat,categoryId:GC.catId,mapping:"specific",term:"diffing/"+n.id,strict:"1",reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:gth(),lang:L,loading:"lazy"});b.append(e)}
+Object.assign(e.dataset,{repo:GC.repo,repoId:GC.id,category:GC.cat,categoryId:GC.catId,mapping:"specific",term:"diffing/"+n.id,strict:"1",reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:gth(),lang:L,loading:"lazy"});const h="#/n/"+n.id;paso.guarda(h);e.onload=()=>{if(!location.hash&&route.ult===n.id)history.replaceState(null,"",h)};b.append(e)}
 function board(){const t=T[L];return `<div class="board" role="table"><div role="row" class="hd">${[t.prod,t.sev,t.login,t.fix,t.due].map(x=>`<span role="columnheader">${x}</span>`).join("")}</div>${N.filter(n=>n.kev).sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.sev-a.sev).slice(0,10).map(n=>`<a role="row" href="#/n/${n.id}"><b role="cell">${n.tab}</b><span role="cell" data-l="${t.sev}"><i class="sv" style="--v:${n.sev*10}%"></i>${n.sev}</span><span role="cell" data-l="${t.login}" class="${n.login?"":"hot"}">${n.login?t.l1:t.l0}</span><span role="cell" data-l="${t.fix}">${L==="en"&&n.fixEn||n.fix}</span><span role="cell" data-l="${t.due}">${day(n.due)}</span></a>`).join("")}</div>`}
 function feed(r){const t=T[L];if(r.n)return story(r.n);
 if(r.dir||r.saved){const ns=r.dir?N.filter(n=>n.dir===r.dir):saved.map(F).filter(Boolean);
@@ -106,7 +109,7 @@ $(".top").innerHTML=`<a class="home" href="#/">${mark(28)}diffing</a><button cla
 $(".bnav").innerHTML=`<a href="#/" ${on("home")}>${ic("home",22)}${t.front}</a><button data-p="all">${ic("find",22)}${t.find}</button><a href="#/guardadas" ${on("saved")}>${ic("saved",22)}${t.saved}</a>`;
 const doc=x=>x.startsWith("n/"),nm=x=>doc(x)?tab(F(x.slice(2))):(x==="guardadas"?t.saved:DN[L][x]).toLowerCase()+".diff",cell=(c,h,x,k)=>`<div class="tab ${c} ${h===cur?"on":""}"><a href="#/${h}" title="${x}">${x}</a>${k?`<button data-x="${h}" aria-label="${t.close}: ${x}">×</button>`:""}</div>`;
 $(".tabs").innerHTML=cell("","",t.front.toLowerCase()+".diff")+DIRS.map(d=>cell("s",d,DN[L][d].toLowerCase())).join("")+open.map(x=>cell(doc(x)?"":"o",x,nm(x),1)).join("");
-$(".app").classList.toggle("reading",!!r.n);$(".feed").innerHTML=feed(r);$(".rail").innerHTML=rail(r);if(r.n)comments(r.n);
+$(".app").classList.toggle("reading",!!r.n);$(".feed").innerHTML=feed(r);$(".rail").innerHTML=rail(r);route.ult=r.n?r.n.id:"";if(r.n)comments(r.n);
 $(".stbar").innerHTML=`<span>${day(N[0].fecha,1)}</span><span class="sp"></span><a href="#/seguridad"><span class="hot">●</span> ${N.filter(n=>n.kev&&n.due>=today()).length} ${t.urg}</a><button data-lang>${L==="es"?"English":"Español"}</button><button data-p="themes" id="thn"></button>`;
 paint();if(!keep)scrollTo(0,pos[key]||0);last=key;const a=[...document.querySelectorAll(".tab.on")].find(e=>e.offsetWidth);if(a)a.parentNode.scrollLeft=a.offsetLeft-60}
 function toast(m){const e=$(".toast");e.textContent=m;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1600)}
