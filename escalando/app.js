@@ -6,11 +6,11 @@ const ancho = matchMedia('(min-aspect-ratio:115/100)');
 const debajo = matchMedia('(max-aspect-ratio:115/100), (max-width:1269px) and (min-height:600px)');
 const quieto = matchMedia('(prefers-reduced-motion:reduce)');
 
-const NUEVO = () => ({ id: crypto.randomUUID(), empezo: new Date().toISOString(), estoy: '', voy: '', dudaba: false, antes: null, tengo: [], semana: '', propia: '', cual: '', cambio: '', contacto: '', enviado: false });
+const NUEVO = () => ({ id: crypto.randomUUID(), empezo: new Date().toISOString(), estoy: '', voy: '', dudaba: false, antes: null, tengo: [], semana: '', propia: '', cual: '', freno: '', otro: '', cambio: '', ia: '', contacto: '', enviado: false, tiempo: '', jefe: '', revisa: '', intento: '', opinion: '' });
 let e = NUEVO();
 try { const g = JSON.parse(localStorage.getItem('escalando')); if (g?.id) e = { ...e, ...g, estoy: PUESTOS[g.estoy] ? g.estoy : '', voy: PUESTOS[g.voy] ? g.voy : '' }; } catch {}
 const guarda = () => { try { localStorage.setItem('escalando', JSON.stringify(e)); } catch {} };
-const manda = paso => recoge({ id: e.id, empezo: e.empezo, ultimo: new Date().toISOString(), paso, estoy: e.estoy, voy: e.voy, dudaba: e.dudaba ? 'si' : 'no', antes: e.antes ?? '', domina: e.tengo.filter(k => k in lista()).join(' '), falta: faltan().map(f => f[0]).join(' '), semana: e.semana, cambio: e.cambio, contacto: e.contacto, pantalla: innerWidth + 'x' + innerHeight });
+const manda = paso => recoge({ id: e.id, empezo: e.empezo, ultimo: new Date().toISOString(), paso, estoy: e.estoy, voy: e.voy, dudaba: e.dudaba ? 'si' : 'no', antes: e.antes ?? '', domina: e.tengo.filter(k => k in lista()).join(' '), falta: faltan().map(f => f[0]).join(' '), semana: e.semana, cambio: e.cambio, contacto: e.contacto, pantalla: innerWidth + 'x' + innerHeight, freno: e.freno, otro: e.freno === 'otro' ? e.otro : '', ia: e.ia, tiempo: e.tiempo, jefe: e.jefe, revisa: e.revisa, intento: e.intento, opinion: e.opinion });
 
 // ---- palabras
 const min = t => t.replace(/^(?!(?:SRE|QA|DevOps|Product)\b)./, c => c.toLowerCase());
@@ -98,11 +98,11 @@ function pintaMapa(centra) {
   const p = PUESTOS[e.estoy];
   $('mt').textContent = p ? '¿A dónde quieres llegar?' : '¿Y ahora por dónde subes?';
   const f = p && finales(e.estoy);
-  $('ms').textContent = !p ? `Toca el puesto donde estás hoy. Son ${Object.keys(PUESTOS).length}, repartidos en ${Object.keys(RUTAS).length - 1} rutas.${mw > W + 20 ? ' Arrastra el muro para ver las demás.' : ''}`
+  $('ms').textContent = !p ? `Toca el puesto donde estás hoy.${mw > W + 20 ? ` Arrastra el muro: hay ${Object.keys(RUTAS).length - 1} rutas.` : ''}${HAY_HOJA ? ' Guardamos lo que respondas, sin tu nombre.' : ''}`
     : (f.length > 1 ? `Desde ${nom(e.estoy)} puedes terminar en ${f.length} sitios distintos. Toca uno, o cualquiera del camino.`
     : f.length ? `Desde ${nom(e.estoy)} el camino va a ${nom(f[0])}.`
-    : `Más arriba de ${nom(e.estoy)} no pusimos nada.`) + (Object.keys(PUESTOS).every(vivo) ? '' : ' Lo gris es otra especialidad.');
-  $('mb').hidden = !p; $('nose').hidden = !p?.sigue.length; $('mc').hidden = !!p || !HAY_HOJA;
+    : `Ya estás en lo más alto de tu ruta.`) + (Object.keys(PUESTOS).every(vivo) ? '' : ' Lo gris es otra especialidad.');
+  $('mb').hidden = !p; $('nose').hidden = !p?.sigue.length;
   if (debajo.matches) { const h = document.querySelector('#mapa .pie').offsetHeight + 10; if (Math.abs((pintaMapa.pie || 0) - h) > 1) { pintaMapa.pie = h; $('mapa').style.setProperty('--pie', h + 'px'); return pintaMapa(centra); } }
   if (centra) { const c = PUESTOS[e.estoy || 'junior'].en; caja.scrollTo({ left: X(c[0]) - W / 2, top: Y(c[1]) - H * .62, behavior: centra === 'suave' && !quieto.matches ? 'smooth' : 'instant' }); }
 }
@@ -118,7 +118,7 @@ function toca(k) {
   if (pasado(k)) { $('ms').textContent = `Por ${nom(k)} ya pasaste. Toca algo más arriba o, si te equivocaste de puesto, cámbialo.`; return; }
   e.dudaba = false; elige(k);
 }
-function elige(k) { if (k !== e.voy) Object.assign(e, { semana: '', cual: '', cambio: '', enviado: false }); e.voy = k; guarda(); manda('voy'); ve('plan'); }
+function elige(k) { if (k !== e.voy) Object.assign(e, { semana: '', cual: '', cambio: '', ia: '', enviado: false }); e.voy = k; guarda(); manda('voy'); ve('plan'); }
 function cambia() { Object.assign(e, NUEVO(), { id: e.id, empezo: e.empezo }); guarda(); pintaMapa('suave'); }
 $('otro').onclick = cambia;
 $('nose').onclick = () => { e.dudaba = true; guarda(); ve('duda'); };
@@ -155,11 +155,26 @@ const PINTA = {
       x.append(crea('span', '', PUESTOS[k]?.nombre || k)); c.append(x);
     });
   },
+  freno() {
+    // cada persona las ve en otro orden: si no, gana siempre la primera
+    const peso = k => { let n = 7; for (const c of e.id + k) n = (n * 31 + c.charCodeAt(0)) % 99991; return n; };
+    $('fr').textContent = '';
+    Object.keys(FRENOS).sort((x, y) => peso(x) - peso(y)).forEach((k, i) => {
+      const b = crea('button', 'posit'); b.type = 'button'; b.style.cssText = `--g:${[-1.6, 1.2, -.8, 1.7, -1.3, .9, -1.8, 1.1][i % 8]}deg;--im:url(img/n-${FRENOS[k][1]}-${i % 3}.webp)`;
+      b.append(crea('span', '', FRENOS[k][0])); b.setAttribute('aria-pressed', e.freno === k); b.onclick = () => frena(k); $('fr').append(b);
+    });
+    const t = crea('div', 'posit propio'), x = crea('textarea'), b = crea('button', 'cinta negra', 'Es esto'); t.style.cssText = '--g:.8deg;--im:url(img/g-ia.webp)';
+    x.maxLength = 160; x.placeholder = 'Otra cosa: escríbela'; x.setAttribute('aria-label', 'Otra cosa que te frena'); x.value = e.otro; b.type = 'button'; b.disabled = !x.value.trim();
+    x.oninput = () => { e.otro = x.value; b.disabled = !x.value.trim(); guarda(); }; b.onclick = () => frena('otro');
+    t.append(x, b); $('fr').append(t);
+  },
   pide() {
     const p = PUESTOS[e.voy], f = fuente(e.voy), q = PUESTOS[f], medio = camino(e.estoy, e.voy);
-    $('qt').textContent = (medio?.length ? `Antes pasas por ${junta(medio.map(nom))}. ` : '')
-      + (q.propio ? `De ${nom(e.voy)} no hay avisos: ahí no te contrata una empresa. Esta lista la armamos nosotros. ` : f !== e.voy ? `De ${nom(e.voy)} hoy ${p.n ? `solo hay ${avisos(p.n)}` : 'no hay ni un aviso'}, así que te mostramos lo que piden para ${nom(f)}. ` : q.n < 8 ? `Solo encontramos ${avisos(q.n)}, tómalo como pista. ` : `Lo sacamos de ${avisos(q.n)} de ${nom(f)}. `)
-      + 'Marca las que ya tienes.';
+    const fuenteEs = document.createElement('a'); Object.assign(fuenteEs, { href: 'https://www.getonbrd.com/jobs/programming', target: '_blank', rel: 'noopener', textContent: 'Get on Board' });
+    const antes = medio?.length ? `Antes pasas por ${junta(medio.map(nom))}. ` : '';
+    $('qt').replaceChildren(...q.propio ? [`${antes}Ahí no te contrata una empresa, te contratan clientes. Esto es lo que te va a hacer falta. Marca lo que ya tienes.`]
+      : f !== e.voy ? [`${antes}${p.n ? `Hoy ${p.n > 1 ? 'solo hay' : 'hay solo'} ${avisos(p.n)}` : 'Hoy no hay avisos'} de ${nom(e.voy)} en `, fuenteEs, `, así que esto es lo que piden para ${nom(f)}. Marca lo que ya tienes.`]
+      : [`${antes}Es lo que más piden ${q.n > 1 ? `los ${avisos(q.n)}` : 'el único aviso'} de ${nom(f)} en `, fuenteEs, '. Marca lo que ya tienes.']);
     $('ql').textContent = '';
     Object.entries(q.pide).forEach(([k, c], i) => {
       const b = crea('button', 'posit'); b.type = 'button'; b.style.cssText = `--g:${[-2, 1.4, -1, 2, -1.6, 1.1, -.6][i]}deg;--im:url(img/n-${p.ruta}-${i % 3}.webp)`;
@@ -168,7 +183,6 @@ const PINTA = {
       b.onclick = () => { const s = !e.tengo.includes(k); e.tengo = s ? [...e.tengo, k] : e.tengo.filter(x => x !== k); b.setAttribute('aria-pressed', s); guarda(); boton(); };
       $('ql').append(b);
     });
-    $('qf').textContent = AVISOS.leido; $('qf').parentElement.hidden = !!q.propio;
     boton();
   },
   falta() {
@@ -192,28 +206,33 @@ const PINTA = {
     $('c1').textContent = e.antes || 'Nada'; $('c2').textContent = e.semana; $('c2n').style.setProperty('--im', `url(img/g-${p.ruta === 'tronco' ? 'infra' : p.ruta}.webp)`);
     $('contacto').value = e.contacto; $('avisos').href = 'https://www.getonbrd.com/jobs/' + ({ proyectos: 'innovation-agile', producto: 'innovation-agile', datos: 'data-science-analytics', seguridad: 'cybersecurity', ia: 'machine-learning-ai', diseno: 'design-ux', calidad: 'sysadmin-devops-qa', infra: 'sysadmin-devops-qa' }[p.ruta] || 'programming');
     $('avisos').hidden = !!p.propio;
-    $('fu').textContent = p.propio ? 'Esta lista es nuestra: para trabajar por tu cuenta no hay avisos que contar.' : `Los conteos son nuestros, sobre avisos de Get on Board leídos el ${AVISOS.leido}. El orden de los puestos cambia de una empresa a otra.`;
+    for (const c of ['intento', 'opinion']) $(c).value = e[c];
     cierra();
   },
 };
+const frena = k => { e.freno = k; guarda(); manda('freno'); ve('pide'); };
 const boton = () => { $('qok').textContent = faltan().length ? 'Ver qué me falta' : 'Las tengo todas'; };
 $('antes').oninput = () => { e.antes = $('antes').value; $('pok').disabled = !e.antes.trim(); guarda(); };
-const planListo = t => { e.antes = t; guarda(); manda('plan'); ve('pide'); };
+const planListo = t => { e.antes = t; guarda(); manda('plan'); ve('freno'); };
 $('pok').onclick = () => planListo($('antes').value.trim());
 $('pno').onclick = () => planListo('Nada');
 $('qok').onclick = () => { manda('pide'); ve('falta'); };
 
 function cierra() {
-  document.querySelectorAll('[data-cambio]').forEach(b => b.setAttribute('aria-checked', b.dataset.cambio === e.cambio));
-  $('pega').disabled = !e.cambio; $('pega').textContent = 'Pegar mi posit'; $('aviso').textContent = '';
-  $('fin').hidden = e.enviado; $('listo').hidden = !e.enviado; $('c2n').classList.toggle('pegado', e.enviado);
+  document.querySelectorAll('[data-campo]').forEach(g => g.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-checked', b.dataset.v === e[g.dataset.campo])));
+  $('pega').disabled = !e.cambio || !e.ia; $('pega').textContent = 'Pegar mi posit'; $('aviso').textContent = '';
+  $('fin').hidden = $('c1n').hidden = e.enviado; $('listo').hidden = $('mas').hidden = !e.enviado; $('c2n').classList.toggle('pegado', e.enviado);
   $('ct').textContent = e.enviado ? 'Pegado. Ahora hazlo.' : '¿Te cambió el plan?';
   $('lt').textContent = e.contacto ? 'En una semana te escribo para ver cómo te fue.' : 'Vuelve en una semana y mira si lo hiciste: tu posit sigue aquí.';
+  $('masok').textContent = MAS.every(c => e[c].trim()) ? 'Eso era todo. Gracias, en serio.' : '';
 }
-document.querySelectorAll('[data-cambio]').forEach(b => b.onclick = () => { e.cambio = b.dataset.cambio; guarda(); cierra(); });
-$('contacto').oninput = () => { e.contacto = $('contacto').value.trim(); guarda(); };
+const MAS = ['tiempo', 'jefe', 'revisa', 'intento', 'opinion'];
+// cada toque se guarda solo: si alguien se va a la mitad, lo que ya dijo no se pierde
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const c = b.closest('[data-campo]').dataset.campo; e[c] = b.dataset.v; guarda(); if (MAS.includes(c)) manda('mas'); cierra(); });
+for (const c of ['intento', 'opinion']) { $(c).oninput = () => { e[c] = $(c).value; guarda(); }; $(c).onchange = () => { manda('mas'); cierra(); }; }
+$('contacto').value = e.contacto; $('contacto').oninput = () => { e.contacto = $('contacto').value.trim(); guarda(); };
 $('fin').onsubmit = async ev => {
-  ev.preventDefault(); if (!e.cambio) return;
+  ev.preventDefault(); if (!e.cambio || !e.ia) return;
   $('pega').disabled = true; $('pega').textContent = 'Pegando…';
   const ok = await manda('final');
   if (ok) { e.enviado = true; guarda(); cierra(); }
@@ -228,7 +247,7 @@ $('copia').onclick = async () => {
 
 // ---- subir y bajar. Cada tramo tiene su dirección para que sirva el botón de volver del navegador.
 // Va con barra, #/plan: si fuera #plan, el navegador buscaría ese id y bajaría la página por su cuenta
-const pasos = () => ['mapa', ...(e.dudaba ? ['duda'] : []), 'plan', 'pide', 'falta', 'cierre'];
+const pasos = () => ['mapa', ...(e.dudaba ? ['duda'] : []), 'plan', 'freno', 'pide', 'falta', 'cierre'];
 const puede = t => t === 'mapa' || (t === 'duda' ? !!e.estoy && e.dudaba : !!e.estoy && !!e.voy) && (t !== 'cierre' || !!e.semana);
 const aqui = () => { const t = location.hash.replace(/^#\/?/, '') || 'mapa'; return pasos().includes(t) && puede(t) ? t : 'mapa'; };
 function ve(t) { const antes = aqui(); if (antes !== t) history.pushState({ antes }, '', '#/' + t); muestra(); }
