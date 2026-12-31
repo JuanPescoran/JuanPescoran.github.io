@@ -102,7 +102,7 @@ const TIPOS = {
     vec3 c=mix(mix(uP[0],uP[1],smoothstep(.45,.71,h)),mix(uP[2],uP[3],smoothstep(.73,.80,h)),t)*(luz*2.4+.025);
     vec3 H=normalize(uL+vec3(0.,0.,1.)); c+=(1.-t)*(pow(max(0.,dot(n,H)),40.)*vec3(.10,.13,.15)+pow(max(0.,dot(n,H)),8.)*vec3(.03,.05,.06));
     c+=uP[4]*pow(1.-n.z,3.)*.45*smoothstep(-.2,.4,dot(n,uL)); vec4 a0=aire(q,d,uL,uP[4]*.6,uP[4]*.3,.03); return vec4(a0.rgb*(1.-k)+c*k,k); }` },
-  /* Devengo: los cupones van como barras de luz alrededor */
+  /* Dominó: las cuotas van como barras de luz alrededor */
   cupones: { usa: { uA0: 'crateres' }, glsl: `uniform sampler2D uA0;
   vec4 mundo(vec2 q, float d, float k, vec3 n, vec3 w, vec2 uv){ float h=lee(uA0,uv).r; vec3 r=relieve(uA0,uv,n,w,uM,1.7,.003); ${LUZ}
     return vec4(rampa(h,uP[0],uP[1],uP[2],uP[3])*(luz*2.3+.02)*k,k); }` },
