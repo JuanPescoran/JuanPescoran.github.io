@@ -48,7 +48,6 @@ const DOBLA = { 'subger>gerente': [8.04, 7.02] };
 // ancho y alto del muro, en posits
 const COLS = 15.05, FILAS = 8.75;
 
-let paseo = false;
 function pintaMapa(centra) {
   const caja = $('lienzo'), W = caja.clientWidth, H = caja.clientHeight;
   const cabe = (W - 20) / COLS, cw = cabe < 82 ? (innerWidth > 700 ? 98 : 104) : Math.min(150, cabe), rh = Math.max(63, Math.min(118, (H - 16) / FILAS));
@@ -92,10 +91,7 @@ function pintaMapa(centra) {
     : `Más arriba de ${nom(e.estoy)} no pusimos nada.`) + (Object.keys(PUESTOS).every(vivo) ? '' : ' Lo gris es cambiar de carrera.');
   $('mb').hidden = !p; $('nose').hidden = !p?.sigue.length; $('mc').hidden = !!p || !HAY_HOJA;
   if (debajo.matches) { const h = document.querySelector('#mapa .pie').offsetHeight + 10; if (Math.abs((pintaMapa.pie || 0) - h) > 1) { pintaMapa.pie = h; $('mapa').style.setProperty('--pie', h + 'px'); return pintaMapa(centra); } }
-  if (centra) { const c = PUESTOS[e.estoy || 'junior'].en; caja.scrollTo({ left: X(c[0]) - W / 2, top: Y(c[1]) - H * .62, behavior: centra === 'suave' && !quieto.matches ? 'smooth' : 'instant' });
-    // la primera vez, si el muro no entra, pasa de un lado a otro para que se vea que hay más
-    if (!e.estoy && !paseo && mw > W * 1.3 && !quieto.matches) { const fin = caja.scrollLeft; caja.scrollLeft = 0; setTimeout(() => !e.estoy && caja.scrollLeft < 9 && caja.scrollTo({ left: fin, behavior: 'smooth' }), 700); }
-    paseo = true; }
+  if (centra) { const c = PUESTOS[e.estoy || 'junior'].en; caja.scrollTo({ left: X(c[0]) - W / 2, top: Y(c[1]) - H * .62, behavior: centra === 'suave' && !quieto.matches ? 'smooth' : 'instant' }); }
 }
 // con el ratón el muro también se arrastra. Si se movió, el clic no cuenta
 { const c = $('lienzo'); let desde = null, movio = false;
@@ -217,19 +213,33 @@ $('copia').onclick = async () => {
   $('copia').textContent = 'Copiado'; setTimeout(() => $('copia').textContent = 'Copiar mi ruta', 1800);
 };
 
-// ---- subir y bajar. Cada tramo tiene su #nombre para que sirva el botón de volver
+// ---- subir y bajar. Cada tramo tiene su dirección para que sirva el botón de volver del navegador.
+// Va con barra, #/plan: si fuera #plan, el navegador buscaría ese id y bajaría la página por su cuenta
 const pasos = () => ['mapa', ...(e.dudaba ? ['duda'] : []), 'plan', 'pide', 'falta', 'cierre'];
 const puede = t => t === 'mapa' || (t === 'duda' ? !!e.estoy && e.dudaba : !!e.estoy && !!e.voy) && (t !== 'cierre' || !!e.semana);
-const aqui = () => { const t = location.hash.slice(1) || 'mapa'; return pasos().includes(t) && puede(t) ? t : 'mapa'; };
-function ve(t) { if (aqui() === t && location.hash) return muestra(); location.hash = t; }
-document.querySelectorAll('[data-atras]').forEach(b => b.onclick = () => ve(pasos()[Math.max(0, pasos().indexOf(aqui()) - 1)]));
+const aqui = () => { const t = location.hash.replace(/^#\/?/, '') || 'mapa'; return pasos().includes(t) && puede(t) ? t : 'mapa'; };
+function ve(t) { const antes = aqui(); if (antes !== t) history.pushState({ antes }, '', '#/' + t); muestra(); }
+// si el paso anterior es justo el que está antes en el historial, se regresa por ahí: así el botón del navegador no da vueltas
+function vuelve() {
+  const t = pasos()[Math.max(0, pasos().indexOf(aqui()) - 1)];
+  if (history.state?.antes === t) return history.back();
+  history.replaceState(null, '', '#/' + t); muestra();
+}
+document.querySelectorAll('[data-atras]').forEach(b => b.onclick = vuelve);
+let donde = -1, anda;
 function muestra() {
-  const t = aqui(), ps = pasos(), i = ps.indexOf(t);
+  const t = aqui(), ps = pasos(), i = ps.indexOf(t), s = $('subida');
+  if (location.hash && location.hash !== '#/' + t) history.replaceState(history.state, '', '#/' + t);
   document.querySelectorAll('.tramo').forEach(s => { const j = ps.indexOf(s.id); s.style.top = `${-Math.max(j, 0) * 100}dvh`; s.hidden = j < 0; s.inert = s.id !== t; });
   PINTA[t](); const r = $(t).querySelector('.rollo'); if (r) r.scrollTop = 0;
-  $('subida').style.transform = `translateY(${i * 100}dvh)`;
+  // solo se desliza al cambiar de paso: girar el celular no tiene que mover nada
+  if (donde >= 0 && donde !== i) { s.classList.add('anda'); clearTimeout(anda); anda = setTimeout(() => s.classList.remove('anda'), 1300); }
+  donde = i; s.style.transform = `translateY(${i * 100}dvh)`; quieta();
 }
-addEventListener('hashchange', muestra);
+// la página nunca baja: lo que se mueve es #subida
+const quieta = () => { for (const x of [document.documentElement, document.body, $('subida').parentElement]) if (x.scrollTop) x.scrollTop = 0; };
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+addEventListener('popstate', muestra);
 let reloj; addEventListener('resize', () => { clearTimeout(reloj); reloj = setTimeout(() => aqui() === 'mapa' && pintaMapa(true), 120); });
 muestra();
 document.fonts?.ready.then(() => {
