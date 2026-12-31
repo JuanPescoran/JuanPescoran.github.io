@@ -37,7 +37,7 @@ h1,h2{font:850 clamp(27px,var(--ft,7.8vw),64px)/1 Anybody,sans-serif;letter-spac
 .mundo .lejos.posit{filter:saturate(.16) contrast(.5) brightness(1.13)}.rotulo.lejos{filter:saturate(.12) brightness(1.08);opacity:.5}
 /* por donde ya pasó: sigue siendo su camino, pero no se elige */
 .mundo .pasado{cursor:default;filter:saturate(.5) contrast(.8) brightness(1.06)}.mundo .pasado:active{scale:1}
-.mundo .pasado::after{content:"";position:absolute;right:7%;top:4%;width:6px;height:11px;border:solid #1f1b17;border-width:0 2.5px 2.5px 0;border-radius:1px;rotate:40deg}
+.mundo .pasado::after{content:"";position:absolute;right:2px;top:-6px;width:6px;height:12px;border:solid #1f1b17;border-width:0 2.5px 2.5px 0;border-radius:1px;rotate:40deg}
 .mundo .aqui{scale:1.14;z-index:4}
 .mundo .aqui span{text-decoration:underline 3px;text-underline-offset:3px}
 .mundo .sigue{animation:late 1.2s ease-in-out infinite alternate}
@@ -91,7 +91,7 @@ textarea::placeholder{color:#1f1b1799}
 .camino{display:flex;gap:26px;margin:0 4px 6px 12px;isolation:isolate;--nw:auto;--nh:56px;--fn:14px}
 .camino .posit{flex:1 1 0;max-width:116px;min-width:0}
 .camino .posit:not(:last-child)::after{content:"";position:absolute;z-index:-2;left:calc(100% - 10px);top:44%;width:46px;height:9px;background:var(--t);box-shadow:-2px 3px 3px #5b4f4066}
-.camino.salto .posit:not(:last-child)::after{background:repeating-linear-gradient(90deg,var(--t) 0 9px,#0000 9px 15px);box-shadow:none}
+.camino .posit.salta:not(:last-child)::after{background:repeating-linear-gradient(90deg,var(--t) 0 9px,#0000 9px 15px);box-shadow:none}
 form label{display:block;font-weight:700;margin-top:24px;font-size:18px;text-wrap:balance}
 input{width:min(100%,340px);height:50px;margin-top:8px;border:0;border-bottom:3px solid #1f1b17;border-radius:0;background:#fbf7ec;font:550 19px/1 Shantell,cursive;padding:0 12px;color:#1f1b17}
 input::placeholder{color:#5a5146}
@@ -124,7 +124,7 @@ input::placeholder{color:#5a5146}
   .hoja:not(.chica){width:370px;margin:36px 0 40px 22px}.hoja:not(.chica) textarea{font-size:24px;padding:26px 26px 32px}
   #plan .dentro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 5vw;align-items:center}#plan .dentro>*{grid-column:1}#plan .dentro>.volver,#plan .dentro>h2{grid-column:1/-1;justify-self:start}
   #plan .dentro>.camino{grid-column:2;grid-row:3/5;flex-direction:column-reverse;align-items:center;justify-content:center;gap:30px;--nw:190px;--nh:min(108px,calc(64vh/var(--n) - 30px));--fn:clamp(16px,calc(var(--nh)*.22),24px);margin:16px 0 0}
-  .camino .posit{flex:none;max-width:none}.camino .posit:not(:last-child)::after{left:47%;top:auto;bottom:calc(100% - 9px);width:13px;height:56px}.camino.salto .posit:not(:last-child)::after{background:repeating-linear-gradient(var(--t) 0 10px,#0000 10px 17px)}
+  .camino .posit{flex:none;max-width:none}.camino .posit:not(:last-child)::after{left:47%;top:auto;bottom:calc(100% - 9px);width:13px;height:56px}.camino .posit.salta:not(:last-child)::after{background:repeating-linear-gradient(var(--t) 0 10px,#0000 10px 17px)}
   .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 6vw;align-items:start}
   #duda .tarjetas{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:48px 40px}#duda .tarjeta{min-height:270px}
   .par{margin:34px 0 34px 14px;gap:40px;flex-direction:column}.chica{width:min(100%,380px);min-height:170px;font-size:18px;padding:20px 22px 26px}
@@ -141,6 +141,8 @@ input::placeholder{color:#5a5146}
   .lienzo{inset:0 0 var(--pie,190px)}
   .pie{display:block;top:auto;right:0;width:auto;padding:0 3.4vw 18px}.pie>*,.pie .marca,.pie p#mc{position:static}.pie .marca{margin:0 0 .4em}.pie h1{font-size:32px}.pie p#ms{width:auto;height:auto;margin-top:.4em;font-size:17px}.pie .fila{margin-top:14px}
 }
+/* celular bajo: lo mismo */
+@media (max-aspect-ratio:115/100) and (max-height:720px){#plan .hoja{width:min(62vw,220px);margin:14px auto 20px 6vw}#plan h2{font-size:26px}#plan .intro{font-size:16px}}
 /* laptop: que el botón de seguir no quede cortado abajo */
 @media (min-aspect-ratio:115/100) and (max-height:1000px){
   h1,h2{--ft:min(3.5vw,6vh)}

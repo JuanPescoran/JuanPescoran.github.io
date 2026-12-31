@@ -31,6 +31,19 @@ function camino(de, a) {
   while (q.length) { const c = q.shift(), u = c.at(-1); if (u === a) return c.slice(1, -1); for (const s of PUESTOS[u].sigue) if (!v.has(s)) { v.add(s); q.push([...c, s]); } }
   return null;
 }
+// ---- pasar a otra ruta es especializarse, no empezar otra carrera
+const TEMA = { tronco: 'desarrollo', tecnica: 'desarrollo', arquitectura: 'arquitectura', gente: 'llevar gente', infra: 'infraestructura', seguridad: 'seguridad', datos: 'datos', ia: 'IA', calidad: 'calidad', proyectos: 'proyectos', producto: 'producto', diseno: 'diseño', cuenta: 'trabajar por tu cuenta' };
+const FAMILIA = { tronco: 'dev', tecnica: 'dev', arquitectura: 'dev', gente: 'dev', ia: 'datos', producto: 'proyectos' };
+const altura = k => Math.round(PUESTOS[k].en[1]);
+// lo que hay en medio de la otra ruta, sin mandarlo más abajo de donde ya está
+const desvio = (de, a) => (camino('junior', a) || []).filter(k => k !== de && altura(k) >= altura(de) && !pasado(k));
+function especialidad(de, a) {
+  const x = PUESTOS[de].ruta, y = PUESTOS[a].ruta, antes = desvio(de, a), fx = FAMILIA[x] || x, fy = FAMILIA[y] || y;
+  return (fx === fy
+    ? 'Queda cerca de lo tuyo: casi todo lo que sabes te sirve.' + (TEMA[x] === TEMA[y] || TEMA[y] === 'desarrollo' ? '' : ` Te falta lo de ${TEMA[y]}.`)
+    : `Te toca especializarte. Lo que ya sabes te sirve de base; lo de ${fy === 'dev' ? 'desarrollo' : TEMA[y]} lo aprendes desde cero.`)
+    + (antes.length ? ` Lo normal es pasar antes por ${junta(antes.map(nom))}.` : '');
+}
 // de dónde se toma lo que piden: del puesto, o del más cercano que sí tenga avisos
 function fuente(k) { const v = new Set(); while (!PUESTOS[k].pide && !v.has(k)) { v.add(k); k = PUESTOS[k].mira; } return PUESTOS[k].pide ? k : 'junior'; }
 const lista = () => e.voy ? PUESTOS[fuente(e.voy)].pide : {};
@@ -88,7 +101,7 @@ function pintaMapa(centra) {
   $('ms').textContent = !p ? `Toca el puesto donde estás hoy. Son ${Object.keys(PUESTOS).length}, repartidos en ${Object.keys(RUTAS).length - 1} rutas.${mw > W + 20 ? ' Arrastra el muro para ver las demás.' : ''}`
     : (f.length > 1 ? `Desde ${nom(e.estoy)} puedes terminar en ${f.length} sitios distintos. Toca uno, o cualquiera del camino.`
     : f.length ? `Desde ${nom(e.estoy)} el camino va a ${nom(f[0])}.`
-    : `Más arriba de ${nom(e.estoy)} no pusimos nada.`) + (Object.keys(PUESTOS).every(vivo) ? '' : ' Lo gris es cambiar de carrera.');
+    : `Más arriba de ${nom(e.estoy)} no pusimos nada.`) + (Object.keys(PUESTOS).every(vivo) ? '' : ' Lo gris es otra especialidad.');
   $('mb').hidden = !p; $('nose').hidden = !p?.sigue.length; $('mc').hidden = !!p || !HAY_HOJA;
   if (debajo.matches) { const h = document.querySelector('#mapa .pie').offsetHeight + 10; if (Math.abs((pintaMapa.pie || 0) - h) > 1) { pintaMapa.pie = h; $('mapa').style.setProperty('--pie', h + 'px'); return pintaMapa(centra); } }
   if (centra) { const c = PUESTOS[e.estoy || 'junior'].en; caja.scrollTo({ left: X(c[0]) - W / 2, top: Y(c[1]) - H * .62, behavior: centra === 'suave' && !quieto.matches ? 'smooth' : 'instant' }); }
@@ -128,16 +141,16 @@ const PINTA = {
   },
   plan() {
     $('antes').value = e.antes && e.antes !== 'Nada' ? e.antes : ''; $('pok').disabled = !$('antes').value.trim();
-    const medio = camino(e.estoy, e.voy), c = $('pc');
-    $('pt').textContent = `¿Qué ibas a hacer esta semana para ${medio === null ? 'pasarte' : 'llegar'} a ${nom(e.voy)}?`;
-    $('pi').hidden = medio !== null; $('pi').textContent = `De ${nom(e.estoy)} no se sube a ${nom(e.voy)}: sería cambiar de carrera. Si no era eso, vuelve y toca otro.`; c.textContent = ''; c.classList.toggle('salto', medio === null);
-    c.setAttribute('aria-label', medio === null ? 'Cambio de ruta' : 'Tu camino');
-    let ruta = [e.estoy, ...(medio || []), e.voy];
+    const sube = camino(e.estoy, e.voy), otra = sube === null, medio = otra ? desvio(e.estoy, e.voy) : sube, c = $('pc');
+    $('pt').textContent = `¿Qué ibas a hacer esta semana para ${otra ? 'pasarte' : 'llegar'} a ${nom(e.voy)}?`;
+    $('pi').hidden = !otra; $('pi').textContent = otra ? especialidad(e.estoy, e.voy) : '';
+    c.textContent = ''; c.setAttribute('aria-label', otra ? 'Otra especialidad' : 'Tu camino');
+    let ruta = [e.estoy, ...medio, e.voy];
     if (!ancho.matches && ruta.length > 3) ruta = [ruta[0], `${ruta.length - 2}\u00a0más`, ruta.at(-1)];
     else if (ruta.length > 6) ruta = [...ruta.slice(0, 2), `${ruta.length - 4}\u00a0más`, ...ruta.slice(-2)];
     c.style.setProperty('--n', ruta.length);
     ruta.forEach((k, i) => {
-      const p = PUESTOS[k] || PUESTOS[medio[0]], sig = PUESTOS[ruta[i + 1]] || PUESTOS[medio?.[0]] || p, x = crea('span', 'posit');
+      const p = PUESTOS[k] || PUESTOS[medio[0]], sig = PUESTOS[ruta[i + 1]] || PUESTOS[medio[0]] || p, x = crea('span', otra && !i ? 'posit salta' : 'posit');
       x.style.cssText = `--g:${[-1.6, 1.3, -1, 1.8, -1.2, .9, -1.5][i]}deg;--im:url(img/n-${p.ruta}-${i % 3}.webp);--t:${RUTAS[sig.ruta].tinta}`;
       x.append(crea('span', '', PUESTOS[k]?.nombre || k)); c.append(x);
     });
