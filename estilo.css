@@ -193,10 +193,7 @@ footer{text-align:center;padding:24px 20px 36px;font-size:1rem}
 #proyectos{z-index:1}
 
 /* cambio de idioma */
-.raya{position:fixed;left:0;top:0;width:120px;height:100vh;height:100dvh;pointer-events:none;view-transition-name:raya;background:linear-gradient(90deg,transparent,#ff5c4210 30%,#ff5c4240 46%,#ffb4a0 49.2%,#ffd5c9 50%,#ffb4a0 50.8%,#ff5c4240 54%,#ff5c4210 70%,transparent)}
-::view-transition{pointer-events:none}
-::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none;mix-blend-mode:normal}
-::view-transition-group(raya){right:auto;width:120px;transform:translateX(-200px)}
+.raya{position:fixed;left:0;top:0;width:120px;height:100vh;height:100dvh;pointer-events:none;z-index:6;background:linear-gradient(90deg,transparent,#ff5c4210 30%,#ff5c4240 46%,#ffb4a0 49.2%,#ffd5c9 50%,#ffb4a0 50.8%,#ff5c4240 54%,#ff5c4210 70%,transparent)}
 
 /* mientras algo carga: una órbita, nunca un relleno a medias */
 .carga{position:relative}
@@ -210,3 +207,5 @@ html:not(.sinluz) #portada:not(.vivo) #mundo::after,html:not(.sinluz) #contacto:
 .paradas li:has(img.sin),#notas a:has(img.sin){position:relative}
 .sinluz #horizonte{background:url(img/agujero-fijo.webp) center/contain no-repeat;mix-blend-mode:lighten}
 @media(prefers-reduced-motion:reduce){.carga::after,#mundo::after,#horizonte::after{animation:none!important}}
+.clon{position:absolute;left:0;top:0;width:100%;overflow:hidden;z-index:4;pointer-events:none}
+.clon *,.clon *::before,.clon *::after{animation:none!important;transition:none!important}

@@ -30,26 +30,50 @@ const estado = {
     this.luz = barrido.a + (barrido.b - barrido.a) * suave(k);
   },
 };
-let elPlaneta = null, meta = null, paso = null;
+let elPlaneta = null, termina = null;
+/* Las piezas que se mueven al bajar: la copia las sigue para que ambos lados vayan juntos */
+const CON_PESO = '.titulo, .astro, #lunas .carrusel, #notas li, .paradas img, .paradas li > div, #bitacora article';
+/* La página de antes, copiada tal cual encima de la nueva. Va en el documento, así que baja y sube con ella. */
+function copiaAntes() {
+  const capa = document.createElement('div'); capa.className = 'clon'; capa.inert = true; capa.setAttribute('aria-hidden', 'true');
+  capa.style.background = document.documentElement.style.background;
+  for (const el of $$('body > header, body > main, body > footer')) {
+    const c = el.cloneNode(true), de = [...el.querySelectorAll('canvas')], a = [...c.querySelectorAll('canvas')];
+    de.forEach((cv, i) => { cv.pinta?.(); a[i].width = cv.width; a[i].height = cv.height; if (cv.width && cv.height) a[i].getContext('2d').drawImage(cv, 0, 0); });
+    capa.appendChild(c);
+  }
+  return capa;
+}
 /* la línea del día cruza toda la pantalla: a un lado queda la página de antes y al otro la nueva */
 function cambia(l) {
-  paso?.skipTransition();
-  if (l === (meta ?? lengua)) return;
-  meta = l;
+  termina?.();
+  if (l === lengua) return;
   const b = l === 'en' ? 1 : 0;
-  const listo = () => { barrido = null; meta = null; estado.luz = b; elPlaneta?.pinta(); };
-  if (QUIETO.matches || !document.startViewTransition) { aplica(l); listo(); return; }
+  if (QUIETO.matches) { aplica(l); estado.luz = b; elPlaneta?.pinta(); return; }
+  const raiz = document.documentElement, y0 = scrollY;
+  /* un texto a media pantalla sirve de ancla: queda a la misma altura en los dos idiomas */
+  const ancla = $$('main [data-en]').map(e => [e, e.getBoundingClientRect().top]).sort((p, q) => Math.abs(p[1] - innerHeight * .4) - Math.abs(q[1] - innerHeight * .4))[0];
+  const capa = copiaAntes(), vivas = $$(CON_PESO), copias = [...capa.querySelectorAll(CON_PESO)], carril = $('#carril'), corrido = carril.scrollLeft;
+  raiz.style.overflowAnchor = 'none';
+  aplica(l);
+  if (y0 > 0 && ancla) scrollTo({ top: scrollY + ancla[0].getBoundingClientRect().top - ancla[1], behavior: 'instant' });
   const raya = document.createElement('div'); raya.className = 'raya'; raya.setAttribute('aria-hidden', 'true');
-  const este = paso = document.startViewTransition(() => { aplica(l); document.body.appendChild(raya); });
-  este.ready.then(() => {
-    barrido = { a: estado.luz, b, desde: performance.now() }; elPlaneta?.pinta();
-    const W = document.documentElement.clientWidth, desde = b ? 1.08 * W : -.08 * W, hasta = b ? -.08 * W : 1.08 * W;
-    const xs = Array.from({ length: 25 }, (_, i) => desde + (hasta - desde) * suave(i / 24));
-    const anima = (pseudoElement, cuadros) => document.documentElement.animate(cuadros, { duration: 1300, fill: 'both', pseudoElement });
-    anima('::view-transition-new(root)', { clipPath: xs.map(x => b ? `inset(0 0 0 ${x}px)` : `inset(0 ${W - x}px 0 0)`) });
-    anima('::view-transition-group(raya)', { transform: xs.map(x => `translateX(${x - 60}px)`) });
-  }).catch(() => {});
-  este.finished.finally(() => { raya.remove(); if (paso === este) { paso = null; listo(); } });
+  capa.style.top = scrollY - y0 + 'px'; capa.style.height = raiz.scrollHeight - (scrollY - y0) + 'px';
+  document.body.append(capa, raya);
+  capa.querySelector('#carril').scrollLeft = corrido;
+  barrido = { a: estado.luz, b, desde: performance.now() }; elPlaneta?.pinta();
+  let id = 0;
+  const cuadro = () => {
+    const k = Math.min(1, (performance.now() - barrido.desde) / 1300), W = raiz.clientWidth;
+    const desde = b ? 1.08 * W : -.08 * W, hasta = b ? -.08 * W : 1.08 * W, x = desde + (hasta - desde) * suave(k);
+    capa.style.clipPath = b ? `inset(0 ${W - x}px 0 0)` : `inset(0 0 0 ${x}px)`;
+    raya.style.transform = `translateX(${x - 60}px)`;
+    vivas.forEach((v, i) => { const c = copias[i]; if (c) { c.style.translate = v.style.translate; c.style.scale = v.style.scale; c.style.opacity = v.style.opacity; } });
+    if (k < 1) id = requestAnimationFrame(cuadro); else termina();
+  };
+  const reloj = setTimeout(() => termina?.(), 1800);
+  termina = () => { termina = null; cancelAnimationFrame(id); clearTimeout(reloj); capa.remove(); raya.remove(); raiz.style.overflowAnchor = ''; barrido = null; estado.luz = b; elPlaneta?.pinta(); };
+  cuadro();
 }
 $$('[data-lang]').forEach(b => b.onclick = () => cambia(b.dataset.lang));
 $('#alba').onclick = $('#mundo').onclick = () => cambia(lengua === 'es' ? 'en' : 'es');
