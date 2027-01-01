@@ -59,18 +59,95 @@
  ],
  "nuevo": [
   {
+   "t": "Solving Advent of Code “Amplification Circuit” in Co",
+   "u": "https://abhinavsarkar.net/posts/solving-aoc19-amp-circuit/",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798804066000
+  },
+  {
+   "t": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+   "u": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+   "de": "The Hacker News",
+   "c": "seguridad",
+   "f": 1798803000000
+  },
+  {
+   "t": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+   "u": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+   "de": "The Hacker News",
+   "c": "seguridad",
+   "f": 1798802428000
+  },
+  {
+   "t": "What are you doing this weekend?",
+   "u": "https://lobste.rs/s/zremyf/what_are_you_doing_this_weekend",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798802173000
+  },
+  {
+   "t": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+   "u": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+   "de": "The Hacker News",
+   "c": "seguridad",
+   "f": 1798799564000
+  },
+  {
+   "t": "How software development lost its way, and how we can continue to make serious software",
+   "u": "https://berthub.eu/articles/posts/how-software-development-lost-its-way-but-we-should-continue-with-serious-software/",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798792423000
+  },
+  {
+   "t": "LeaderboardCoup Campaign Hijacks skills.sh Rankings with 10,000 Malicious Agent Skills",
+   "u": "https://www.infoq.com/news/2027/01/malicious-skills-infostealer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+   "de": "InfoQ",
+   "c": "comunidad",
+   "f": 1798790880000
+  },
+  {
+   "t": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
+   "u": "https://github.com/openai/codex/issues/71902",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798788070000
+  },
+  {
+   "t": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+   "u": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+   "de": "The Hacker News",
+   "c": "seguridad",
+   "f": 1798786949000
+  },
+  {
+   "t": "Supporting UTF-16/32 in ClickHouse",
+   "u": "https://hp77-creator.github.io/blogs/clickhouse-utf-bom-support",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798786655000
+  },
+  {
+   "t": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+   "u": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+   "de": "The Hacker News",
+   "c": "seguridad",
+   "f": 1798786478000
+  },
+  {
+   "t": "Dow dumped record amount of likely cancer-causing toxin into Mississippi River",
+   "u": "https://floodlightnews.org/dow-dioxane-mississippi-river-louisiana/",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798782862000
+  },
+  {
    "t": "Some purchases in the Claude iOS app failed or were delayed",
    "u": "https://status.claude.com/incidents/69zc2j27fhhf",
    "de": "Estado Claude",
    "c": "caidas",
    "f": 1798773548000
-  },
-  {
-   "t": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
-   "u": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
-   "de": "The Hacker News",
-   "c": "seguridad",
-   "f": 1798769006000
   },
   {
    "t": "[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI resear",
@@ -87,6 +164,13 @@
    "f": 1798767552000
   },
   {
+   "t": "Keeping SSH keys off my laptop",
+   "u": "https://gavin.carothers.name/2026/12/31/keeping-ssh-keys-off-my-laptop/",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798765983000
+  },
+  {
    "t": "Cookies refreshed: RFC 10025",
    "u": "https://daniel.haxx.se/blog/2027/01/01/cookies-refreshed-rfc-10025/",
    "de": "Lobsters",
@@ -94,11 +178,11 @@
    "f": 1798763676000
   },
   {
-   "t": "Meta: Should Lobsters allow LaTeX in comments?",
-   "u": "https://lobste.rs/s/aosbir/meta_should_lobsters_allow_latex",
-   "de": "Lobsters",
+   "t": "Optimus 3 🤖, Grok 5 🧠, 2027 predictions 🔮",
+   "u": "https://tldr.tech/tech/2027-01-01",
+   "de": "TLDR",
    "c": "comunidad",
-   "f": 1798761375000
+   "f": 1798761600000
   },
   {
    "t": "unkernel",
@@ -108,13 +192,6 @@
    "f": 1798760859000
   },
   {
-   "t": "What Do People Do All Day?",
-   "u": "https://bcantrill.dtrace.org/2026/12/31/what-do-people-do-all-day/",
-   "de": "Hacker News",
-   "c": "comunidad",
-   "f": 1798760718000
-  },
-  {
    "t": "Grok 5 and River-1-Base",
    "u": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
    "de": "Simon Willison",
@@ -122,32 +199,18 @@
    "f": 1798760016000
   },
   {
-   "t": "The Mac I Want is Linux",
-   "u": "https://ignorethecode.net/blog/2026/12/30/the_mac_i_want_is_linux/",
-   "de": "Lobsters",
-   "c": "comunidad",
-   "f": 1798756504000
-  },
-  {
-   "t": "Tattle HN: Opus 5.5 is aggressivly checking licenses",
+   "t": "Tell HN: Opus 5.5 is aggressively checking licenses",
    "u": "https://news.ycombinator.com/item?id=51139671",
    "de": "Hacker News",
    "c": "comunidad",
    "f": 1798756382000
   },
   {
-   "t": "Ask HN: Good Alternatives to Claude?",
-   "u": "https://news.ycombinator.com/item?id=51139409",
+   "t": "Open Problems in History",
+   "u": "https://historyproblems.com/about",
    "de": "Hacker News",
    "c": "comunidad",
-   "f": 1798754700000
-  },
-  {
-   "t": "Contributing to Firefox in 2026",
-   "u": "https://sajidanwar.com/blog/2026/contributing-to-firefox/",
-   "de": "Lobsters",
-   "c": "comunidad",
-   "f": 1798754145000
+   "f": 1798756114000
   },
   {
    "t": "Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)",
@@ -169,20 +232,6 @@
    "de": "The New Stack",
    "c": "comunidad",
    "f": 1798750459000
-  },
-  {
-   "t": "Grok 5",
-   "u": "https://spacexsi.com/news/grok-5",
-   "de": "Hacker News",
-   "c": "comunidad",
-   "f": 1798749819000
-  },
-  {
-   "t": "The Contract Is the DRM, or, That One Time I Was an Expert Witness",
-   "u": "https://zyghost.com/articles/expert-witness.html",
-   "de": "Lobsters",
-   "c": "comunidad",
-   "f": 1798748019000
   },
   {
    "t": "Elevated errors with ChatGPT Work and Projects",
@@ -211,13 +260,6 @@
    "de": "The Register",
    "c": "comunidad",
    "f": 1798746170000
-  },
-  {
-   "t": "River-1-Base: 2.66T-parameter open-weight model",
-   "u": "https://river.ai/river-1-base",
-   "de": "Hacker News",
-   "c": "comunidad",
-   "f": 1798742142000
   },
   {
    "t": "Kubernetes v1.38: Reporting Node Drain Progress",
@@ -262,13 +304,6 @@
    "f": 1798732187000
   },
   {
-   "t": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
-   "u": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
-   "de": "The Hacker News",
-   "c": "seguridad",
-   "f": 1798730246000
-  },
-  {
    "t": "Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses",
    "u": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
    "de": "InfoQ",
@@ -309,34 +344,6 @@
    "de": "InfoQ",
    "c": "comunidad",
    "f": 1798718400000
-  },
-  {
-   "t": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
-   "u": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
-   "de": "The Hacker News",
-   "c": "seguridad",
-   "f": 1798718041000
-  },
-  {
-   "t": "How Artificial Intelligence Changes the Work of Software Engineers",
-   "u": "https://www.infoq.com/news/2026/12/AI-work-software-engineer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-   "de": "InfoQ",
-   "c": "comunidad",
-   "f": 1798717980000
-  },
-  {
-   "t": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
-   "u": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
-   "de": "The Hacker News",
-   "c": "seguridad",
-   "f": 1798707091000
-  },
-  {
-   "t": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
-   "u": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
-   "de": "The Hacker News",
-   "c": "seguridad",
-   "f": 1798706915000
   },
   {
    "t": "New Vim flaw allows Linux, macOS command execution when opening files",
@@ -463,27 +470,6 @@
    "de": "Node.js",
    "c": "lenguajes",
    "f": 1798639215000
-  },
-  {
-   "t": "Quoting Helen Toner",
-   "u": "https://simonwillison.net/2026/Dec/30/helen-toner/",
-   "de": "Simon Willison",
-   "c": "gente",
-   "f": 1798634662000
-  },
-  {
-   "t": "[AINews] AI Engineer Europe: the Major Themes of 2027",
-   "u": "https://latent.space/p/ainews-gemini-4-breach/",
-   "de": "Latent Space",
-   "c": "gente",
-   "f": 1798627207000
-  },
-  {
-   "t": "Vercel’s response to the NSA guidance on post-quantum cryptography",
-   "u": "https://vercel.com/blog/vercels-response-to-the-nsa-guidance-on-post-quantum-cryptography",
-   "de": "Vercel",
-   "c": "herramientas",
-   "f": 1798606800000
   }
  ]
 }
