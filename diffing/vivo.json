@@ -59,11 +59,60 @@
  ],
  "nuevo": [
   {
+   "t": "Some purchases in the Claude iOS app failed or were delayed",
+   "u": "https://status.claude.com/incidents/69zc2j27fhhf",
+   "de": "Estado Claude",
+   "c": "caidas",
+   "f": 1798773548000
+  },
+  {
+   "t": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+   "u": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+   "de": "The Hacker News",
+   "c": "seguridad",
+   "f": 1798769006000
+  },
+  {
+   "t": "[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI resear",
+   "u": "https://latent.space/p/ainews-grok-5/",
+   "de": "Latent Space",
+   "c": "gente",
+   "f": 1798769002000
+  },
+  {
+   "t": "Quoting Ben Collins",
+   "u": "https://simonwillison.net/2027/Jan/1/ben-collins/",
+   "de": "Simon Willison",
+   "c": "gente",
+   "f": 1798767552000
+  },
+  {
+   "t": "Cookies refreshed: RFC 10025",
+   "u": "https://daniel.haxx.se/blog/2027/01/01/cookies-refreshed-rfc-10025/",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798763676000
+  },
+  {
+   "t": "Meta: Should Lobsters allow LaTeX in comments?",
+   "u": "https://lobste.rs/s/aosbir/meta_should_lobsters_allow_latex",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798761375000
+  },
+  {
    "t": "unkernel",
    "u": "https://simonwillison.net/2026/Dec/31/unkernel/",
    "de": "Simon Willison",
    "c": "gente",
    "f": 1798760859000
+  },
+  {
+   "t": "What Do People Do All Day?",
+   "u": "https://bcantrill.dtrace.org/2026/12/31/what-do-people-do-all-day/",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798760718000
   },
   {
    "t": "Grok 5 and River-1-Base",
@@ -80,18 +129,32 @@
    "f": 1798756504000
   },
   {
+   "t": "Tattle HN: Opus 5.5 is aggressivly checking licenses",
+   "u": "https://news.ycombinator.com/item?id=51139671",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798756382000
+  },
+  {
+   "t": "Ask HN: Good Alternatives to Claude?",
+   "u": "https://news.ycombinator.com/item?id=51139409",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798754700000
+  },
+  {
+   "t": "Contributing to Firefox in 2026",
+   "u": "https://sajidanwar.com/blog/2026/contributing-to-firefox/",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798754145000
+  },
+  {
    "t": "Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)",
    "u": "https://latent.space/p/2026-recap/",
    "de": "Latent Space",
    "c": "gente",
    "f": 1798753060000
-  },
-  {
-   "t": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
-   "u": "https://twitter.com/thdxr/status/2138493207973376212",
-   "de": "Hacker News",
-   "c": "comunidad",
-   "f": 1798751555000
   },
   {
    "t": "Virginia declares state of emergency over escalating AI cyberattacks",
@@ -122,11 +185,11 @@
    "f": 1798748019000
   },
   {
-   "t": "Anchorsort: Simple Stable In-Place O(n log n) Sorting",
-   "u": "https://orlp.net/blog/anchorsort/",
-   "de": "Lobsters",
-   "c": "comunidad",
-   "f": 1798746940000
+   "t": "Elevated errors with ChatGPT Work and Projects",
+   "u": "https://status.openai.com//incidents/01MB7AAGHASVXSPJ2ZP2PPWX8S",
+   "de": "Estado OpenAI",
+   "c": "caidas",
+   "f": 1798747740362
   },
   {
    "t": "DBTrail Uses DuckDB and Parquet for PostgreSQL Analytics",
@@ -150,13 +213,6 @@
    "f": 1798746170000
   },
   {
-   "t": "Some purchases in the Claude iOS app failed or were delayed",
-   "u": "https://status.claude.com/incidents/69zc2j27fhhf",
-   "de": "Estado Claude",
-   "c": "caidas",
-   "f": 1798745536000
-  },
-  {
    "t": "River-1-Base: 2.66T-parameter open-weight model",
    "u": "https://river.ai/river-1-base",
    "de": "Hacker News",
@@ -164,11 +220,11 @@
    "f": 1798742142000
   },
   {
-   "t": "Ruby 4.1 changes",
-   "u": "https://rubyreferences.github.io/rubychanges/4.1.html",
-   "de": "Lobsters",
-   "c": "comunidad",
-   "f": 1798741575000
+   "t": "Kubernetes v1.38: Reporting Node Drain Progress",
+   "u": "https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/",
+   "de": "Kubernetes",
+   "c": "nube",
+   "f": 1798741800000
   },
   {
    "t": "OpenAI engineer says AI helps fix dozens of bugs a week — I’m working harder than ever",
@@ -176,13 +232,6 @@
    "de": "The New Stack",
    "c": "comunidad",
    "f": 1798740329000
-  },
-  {
-   "t": "Building a tiny proof checker",
-   "u": "https://bernsteinbear.com/blog/tiny-proof/",
-   "de": "Lobsters",
-   "c": "comunidad",
-   "f": 1798739515000
   },
   {
    "t": "Rebuilding PayPal's Chargehound in One Week with a Coordinated Multi-Agent Workflow",
@@ -197,13 +246,6 @@
    "de": "ByteByteGo",
    "c": "gente",
    "f": 1798734668000
-  },
-  {
-   "t": "Claude Sift Beacon Evidence",
-   "u": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
-   "de": "Hacker News",
-   "c": "comunidad",
-   "f": 1798734144000
   },
   {
    "t": "Anthropic confirms failed cyberattacks amid Google AI breach",
@@ -225,13 +267,6 @@
    "de": "The Hacker News",
    "c": "seguridad",
    "f": 1798730246000
-  },
-  {
-   "t": "ChatGPT Desktop uploads local code with training and analytics off",
-   "u": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-   "de": "Hacker News",
-   "c": "comunidad",
-   "f": 1798729285000
   },
   {
    "t": "Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses",
@@ -302,13 +337,6 @@
    "de": "The Hacker News",
    "c": "seguridad",
    "f": 1798706915000
-  },
-  {
-   "t": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
-   "u": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
-   "de": "The Hacker News",
-   "c": "seguridad",
-   "f": 1798706059000
   },
   {
    "t": "New Vim flaw allows Linux, macOS command execution when opening files",
@@ -456,34 +484,6 @@
    "de": "Vercel",
    "c": "herramientas",
    "f": 1798606800000
-  },
-  {
-   "t": "Jarvis",
-   "u": "https://simonwillison.net/2026/Dec/30/jarvis/",
-   "de": "Simon Willison",
-   "c": "gente",
-   "f": 1798594091000
-  },
-  {
-   "t": "Quoting Amos Wenger",
-   "u": "https://simonwillison.net/2026/Dec/30/amos-wenger/",
-   "de": "Simon Willison",
-   "c": "gente",
-   "f": 1798593563000
-  },
-  {
-   "t": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World’s Open Data",
-   "u": "https://huggingface.co/blog/agentic-resource-discovery",
-   "de": "Hugging Face",
-   "c": "ia",
-   "f": 1798588800000
-  },
-  {
-   "t": "Hackers steal Gemini 🤖, SpaceX lunar internet 🛰️, removing software layers 🧑‍💻",
-   "u": "https://tldr.tech/tech/2026-12-30",
-   "de": "TLDR",
-   "c": "comunidad",
-   "f": 1798588800000
   }
  ]
 }
