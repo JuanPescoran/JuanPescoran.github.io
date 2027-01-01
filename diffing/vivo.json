@@ -59,11 +59,95 @@
  ],
  "nuevo": [
   {
-   "t": "Solving Advent of Code “Amplification Circuit” in Co",
-   "u": "https://abhinavsarkar.net/posts/solving-aoc19-amp-circuit/",
+   "t": "Elevated R2 Latency",
+   "u": "https://www.cloudflarestatus.com/incidents/j3evxpmhjttq",
+   "de": "Estado Cloudflare",
+   "c": "caidas",
+   "f": 1798835760000
+  },
+  {
+   "t": "Lisp interpreter in SQL",
+   "u": "https://explainextended.com/2025/12/31/happy-new-year-17/",
    "de": "Lobsters",
    "c": "comunidad",
-   "f": 1798804066000
+   "f": 1798829681000
+  },
+  {
+   "t": "Tell HN: Travis CI shutting down by July 2027",
+   "u": "https://news.ycombinator.com/item?id=51150413",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798829315000
+  },
+  {
+   "t": "OoOpsie: A new project from Matt Godbolt",
+   "u": "https://ooopsie.dev/#program=sum-array",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798828345000
+  },
+  {
+   "t": "Doing more with less in the age of AI",
+   "u": "https://www.paulox.net/2027/01/01/doing-more-with-less-in-the-age-of-ai/",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798827605000
+  },
+  {
+   "t": "A researcher typed hi into OpenAI’s Codex — and seven private credentials left his computer",
+   "u": "https://thenewstack.io/openai-codex-analytics-bug/",
+   "de": "The New Stack",
+   "c": "comunidad",
+   "f": 1798827485000
+  },
+  {
+   "t": "SpaceX takes ownership of all inputs to Grok",
+   "u": "https://twitter.com/Senerman/status/2138786177440219534",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798825061000
+  },
+  {
+   "t": "TRELLIS.3",
+   "u": "https://microsoft.github.io/TRELLIS.3/",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798823218000
+  },
+  {
+   "t": "Newer Claude seems more willing to implement user tracking",
+   "u": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798821510000
+  },
+  {
+   "t": "Qubes virtio-gpu Technical Preview",
+   "u": "https://forum.qubes-os.org/t/qubes-virtio-gpu-technical-preview/44790",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798818555000
+  },
+  {
+   "t": "Agents Don’t Hallucinate",
+   "u": "https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798816941000
+  },
+  {
+   "t": "Functor, Applicative, Monad",
+   "u": "https://vitez.me/functor-applicative-monad",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798812819000
+  },
+  {
+   "t": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+   "u": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+   "de": "BleepingComputer",
+   "c": "seguridad",
+   "f": 1798810299000
   },
   {
    "t": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
@@ -80,11 +164,11 @@
    "f": 1798802428000
   },
   {
-   "t": "What are you doing this weekend?",
-   "u": "https://lobste.rs/s/zremyf/what_are_you_doing_this_weekend",
-   "de": "Lobsters",
+   "t": "Show HN: Plan all 12 months on one screen like a wall calendar, no scrolling",
+   "u": "https://github.com/ianchitdas/Cadence",
+   "de": "Show HN",
    "c": "comunidad",
-   "f": 1798802173000
+   "f": 1798800395000
   },
   {
    "t": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
@@ -94,25 +178,11 @@
    "f": 1798799564000
   },
   {
-   "t": "How software development lost its way, and how we can continue to make serious software",
-   "u": "https://berthub.eu/articles/posts/how-software-development-lost-its-way-but-we-should-continue-with-serious-software/",
-   "de": "Lobsters",
-   "c": "comunidad",
-   "f": 1798792423000
-  },
-  {
    "t": "LeaderboardCoup Campaign Hijacks skills.sh Rankings with 10,000 Malicious Agent Skills",
    "u": "https://www.infoq.com/news/2027/01/malicious-skills-infostealer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
    "de": "InfoQ",
    "c": "comunidad",
    "f": 1798790880000
-  },
-  {
-   "t": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
-   "u": "https://github.com/openai/codex/issues/71902",
-   "de": "Hacker News",
-   "c": "comunidad",
-   "f": 1798788070000
   },
   {
    "t": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
@@ -122,25 +192,11 @@
    "f": 1798786949000
   },
   {
-   "t": "Supporting UTF-16/32 in ClickHouse",
-   "u": "https://hp77-creator.github.io/blogs/clickhouse-utf-bom-support",
-   "de": "Lobsters",
-   "c": "comunidad",
-   "f": 1798786655000
-  },
-  {
    "t": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
    "u": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
    "de": "The Hacker News",
    "c": "seguridad",
    "f": 1798786478000
-  },
-  {
-   "t": "Dow dumped record amount of likely cancer-causing toxin into Mississippi River",
-   "u": "https://floodlightnews.org/dow-dioxane-mississippi-river-louisiana/",
-   "de": "Hacker News",
-   "c": "comunidad",
-   "f": 1798782862000
   },
   {
    "t": "Some purchases in the Claude iOS app failed or were delayed",
@@ -164,18 +220,39 @@
    "f": 1798767552000
   },
   {
-   "t": "Keeping SSH keys off my laptop",
-   "u": "https://gavin.carothers.name/2026/12/31/keeping-ssh-keys-off-my-laptop/",
-   "de": "Hacker News",
-   "c": "comunidad",
-   "f": 1798765983000
+   "t": "River-1-Base now available on AI Gateway",
+   "u": "https://vercel.com/changelog/river-1-base-now-available-on-ai-gateway",
+   "de": "Vercel",
+   "c": "herramientas",
+   "f": 1798761600000
   },
   {
-   "t": "Cookies refreshed: RFC 10025",
-   "u": "https://daniel.haxx.se/blog/2027/01/01/cookies-refreshed-rfc-10025/",
-   "de": "Lobsters",
-   "c": "comunidad",
-   "f": 1798763676000
+   "t": "pg_statement_rollback v1.7 has been released",
+   "u": "https://www.postgresql.org/about/news/pg_statement_rollback-v17-has-been-released-3509/",
+   "de": "PostgreSQL",
+   "c": "lenguajes",
+   "f": 1798761600000
+  },
+  {
+   "t": "credcheck v6.1 has been released",
+   "u": "https://www.postgresql.org/about/news/credcheck-v61-has-been-released-3511/",
+   "de": "PostgreSQL",
+   "c": "lenguajes",
+   "f": 1798761600000
+  },
+  {
+   "t": "pg_ebr v1.0 has been released",
+   "u": "https://www.postgresql.org/about/news/pg_ebr-v10-has-been-released-3510/",
+   "de": "PostgreSQL",
+   "c": "lenguajes",
+   "f": 1798761600000
+  },
+  {
+   "t": "DBblue Phase 1 Released - A PostgreSQL-Based Database Server for Business Applications",
+   "u": "https://www.postgresql.org/about/news/dbblue-phase-1-released-a-postgresql-based-database-server-for-business-applications-3504/",
+   "de": "PostgreSQL",
+   "c": "lenguajes",
+   "f": 1798761600000
   },
   {
    "t": "Optimus 3 🤖, Grok 5 🧠, 2027 predictions 🔮",
@@ -197,20 +274,6 @@
    "de": "Simon Willison",
    "c": "gente",
    "f": 1798760016000
-  },
-  {
-   "t": "Tell HN: Opus 5.5 is aggressively checking licenses",
-   "u": "https://news.ycombinator.com/item?id=51139671",
-   "de": "Hacker News",
-   "c": "comunidad",
-   "f": 1798756382000
-  },
-  {
-   "t": "Open Problems in History",
-   "u": "https://historyproblems.com/about",
-   "de": "Hacker News",
-   "c": "comunidad",
-   "f": 1798756114000
   },
   {
    "t": "Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)",
@@ -332,25 +395,11 @@
    "f": 1798725624000
   },
   {
-   "t": "SEA (Seattle) on 2026-12-31",
-   "u": "https://www.cloudflarestatus.com/incidents/h5bbyki98fpt",
-   "de": "Estado Cloudflare",
-   "c": "caidas",
-   "f": 1798722025000
-  },
-  {
    "t": "TestMu AI Introduces Embody, Giving AI Agents Access to Real Devices and Desktops",
    "u": "https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
    "de": "InfoQ",
    "c": "comunidad",
    "f": 1798718400000
-  },
-  {
-   "t": "New Vim flaw allows Linux, macOS command execution when opening files",
-   "u": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
-   "de": "BleepingComputer",
-   "c": "seguridad",
-   "f": 1798704923000
   },
   {
    "t": "Show HN: Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP",
@@ -381,6 +430,13 @@
    "f": 1798676189000
   },
   {
+   "t": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World’s Open Data",
+   "u": "https://huggingface.co/blog/agentic-resource-discovery",
+   "de": "Hugging Face",
+   "c": "ia",
+   "f": 1798675200000
+  },
+  {
    "t": "OpenAI chip verticalization 💻, NSA encryption warning 🔒, against backwards compatibility 🧑‍💻",
    "u": "https://tldr.tech/tech/2026-12-31",
    "de": "TLDR",
@@ -407,69 +463,6 @@
    "de": "CNCF",
    "c": "nube",
    "f": 1798667128000
-  },
-  {
-   "t": "Kimi K3.2 Flash now available on Amazon Bedrock",
-   "u": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
-   "de": "AWS",
-   "c": "nube",
-   "f": 1798662780000
-  },
-  {
-   "t": "ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm.",
-   "u": "https://thenewstack.io/bytedance-ui-tars-npm-vulnerability/",
-   "de": "The New Stack",
-   "c": "comunidad",
-   "f": 1798661771000
-  },
-  {
-   "t": "A developer offered Telegram a cut of his revenue to use its AI. Three weeks later, Telegram changed the licen",
-   "u": "https://thenewstack.io/telegram-tinyasr-apache-license/",
-   "de": "The New Stack",
-   "c": "comunidad",
-   "f": 1798651092000
-  },
-  {
-   "t": "How DoorDash Uses a Transformer to Decide Which Stores We See First",
-   "u": "https://blog.bytebytego.com/p/how-doordash-uses-a-transformer-to",
-   "de": "ByteByteGo",
-   "c": "gente",
-   "f": 1798648260000
-  },
-  {
-   "t": "Delays in Actions runner group updates",
-   "u": "https://www.githubstatus.com/incidents/2cybvqg9d47d",
-   "de": "Estado GitHub",
-   "c": "caidas",
-   "f": 1798647697000
-  },
-  {
-   "t": "Creating your own luck in the tech industry with swyx",
-   "u": "https://newsletter.pragmaticengineer.com/p/creating-your-own-luck-in-the-tech",
-   "de": "Pragmatic Engineer",
-   "c": "gente",
-   "f": 1798647097000
-  },
-  {
-   "t": "6 Best Tools to Pair with Claude Code",
-   "u": "https://www.docker.com/blog/best-tools-claude-code/",
-   "de": "Docker",
-   "c": "herramientas",
-   "f": 1798646400000
-  },
-  {
-   "t": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
-   "u": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
-   "de": "GitHub Security",
-   "c": "seguridad",
-   "f": 1798646400000
-  },
-  {
-   "t": "Node.js 27.0.0-alpha.0.6.0 (Alpha)",
-   "u": "https://nodejs.org/en/blog/release/v27.0.0-alpha.0.6.0",
-   "de": "Node.js",
-   "c": "lenguajes",
-   "f": 1798639215000
   }
  ]
 }
