@@ -225,15 +225,15 @@ function astros(cv, escena) {
     if (!cerca) return; const { cuerpos, polvo } = escena(p), tam = [p.ancho, p.alto];
     if (polvo) { const n = polvo(datos); m.puntos(datos, n, tam, p.dpr); }
     for (const c of cuerpos) {
-      const o = prepara(c.tipo); if (!o.listo) continue; o.ve = QUIETO.matches ? 1 : Math.min(1, o.ve + p.dt * 1.6);
+      const o = prepara(c.tipo); if (!o.listo) continue; o.ve = fijo() ? 1 : Math.min(1, o.ve + p.dt * 1.6);
       const al = c.alfa * o.ve, L = (c.ancho || 1.5) * c.r; if (al < .004 || c.x + L < 0 || c.x - L > p.ancho || c.y + L < 0 || c.y - L > p.alto) continue;
       gl.enable(gl.SCISSOR_TEST); const x0 = Math.max(0, c.x - L), y0 = Math.max(0, p.alto - c.y - L); gl.scissor(x0 * p.dpr | 0, y0 * p.dpr | 0, Math.ceil(2 * L * p.dpr), Math.ceil(2 * L * p.dpr));
       const P = c.P || color(c.tipo), u = { ...o.tex, 'uP[0]': P.uP, uTam: tam, uC: [c.x, c.y], uR: c.r, uT: c.t, uDpr: p.dpr, uA: al, uX: c.x0 ?? 1, uL: c.sol, uM: c.M }; if (c.F) u.uF = c.F; if (c.S) u['uS[0]'] = c.S; if (c.K) Object.assign(u, c.K);
       o.dibuja(u); gl.disable(gl.SCISSOR_TEST);
       if (LUCES[c.tipo]) { let n = 0; LUCES[c.tipo](c.t, c.M, (q, s, r, g, b, f) => { if (n >= 5990) return; datos.set([c.x + q[0] * c.r, c.y - q[1] * c.r, s * Math.max(.7, Math.min(2, c.r / 120)), r, g, b, f * al], n++ * 7); }, c.F, P.vivo); m.puntos(datos, n, tam, p.dpr); }
     }
-  }, { tope: 2 });
+  }, { tope: 2, luz: true });
   /* nada se descarga ni se compila hasta que falte poco para verlo */
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { cerca = true; o.disconnect(); l.pinta(); } }, { rootMargin: '1400px' }).observe(cv);
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { cerca = true; o.disconnect(); l.pinta(); } }, { rootMargin: CALMA.si ? '300px' : '1400px' }).observe(cv);
   return l;
 }

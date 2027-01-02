@@ -1,20 +1,29 @@
 /* Lo que se calcula con luz: el planeta de la portada y el agujero negro del final.
    Lo caro se calcula una sola vez y se guarda en una imagen; en cada cuadro solo se lee. */
 const QUIETO = matchMedia('(prefers-reduced-motion: reduce)');
+/* Sin tarjeta de video cada cuadro tarda medio segundo o más y la página se traba.
+   Ahí el cielo se dibuja una vez y queda quieto; solo se vuelve a dibujar cuando algo cambia. */
+const CALMA = { si: false, todos: new Set() };
+{ const g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }), quien = g?.getExtension('WEBGL_debug_renderer_info');
+  CALMA.si = !g || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(quien ? g.getParameter(quien.UNMASKED_RENDERER_WEBGL) : ''); g?.getExtension('WEBGL_lose_context')?.loseContext(); }
+const fijo = () => QUIETO.matches || CALMA.si;
 
-function lienzo(cv, dibuja, { tope = 1.5 } = {}) {
+/* luz: lo dibuja la tarjeta de video. foto: el segundo que se muestra cuando está quieto. cambiando: hay algo a medio camino, como el amanecer, y hay que terminarlo */
+function lienzo(cv, dibuja, { tope = 1.5, luz = false, foto = 7, cambiando = () => false } = {}) {
   const p = { t: 0, dt: 0, ancho: 1, alto: 1, dpr: 1 };
-  let dpr = Math.min(devicePixelRatio || 1, tope), id = 0, previo = 0, lentos = 0, visto = false;
-  const pinta = () => { if (QUIETO.matches) { p.t = 7; p.dt = 0; } dibuja(p); };
+  const detenido = () => QUIETO.matches || (luz && CALMA.si && !cambiando());
+  let dpr = Math.min(devicePixelRatio || 1, luz && CALMA.si ? 1 : tope), id = 0, previo = 0, lentos = 0, graves = 0, visto = false;
+  const pinta = () => { if (detenido()) { if (QUIETO.matches || !p.t) p.t = foto; p.dt = 0; } dibuja(p); };
   const talla = () => { const r = cv.getBoundingClientRect(); Object.assign(p, { ancho: r.width, alto: r.height, dpr }); cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr)); pinta(); sigue(); };
   const ciclo = ahora => { id = 0; const ms = previo ? ahora - previo : 16; previo = ahora; p.dt = Math.min(ms, 50) / 1000; p.t += p.dt; dibuja(p);
-    lentos = ms > 26 ? lentos + 1 : Math.max(0, lentos - 1); if (lentos > 12 && dpr > .75) { dpr = Math.max(.75, dpr * .8); lentos = 0; talla(); } sigue(); };
-  const sigue = () => { if (!id && visto && !document.hidden && !QUIETO.matches) id = requestAnimationFrame(ciclo); };
+    lentos = ms > 26 ? lentos + 1 : Math.max(0, lentos - 1); if (lentos > 12 && dpr > .75) { dpr = Math.max(.75, dpr * .8); lentos = 0; talla(); }
+    graves = ms > 120 ? graves + (ms > 240 ? 2 : 1) : 0; if (luz && !CALMA.si && graves > 7) { CALMA.si = true; CALMA.todos.forEach(f => f()); } sigue(); };
+  const sigue = () => { if (!id && visto && !document.hidden && !detenido()) id = requestAnimationFrame(ciclo); };
   document.addEventListener('visibilitychange', () => { previo = 0; sigue(); });
   QUIETO.addEventListener('change', () => { previo = 0; pinta(); sigue(); });
   new IntersectionObserver(([e]) => { visto = e.isIntersecting; previo = 0; sigue(); }).observe(cv);
   new ResizeObserver(talla).observe(cv);
-  cv.pinta = pinta;
+  cv.pinta = pinta; if (luz) CALMA.todos.add(pinta);
   return { p, pinta() { pinta(); sigue(); } };
 }
 function hueco(cv, el) { const a = cv.getBoundingClientRect(), b = el.getBoundingClientRect(); return { x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, w: b.width, h: b.height }; }
@@ -112,12 +121,12 @@ function tierra(cv, sitio, estado) {
   let T = null, ve = 0;
   const l = lienzo(cv, p => {
     estado.paso(p); if (!T) return;
-    ve = QUIETO.matches ? 1 : Math.min(1, ve + p.dt * 1.4);
+    ve = fijo() ? 1 : Math.min(1, ve + p.dt * 1.4);
     const h = hueco(cv, sitio), R = Math.min(h.w * .37, h.h * .45), linea = p.ancho * (1 - estado.luz * 1.16 + .08);
     const x = Math.max(-.60, Math.min(.90, (linea - h.x) / R)), sf = Math.sqrt(1 - x * x), giro = -1.15 - p.t * .02;
     gl.viewport(0, 0, cv.width, cv.height);
     dibuja({ ...T, uTam: [p.ancho, p.alto], uC: [h.x, h.y], uR: R, uT: p.t, uLinea: -99, uDpr: p.dpr, uVe: ve, uL: [sf * .94, sf * .34, -x], uM: mira(giro, .28, .30) });
-  }, { tope: 2 });
+  }, { tope: 2, luz: true, foto: 1, cambiando: () => estado.cambiando });
   const listo = () => cv.parentElement.classList.add('vivo');
   Promise.all([m.imagen('img/tierra-dia.webp', true), ...['tierra-nubes', 'tierra-luces', 'tierra-mar', 'crateres'].map(n => m.imagen(`img/${n}.webp`))])
     .then(([uDia, uNube, uLuz, uMar, uLuna]) => { T = { uDia, uNube, uLuz, uMar, uLuna }; listo(); l.pinta(); }).catch(() => document.documentElement.classList.add('sinluz'));
@@ -231,12 +240,12 @@ function agujero(cv, sitio, estado) {
     doblar(384, (a, b) => {
       const A = m.textura(384, 384, gl.RGBA16F, gl.RGBA, gl.FLOAT, a), B = m.textura(384, 384, gl.RGBA16F, gl.RGBA, gl.FLOAT, b);
       cv.parentElement.classList.add('vivo');
-      motor = lienzo(cv, p => { estado.paso(p); const h = hueco(cv, sitio), R = Math.min(h.w * .34, h.h * .50); gl.viewport(0, 0, cv.width, cv.height); dibuja({ uA: A, uB: B, uN: N, uTam: [p.ancho, p.alto], uC: [h.x, h.y], uR: R, uT: p.t + 20, uBlanco: estado.blanco, uDpr: p.dpr }); });
+      motor = lienzo(cv, p => { estado.paso(p); const h = hueco(cv, sitio), R = Math.min(h.w * .34, h.h * .50); gl.viewport(0, 0, cv.width, cv.height); dibuja({ uA: A, uB: B, uN: N, uTam: [p.ancho, p.alto], uC: [h.x, h.y], uR: R, uT: p.t + 20, uBlanco: estado.blanco, uDpr: p.dpr }); }, { luz: true, cambiando: () => estado.cambiando });
     });
   };
   let pedido = false;
   const ya = () => { if (pedido) return; pedido = true; ojo.disconnect(); arranca(); };
   const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) ya(); }, { rootMargin: '1200px' }); ojo.observe(cv);
-  addEventListener('load', () => setTimeout(ya, 1200), { once: true });
+  if (!CALMA.si) addEventListener('load', () => setTimeout(ya, 1200), { once: true });
   return { pinta() { motor?.pinta(); } };
 }
