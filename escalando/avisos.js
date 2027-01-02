@@ -1,6 +1,6 @@
 // Lo escribe lector/lee.mjs cada día. Son conteos nuestros sobre avisos de Get on Board.
 const AVISOS = {
-  leido: '1 de enero de 2027', total: 391,
+  leido: '1 de enero de 2027', total: 389,
   puestos: {
     andatos: {"n":8,"peru":2,"dia":5,"pide":{"sql":8,"bi":7,"excel":4,"metricas":4,"docs":3,"dw":3,"ingles":3,"nube":3,"python":3,"requisitos":3,"backlog":2,"estad":2}},
     anfun: {"n":18,"peru":5,"dia":3,"pide":{"requisitos":18,"docs":14,"sql":12,"agil":11,"jira":11,"apis":9,"backlog":6,"excel":5,"bi":4,"cliente":4,"ingles":4,"metricas":4}},
@@ -12,16 +12,16 @@ const AVISOS = {
     devops: {"n":26,"peru":11,"dia":3,"pide":{"incidentes":19,"nube":19,"monitoreo":17,"redes":17,"docker":16,"docs":16,"cicd":15,"terraform":14,"git":13,"accesos":12,"seguridad":11,"ingles":10}},
     hacker: {"n":1,"peru":1,"pide":{"agentes":1,"apis":1,"backlog":1,"diseno":1,"docker":1,"docs":1,"ingles":1,"llm":1,"nube":1,"pruebas":1,"riesgos":1,"seguridad":1}},
     ingdatos: {"n":26,"peru":10,"dia":2,"pide":{"python":23,"sql":22,"nube":20,"etl":18,"requisitos":18,"docs":16,"dw":16,"ingles":14,"monitoreo":14,"git":13,"apis":11,"cicd":11}},
-    ingia: {"n":29,"peru":18,"dia":8,"pide":{"llm":22,"python":22,"apis":21,"ingles":18,"monitoreo":17,"agentes":16,"nube":16,"cicd":14,"requisitos":14,"js":13,"rag":13,"sql":13}},
-    ingseg: {"n":10,"peru":5,"dia":4,"pide":{"seguridad":10,"riesgos":8,"incidentes":7,"siem":7,"vuln":7,"normas":5,"backlog":4,"docs":4,"ingles":4,"metricas":4,"monitoreo":4,"nube":4}},
-    jefedatos: {"n":2,"peru":0,"pide":{"cliente":2,"agil":1,"apis":1,"backlog":1,"docs":1,"guiar":1,"ingles":1,"metricas":1,"monitoreo":1,"nube":1,"python":1,"requisitos":1}},
+    ingia: {"n":28,"peru":17,"dia":8,"pide":{"llm":21,"python":21,"apis":20,"ingles":17,"monitoreo":17,"nube":16,"agentes":15,"cicd":14,"rag":13,"requisitos":13,"sql":13,"js":12}},
+    ingseg: {"n":10,"peru":5,"dia":3,"pide":{"seguridad":10,"riesgos":8,"incidentes":7,"siem":7,"vuln":7,"normas":5,"backlog":4,"docs":4,"ingles":4,"metricas":4,"monitoreo":4,"nube":4}},
+    jefedatos: {"n":1,"peru":0,"pide":{"agil":1,"cliente":1,"guiar":1,"ingles":1}},
     jefedev: {"n":3,"peru":1,"pide":{"backlog":3,"guiar":3,"apis":2,"diseno":2,"ingles":2,"pruebas":2,"riesgos":2,"agentes":1,"agil":1,"bi":1,"cicd":1,"docker":1}},
     jefeinfra: {"n":2,"peru":2,"pide":{"accesos":2,"backlog":2,"cicd":2,"guiar":2,"incidentes":2,"ingles":2,"monitoreo":2,"nube":2,"seguridad":2,"terraform":2,"cliente":1,"docker":1}},
     jefeproy: {"n":10,"peru":1,"dia":7,"pide":{"riesgos":10,"agil":8,"jira":6,"nube":6,"plazos":6,"requisitos":6,"apis":5,"backlog":5,"cliente":5,"docs":5,"guiar":4,"ingles":4}},
     jefeseg: {"n":5,"peru":1,"pide":{"normas":5,"seguridad":5,"incidentes":4,"vuln":4,"accesos":3,"metricas":3,"monitoreo":3,"pruebas":3,"siem":3,"diseno":2,"nube":2,"redes":2}},
-    junior: {"n":22,"peru":3,"dia":21,"pide":{"docs":12,"sql":11,"apis":10,"nube":9,"python":9,"requisitos":9,"git":8,"metricas":8,"ingles":7,"js":7,"monitoreo":7,"pruebas":6}},
+    junior: {"n":22,"peru":3,"dia":20,"pide":{"docs":12,"sql":11,"apis":10,"nube":9,"python":9,"requisitos":9,"git":8,"metricas":8,"ingles":7,"js":7,"monitoreo":7,"pruebas":6}},
     lider: {"n":19,"peru":8,"dia":4,"pide":{"guiar":18,"nube":14,"apis":11,"diseno":11,"monitoreo":10,"pruebas":10,"llm":9,"sql":9,"agentes":8,"cicd":8,"docker":7,"js":7}},
-    lideria: {"n":6,"peru":5,"dia":11,"pide":{"guiar":5,"llm":5,"agentes":4,"nube":4,"pruebas":4,"apis":3,"diseno":3,"docs":3,"git":3,"ingles":3,"accesos":2,"cicd":2}},
+    lideria: {"n":6,"peru":5,"dia":10,"pide":{"guiar":5,"llm":5,"agentes":4,"nube":4,"pruebas":4,"apis":3,"diseno":3,"docs":3,"git":3,"ingles":3,"accesos":2,"cicd":2}},
     liderqa: {"n":2,"peru":2,"pide":{"agentes":2,"autom":2,"backlog":2,"casos":2,"jira":2,"pruebas":2,"agil":1,"apis":1,"cicd":1,"docker":1,"git":1,"guiar":1}},
     liderux: {"n":2,"peru":2,"pide":{"backlog":2,"guiar":2,"ingles":2,"llm":2,"metricas":2,"proto":2,"pruebas":2,"sistema":2,"accesos":1,"apis":1,"docs":1,"sql":1}},
     po: {"n":11,"peru":1,"dia":5,"pide":{"backlog":10,"agil":9,"requisitos":9,"cliente":8,"guiar":7,"metricas":6,"riesgos":4,"docs":3,"ingles":3,"jira":3,"sql":2,"agentes":1}},
@@ -32,6 +32,6 @@ const AVISOS = {
     semi: {"n":68,"peru":19,"dia":6,"pide":{"apis":45,"sql":45,"git":39,"pruebas":31,"js":30,"nube":30,"requisitos":30,"docs":27,"docker":25,"cicd":24,"python":22,"agil":21}},
     senior: {"n":76,"peru":34,"dia":5,"pide":{"apis":55,"ingles":38,"js":37,"nube":35,"pruebas":34,"sql":34,"git":28,"requisitos":28,"diseno":27,"python":26,"cicd":25,"docs":24}},
     sre: {"n":4,"peru":2,"pide":{"cicd":4,"git":4,"nube":4,"terraform":4,"accesos":3,"docs":3,"incidentes":3,"metricas":3,"monitoreo":3,"redes":3,"apis":2,"docker":2}},
-    ux: {"n":10,"peru":2,"pide":{"proto":9,"sistema":8,"figma":7,"usuarios":7,"docs":6,"agil":5,"ingles":5,"backlog":4,"metricas":4,"requisitos":4,"diseno":3,"llm":3}},
+    ux: {"n":10,"peru":2,"dia":29,"pide":{"proto":9,"sistema":8,"figma":7,"usuarios":7,"docs":6,"agil":5,"ingles":5,"backlog":4,"metricas":4,"requisitos":4,"diseno":3,"llm":3}},
   },
 };
