@@ -17,7 +17,11 @@ function lienzo(cv, dibuja, { tope = 1.5, luz = false, foto = 7, cambiando = () 
   const talla = () => { const r = cv.getBoundingClientRect(); Object.assign(p, { ancho: r.width, alto: r.height, dpr }); cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr)); pinta(); sigue(); };
   const ciclo = ahora => { id = 0; const ms = previo ? ahora - previo : 16; previo = ahora; p.dt = Math.min(ms, 50) / 1000; p.t += p.dt; dibuja(p);
     lentos = ms > 26 ? lentos + 1 : Math.max(0, lentos - 1); if (lentos > 12 && dpr > .75) { dpr = Math.max(.75, dpr * .8); lentos = 0; talla(); }
-    graves = ms > 120 ? graves + (ms > 240 ? 2 : 1) : 0; if (luz && !CALMA.si && graves > 7) { CALMA.si = true; CALMA.todos.forEach(f => f()); } sigue(); };
+    /* Un cuadro puede llegar tarde porque el navegador frena lo que no está a la vista. Lo que cuenta es cuánto tarda en dibujarse. */
+    const costo = luz && ms > 120 ? espera() : 0;
+    graves = costo > 120 ? graves + Math.floor(costo / 120) : 0; if (luz && !CALMA.si && graves > 7) { CALMA.si = true; CALMA.todos.forEach(f => f()); } sigue(); };
+  /* leer un punto obliga a terminar el dibujo: ahí se sabe lo que costó */
+  const espera = () => { const gl = cv.getContext('webgl2'), t = performance.now(); dibuja(p); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return performance.now() - t; };
   const sigue = () => { if (!id && visto && !document.hidden && !detenido()) id = requestAnimationFrame(ciclo); };
   document.addEventListener('visibilitychange', () => { previo = 0; sigue(); });
   QUIETO.addEventListener('change', () => { previo = 0; pinta(); sigue(); });
