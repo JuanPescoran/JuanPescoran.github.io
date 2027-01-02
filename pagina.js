@@ -24,6 +24,7 @@ const portada = $('#portada');
 const suave = k => k * k * (3 - 2 * k);
 const estado = {
   luz: 0,
+  get cambiando() { return !!barrido; },
   paso() {
     if (!barrido) return;
     const k = Math.min(1, (performance.now() - barrido.desde) / 1300);
@@ -144,7 +145,7 @@ for (const s of $$('svg[data-c]')) {
       return { tipo, x, y, r: Math.min(r.width, r.height) * (tipo === 'discos' ? .32 : .40) * (1 - .22 * k), t: p.t + i * 3, alfa: 1 - .45 * k, sol: nor([-.58, .48, .66]), M: mira((vel ? p.t * vel : .3 * Math.sin(p.t * .12)) + (W / 2 - x) / 300, hacia, lado), ancho: 1.7, F, S }; });
     return { cuerpos };
   });
-  carril.addEventListener('scroll', () => { marca(); if (QUIETO.matches) motor?.pinta(); }, { passive: true }); new ResizeObserver(marca).observe(carril);
+  carril.addEventListener('scroll', () => { marca(); if (fijo()) motor?.pinta(); }, { passive: true }); new ResizeObserver(marca).observe(carril);
   if (innerWidth >= 860) carril.scrollLeft = centro(lis[1]);
   marca();
   const ve = n => { const l = lis[Math.max(0, Math.min(lis.length - 1, actual() + n))]; carril.scrollTo({ left: centro(l), behavior: QUIETO.matches ? 'auto' : 'smooth' }); };
@@ -184,7 +185,7 @@ for (const s of $$('svg[data-c]')) {
 }
 
 /* ---------- el final: agujero negro y salida por el blanco ---------- */
-const fin = { blanco: 0, meta: 0, paso(p) { this.blanco += (this.meta - this.blanco) * (1 - Math.exp(-p.dt * 4)); } };
+const fin = { blanco: 0, meta: 0, get cambiando() { return Math.abs(this.meta - this.blanco) > .01; }, paso(p) { this.blanco += (this.meta - this.blanco) * (1 - Math.exp(-p.dt * 4)); } };
 const elHoyo = agujero($('#hoyo'), $('#horizonte'), fin);
 $('#blanco').onclick = () => {
   if (QUIETO.matches) { scrollTo(0, 0); return; }
