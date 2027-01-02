@@ -60,6 +60,9 @@ svg .rayo{fill:#dfe8ff;fill-opacity:.8}
 .estrella{transition:opacity .5s calc(var(--n)*70ms)}
 .espera .estrella{opacity:.15}
 svg .halo{fill:url(#halo)}
+svg .brasa circle{fill:#ffd9cf}
+svg .brasa .halo{fill:url(#halo-coral)}
+svg line.brasa{stroke:#ff9a88}
 .falta svg line{stroke:#ff9a88;stroke-dasharray:.06 .06}
 .falta svg circle{fill:#ffd9cf}
 .falta svg .halo{fill:url(#halo-coral)}
@@ -179,8 +182,8 @@ footer{text-align:center;padding:24px 20px 36px;font-size:1rem}
   .alba{padding:0 4px}
   .cielo{grid-template-columns:1fr 1fr;gap:96px 72px}
   .mayor{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
-  .mayor.fragua{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-  .fragua .figura{order:2}
+  .mayor.vuelta{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .vuelta>svg{order:2}
   .astro:not(.mayor) svg{max-width:420px}
   #satelites,.luna{height:380px}
   .carril{padding-inline:calc(50% - 210px)}
