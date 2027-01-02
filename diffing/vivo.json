@@ -59,6 +59,76 @@
  ],
  "nuevo": [
   {
+   "t": "No more trivial problems",
+   "u": "https://simonwillison.net/2027/Jan/2/trivial/",
+   "de": "Simon Willison",
+   "c": "gente",
+   "f": 1798880512000
+  },
+  {
+   "t": "Thunderbolt: a runtime for the Bolt scripting language",
+   "u": "https://sr.ht/~sircmpwn/thunderbolt/",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798876498000
+  },
+  {
+   "t": "a busy three months",
+   "u": "https://bal-e.org/speed/krabby/2027/a-busy-three-months/",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798871111000
+  },
+  {
+   "t": "Rune, an OSS Go-Based Native GPU-Accelerated IDE, with a Contributor Revenue-Sharing Program",
+   "u": "https://www.infoq.com/news/2027/01/rune-ide/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+   "de": "InfoQ",
+   "c": "comunidad",
+   "f": 1798866300000
+  },
+  {
+   "t": "StarCraft Ghost Full Game Restored (Mostly)",
+   "u": "https://ghost.hack.build",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798863222000
+  },
+  {
+   "t": "meta: Add a neutral \"I disagree\" flag",
+   "u": "https://lobste.rs/s/plbpv3/meta_add_neutral_i_disagree_flag",
+   "de": "Lobsters",
+   "c": "comunidad",
+   "f": 1798861020000
+  },
+  {
+   "t": "Stewart Brand has died",
+   "u": "https://www.nytimes.com/2027/01/01/us/stewart-brand-dead.html",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798857753000
+  },
+  {
+   "t": "174 new Polymarket accounts bet 18.6x normal before the Iran strike",
+   "u": "https://www.petervijeh.com/projects/iran-strike",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798855166000
+  },
+  {
+   "t": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+   "u": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+   "de": "The Hacker News",
+   "c": "seguridad",
+   "f": 1798854778000
+  },
+  {
+   "t": "2026 in LLMs: The year of tools in a loop",
+   "u": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+   "de": "Hacker News",
+   "c": "comunidad",
+   "f": 1798852487000
+  },
+  {
    "t": "The synthesis of algorithmic systems (1966)",
    "u": "https://dl.acm.org/doi/10.1145/1283920.1283921",
    "de": "Lobsters",
@@ -73,13 +143,6 @@
    "f": 1798848088000
   },
   {
-   "t": "2026 in LLMs: The year of tools in a loop",
-   "u": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
-   "de": "Simon Willison",
-   "c": "gente",
-   "f": 1798847898000
-  },
-  {
    "t": "A Lean introduction to dependent types",
    "u": "https://eli.thegreenplace.net/2026/a-lean-introduction-to-dependent-types/",
    "de": "Lobsters",
@@ -87,32 +150,11 @@
    "f": 1798837738000
   },
   {
-   "t": "Lisp interpreter in SQL",
-   "u": "https://explainextended.com/2025/12/31/happy-new-year-17/",
-   "de": "Lobsters",
-   "c": "comunidad",
-   "f": 1798829681000
-  },
-  {
-   "t": "Tell HN: Travis CI shutting down by July 2027",
-   "u": "https://news.ycombinator.com/item?id=51150413",
+   "t": "Detecting speech without AI in just 18 KiB of C",
+   "u": "https://arxiv.org/abs/2612.49265",
    "de": "Hacker News",
    "c": "comunidad",
-   "f": 1798829315000
-  },
-  {
-   "t": "OoOpsie: A new project from Matt Godbolt",
-   "u": "https://ooopsie.dev/#program=sum-array",
-   "de": "Hacker News",
-   "c": "comunidad",
-   "f": 1798828345000
-  },
-  {
-   "t": "Doing more with less in the age of AI",
-   "u": "https://www.paulox.net/2027/01/01/doing-more-with-less-in-the-age-of-ai/",
-   "de": "Lobsters",
-   "c": "comunidad",
-   "f": 1798827605000
+   "f": 1798836843000
   },
   {
    "t": "A researcher typed hi into OpenAI’s Codex — and seven private credentials left his computer",
@@ -120,34 +162,6 @@
    "de": "The New Stack",
    "c": "comunidad",
    "f": 1798827485000
-  },
-  {
-   "t": "SpaceX takes ownership of all inputs to Grok",
-   "u": "https://twitter.com/Senerman/status/2138786177440219534",
-   "de": "Hacker News",
-   "c": "comunidad",
-   "f": 1798825061000
-  },
-  {
-   "t": "TRELLIS.3",
-   "u": "https://microsoft.github.io/TRELLIS.3/",
-   "de": "Hacker News",
-   "c": "comunidad",
-   "f": 1798823218000
-  },
-  {
-   "t": "Newer Claude seems more willing to implement user tracking",
-   "u": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
-   "de": "Hacker News",
-   "c": "comunidad",
-   "f": 1798821510000
-  },
-  {
-   "t": "A Hash Table for Data-Intensive Work",
-   "u": "https://consurgent.net/blog/2026-12-31-a-hash-table-for-data-intensive-work/",
-   "de": "Lobsters",
-   "c": "comunidad",
-   "f": 1798820801000
   },
   {
    "t": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
@@ -178,6 +192,13 @@
    "f": 1798802428000
   },
   {
+   "t": "Presentation: Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications",
+   "u": "https://www.infoq.com/presentations/llm-evaluations-healthcare-production/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+   "de": "InfoQ",
+   "c": "comunidad",
+   "f": 1798801200000
+  },
+  {
    "t": "Show HN: Plan all 12 months on one screen like a wall calendar, no scrolling",
    "u": "https://github.com/ianchitdas/Cadence",
    "de": "Show HN",
@@ -204,13 +225,6 @@
    "de": "The Hacker News",
    "c": "seguridad",
    "f": 1798786949000
-  },
-  {
-   "t": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
-   "u": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
-   "de": "The Hacker News",
-   "c": "seguridad",
-   "f": 1798786478000
   },
   {
    "t": "Some purchases in the Claude iOS app failed or were delayed",
@@ -395,13 +409,6 @@
    "f": 1798732187000
   },
   {
-   "t": "Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses",
-   "u": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-   "de": "InfoQ",
-   "c": "comunidad",
-   "f": 1798729200000
-  },
-  {
    "t": "Zoho confirms data breach after hackers compromise employee accounts",
    "u": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
    "de": "BleepingComputer",
@@ -421,27 +428,6 @@
    "de": "Estado Cloudflare",
    "c": "caidas",
    "f": 1798725624000
-  },
-  {
-   "t": "TestMu AI Introduces Embody, Giving AI Agents Access to Real Devices and Desktops",
-   "u": "https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-   "de": "InfoQ",
-   "c": "comunidad",
-   "f": 1798718400000
-  },
-  {
-   "t": "Show HN: Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP",
-   "u": "https://github.com/sunmodza/picgrep",
-   "de": "Show HN",
-   "c": "comunidad",
-   "f": 1798703734000
-  },
-  {
-   "t": "[AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no lo",
-   "u": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
-   "de": "Latent Space",
-   "c": "gente",
-   "f": 1798698829000
   }
  ]
 }
