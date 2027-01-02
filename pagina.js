@@ -91,6 +91,8 @@ const CIELOS = {
   pgso: [[[10, 100], [32, 62], [52, 142], [76, 28], [100, 164], [124, 58], [150, 96], [176, 22], [176, 168], [202, 96], [232, 84], [262, 104], [310, 95]], [...fila(0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12), [7, 8]], [3, 7, 8, 12]],
   /* la fragua en medio y los oficios que salieron de ella */
   skills: [[[160, 96], [64, 40], [254, 38], [106, 156], [28, 108], [212, 158], [294, 104]], [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [1, 4], [2, 6]], [0]],
+  /* los toques saltan por la pantalla y el último va al botón del canto */
+  manos: [[[30, 62], [271, 24], [290, 138], [49, 176], [196, 36], [75, 140], [104, 89], [151, 130], [184, 88]], [[0, 4], [1, 4], [1, 2], [2, 3], [3, 0], [5, 6], [6, 7], [7, 8], [4, 8]], [4, 5], [4]],
   /* un pedido, cuatro formas de organizarse, una revisión y un solo cambio */
   kallpa: [[[14, 95], [112, 22], [94, 68], [134, 68], [92, 110], [130, 102], [116, 132], [84, 170], [114, 170], [144, 170], [232, 95], [306, 95]], [[0, 1], [1, 10], [0, 2], [2, 3], [3, 10], [0, 4], [4, 5], [5, 6], [6, 4], [5, 10], [0, 7], [7, 8], [8, 9], [9, 10], [10, 11]], [0, 10, 11]],
   /* una pluma que escribe */
@@ -100,10 +102,10 @@ const CIELOS = {
 document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="halo"><stop offset="0" stop-color="#dfe8ff" stop-opacity=".85"/><stop offset=".25" stop-color="#9db2ff" stop-opacity=".32"/><stop offset="1" stop-color="#7d8cff" stop-opacity="0"/></radialGradient><radialGradient id="halo-coral"><stop offset="0" stop-color="#ffd0c4" stop-opacity=".85"/><stop offset=".25" stop-color="#ff9a88" stop-opacity=".32"/><stop offset="1" stop-color="#ff7c66" stop-opacity="0"/></radialGradient></defs></svg>');
 const verSVG = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('espera', !e.isIntersecting && e.boundingClientRect.top > 0)), { threshold: .15 });
 for (const s of $$('svg[data-c]')) {
-  const [p, l, grandes] = CIELOS[s.dataset.c], a = azar(s.dataset.c.length * 97 + 13);
-  const linea = (c, extra) => ([i, j], n) => `<line class="${c}" pathLength="1" style="--n:${n}" x1="${p[i][0]}" y1="${p[i][1]}" x2="${p[j][0]}" y2="${p[j][1]}"/>`;
+  const [p, l, grandes, brasa = []] = CIELOS[s.dataset.c], a = azar(s.dataset.c.length * 97 + 13);
+  const linea = (c, extra) => ([i, j], n) => `<line class="${c}${brasa.includes(i) ? ' brasa' : ''}" pathLength="1" style="--n:${n}" x1="${p[i][0]}" y1="${p[i][1]}" x2="${p[j][0]}" y2="${p[j][1]}"/>`;
   const estrella = ([x, y], i) => { const g = grandes.includes(i), r = g ? 3.1 : 1.5 + a() * .7, h = g ? 21 : 9 + a() * 4;
-    return `<g class="estrella" style="--n:${i}"><circle class="halo" cx="${x}" cy="${y}" r="${h}"/>${g ? `<path class="rayo" d="M${x - 17} ${y}L${x} ${y - 1}L${x + 17} ${y}L${x} ${y + 1}ZM${x} ${y - 17}L${x + 1} ${y}L${x} ${y + 17}L${x - 1} ${y}Z"/>` : ''}<circle cx="${x}" cy="${y}" r="${r}"/></g>`; };
+    return `<g class="estrella${brasa.includes(i) ? ' brasa' : ''}" style="--n:${i}"><circle class="halo" cx="${x}" cy="${y}" r="${h}"/>${g ? `<path class="rayo" d="M${x - 17} ${y}L${x} ${y - 1}L${x + 17} ${y}L${x} ${y + 1}ZM${x} ${y - 17}L${x + 1} ${y}L${x} ${y + 17}L${x - 1} ${y}Z"/>` : ''}<circle cx="${x}" cy="${y}" r="${r}"/></g>`; };
   s.innerHTML = l.map(linea('')).join('') + l.map(linea('pulso')).join('') + p.map(estrella).join('');
   if (!QUIETO.matches) { const li = s.closest('li'); li.classList.add('espera'); verSVG.observe(li); }
 }
